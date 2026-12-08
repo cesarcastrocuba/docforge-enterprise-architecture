@@ -1,0 +1,59 @@
+- name: "Chief operating officer (sponsor)"
+  power: "high"
+  interest: "high"
+  concerns: "Delivery reliability and stock availability as the reasons customers choose us; a vision approved in time for the budget."
+
+- name: "Chief executive and board"
+  power: "high"
+  interest: "low"
+  concerns: "Online sales doubled within the strategy; a plan that does not grow the ERP's role."
+
+- name: "Chief information officer"
+  power: "high"
+  interest: "high"
+  concerns: "Technology cost per order down 20%; the ERP exit; a funded sequence the teams can deliver."
+
+- name: "Finance director"
+  power: "high"
+  interest: "low"
+  concerns: "What unified commerce costs and what it excludes; the size of the first year's commitment."
+
+- name: "Supply chain director"
+  power: "high"
+  interest: "high"
+  concerns: "Ownership of stock; store replenishment unaffected; a stock figure store staff trust."
+
+- name: "Head of e-commerce"
+  power: "high"
+  interest: "high"
+  concerns: "Conversion and online growth; a storefront replacement, which the vision defers."
+
+- name: "Store operations director"
+  power: "low"
+  interest: "high"
+  concerns: "Store staff time for ship from store and click and collect; trust in system stock."
+
+- name: "Head of marketplace"
+  power: "low"
+  interest: "high"
+  concerns: "Marketplace orders orchestrated like any other order; stock shared with marketplaces without overselling."
+
+- name: "ERP team"
+  power: "low"
+  interest: "high"
+  concerns: "No new load or custom interfaces on an ERP near end of support."
+
+- name: "Domain architects"
+  power: "low"
+  interest: "high"
+  concerns: "Clear ownership of orders and stock; one definition of available stock."
+
+- name: "Last-mile carriers"
+  power: "low"
+  interest: "low"
+  concerns: "One way of receiving orders instead of three."
+
+- name: "Data protection officer"
+  power: "low"
+  interest: "low"
+  concerns: "No customer data in the stock view; customer data in order flows kept to what fulfilment needs."

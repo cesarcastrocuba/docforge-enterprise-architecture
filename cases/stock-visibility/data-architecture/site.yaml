@@ -1,0 +1,5 @@
+summary: "Available stock as the first enterprise data product: owner, contract, flows, quality and its survival of the ERP."
+section: "10.8"
+shows:
+  - "A DAMA-DMBOK data architecture with a catalogue generated from a CSV file"
+  - "A data flow diagram from store events and ERP change data to the stock data product's consumers"
