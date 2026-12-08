@@ -29,6 +29,8 @@ Handbook* builds.
 | Case | The question | Documents |
 | --- | --- | --- |
 | [One view of stock, from strategy to code](cases/stock-visibility/case.md) | What must be built, in what order, so an online customer is promised stock that exists, without making the ERP more central? | Architecture vision, capability map, data architecture, interface specification, ADR, deck |
+| [Rationalizing the application and technology estate](cases/portfolio-rationalization/case.md) | Which applications and technologies do we keep, change or remove, in what order, and what rules stop the estate from growing back? | Application portfolio, technology evaluation, principles, reference architecture, deck |
+| [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, roadmap, migration plan, deck |
 
 Each `case.md` tells its case in the same order: the enterprise and its
 drivers, the current state, the problem, objectives and measures, scope,
@@ -45,7 +47,14 @@ the same way in every case.
 | Document type | Standard |
 | --- | --- |
 | Architecture vision (`arch-vision`) | TOGAF Standard, 10th Edition, ADM Phase A |
+| Principles (`principles`) | TOGAF Standard, 10th Edition, architecture principles |
+| Statement of Architecture Work (`arch-contract`) | TOGAF Standard, 10th Edition, architecture governance |
+| Roadmap (`roadmap`) | TOGAF Standard, 10th Edition, ADM Phases E and F |
 | Capability map (`capability-map`) | BIZBOK Guide, TOGAF, CMMI maturity levels |
+| Application portfolio (`app-portfolio`) | Gartner TIME model, TOGAF Application Portfolio Catalog |
+| Technology evaluation (`tech-eval`) | Multi-criteria decision analysis, ISO/IEC 25010:2023 |
+| Reference architecture (`reference-arch`) | TOGAF building blocks, C4 model |
+| Migration plan (`migration-plan`) | AWS 7 Rs migration strategies, TOGAF ADM Phase F |
 | Data architecture (`data-architecture`) | DAMA-DMBOK, 2nd edition (revised 2024) |
 | Interface specification (`interface-spec`) | ISO/IEC/IEEE 29148, OpenAPI 3.1, RFC 9457 |
 | Architecture decision record (`adr`) | MADR 4.0.0 |
@@ -69,7 +78,8 @@ The handbook gives the method and the reference retailer's canonical facts, not
 every number. A figure it does not give is listed in the case's
 `assumptions.yaml`, with why it was chosen and where it is used, and is marked
 illustrative in the documents. The handbook leaves cloud products open, so the
-examples name Azure as the retailer's primary provider as an illustration.
+examples name Azure as the retailer's primary provider as an illustration, and
+Google Cloud as the hosting of the acquired retailer's webshop.
 
 ## Repository layout
 

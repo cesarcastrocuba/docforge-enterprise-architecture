@@ -1,0 +1,49 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: portfolio-rationalization
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, as in the stock visibility case"
+    used_in: [case]
+    why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
+    status: proposed
+  - id: estate-scope
+    value: "the published assessment covers 37 order-to-delivery applications with an annual run cost of about EUR 13.0 million; names, owners, scores, users and costs per application"
+    used_in: [app-portfolio, deck]
+    why: "The handbook gives the totals for 150 applications, not a catalogue; one estate is shown in full so the tables stay readable."
+    status: proposed
+  - id: capability-redundancy
+    value: "capability target: four or fewer capabilities with three or more applications after three years"
+    used_in: [case]
+    why: "The handbook gives the baseline of 11 and reports the measure, not a target."
+    status: proposed
+  - id: waves
+    value: "wave dates (2024 Q4 to 2025 Q2; 2025 Q2 to Q4; 2026) and the applications in each wave"
+    used_in: [app-portfolio]
+    why: "The handbook says three waves aligned with the transition architectures, without dates or contents."
+    status: proposed
+  - id: database-evaluation
+    value: "evaluated options, criteria, weights and scores; pilot results (3 migrations, 18-minute point-in-time restore of 120 GB, failover under two minutes, export and restore on another provider in a day)"
+    used_in: [tech-eval]
+    why: "The handbook gives the chosen catalogue and the outcome, not the evaluation behind it."
+    status: proposed
+  - id: azure-services
+    value: "Azure Database for PostgreSQL flexible server, Azure Kubernetes Service, Azure API Management, Entra workload identity, Key Vault and Azure Monitor as the solution building blocks of the paved road"
+    used_in: [case, tech-eval, reference-arch]
+    why: "The handbook leaves products open; Azure is the examples' illustrative primary provider."
+    status: proposed
+  - id: principle-wording
+    value: "wording of principles EP-05 to EP-11 except EP-09, and of all rationales and implications; exception examples EX-014, EX-022, EX-A07, EX-A19"
+    used_in: [principles]
+    why: "The handbook names four principles and the eleventh's subject; the others are written to fit the strategy and the chapters."
+    status: proposed
+  - id: road-targets
+    value: "paved road quality targets: first deployment under one day, 99.9% availability, RPO 5 minutes and RTO 1 hour by default"
+    used_in: [reference-arch]
+    why: "Typical defaults for a managed web service road; the handbook gives no figures."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [app-portfolio, tech-eval, principles, reference-arch, deck]
+    why: "The handbook gives no dates; the documents are dated in the strategy calendar of the stock visibility case."
+    status: proposed

@@ -1,0 +1,12 @@
+id,name,strategy,wave,depends_on,complexity,owner,target
+WL-01,Store network circuits,retain,1,,low,Infrastructure architect,Kept; joined to the group network behind its security controls
+WL-02,Vantmoor management reporting,retire,1,,low,Finance systems,Replaced by the group's consolidated report from a monthly ledger feed
+WL-03,Product data in the ERP and spreadsheets,replatform,2,,high,Merchandising data owner,About 38000 items in the PIM; about 11000 duplicates merged
+WL-04,Customer accounts,replatform,2,,high,Commerce domain,Customer identity service with matching and consent
+WL-05,Payment service,repurchase,2,,medium,Payments team,Group payment provider; card tokens moved between providers
+WL-06,Supplier collaboration portal,relocate,2,,medium,Supply chain domain,Quillmere's Azure landing zone; serves both businesses
+WL-07,Vantmoor webshop,retire,2,WL-03;WL-04;WL-05,medium,Commerce domain,Customers order on Quillmere's checkout; partner hosting ended
+WL-08,Store point-of-sale,repurchase,3,WL-03;WL-05,high,Store systems,Standard store profile in five waves of 8 stores
+WL-09,HR and payroll,repurchase,3,,medium,People systems,Group HR system
+WL-10,Vantmoor ERP,retire,3,WL-03;WL-06;WL-08;WL-09,high,Integration programme director,Finance and replenishment on Quillmere's ERP and supply chain applications
+WL-11,Vantmoor directory forest,retire,3,WL-09,medium,Identity team,One workforce directory

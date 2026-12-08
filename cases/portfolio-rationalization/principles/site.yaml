@@ -1,0 +1,5 @@
+summary: "The eleven enterprise principles every design is reviewed against, how a review tests them and how they pull against each other."
+section: "6.2, 6.6"
+shows:
+  - "Principles in the TOGAF template, generated from a data file"
+  - "A principle added after an acquisition, with the conflict it resolved"

@@ -1,0 +1,6 @@
+summary: "Three transition architectures, one per programme tranche, and the 19 work packages that take two retailers to one."
+section: "16.7"
+shows:
+  - "A swimlane of the customer account migration with matching and consent"
+  - "Work packages, quarters and the critical path generated from a CSV file"
+  - "Temporary bridges with owners and removal dates"

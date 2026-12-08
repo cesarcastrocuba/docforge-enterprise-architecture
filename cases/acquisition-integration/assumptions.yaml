@@ -1,0 +1,59 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: acquisition-integration
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, as in the stock visibility case"
+    used_in: [case]
+    why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
+    status: proposed
+  - id: target-profile
+    value: "Vantmoor Stores: regional home and garden retailer; 40 stores, a webshop and a small wholesale unit; about EUR 410 million revenue; about 1,600 employees, about 60 in technology; 46 applications; about 0.9 million customer accounts"
+    used_in: [case, statement-of-work, roadmap, migration-plan, deck]
+    why: "The handbook calls the target a regional competitor without a size; the figures keep it clearly smaller than the acquirer, as the 24-month plan implies."
+    status: proposed
+  - id: deal-calendar
+    value: "deal signed 1 July 2024; completion and Day 1 on 1 November 2024 (month 0); tranche 1 November 2024 to April 2025; tranche 2 May 2025 to January 2026; tranche 3 February to October 2026; peak freeze from mid-November to early January"
+    used_in: [case, statement-of-work, roadmap, migration-plan, deck]
+    why: "The handbook gives months 0-6, 6-15 and 15-24 without a calendar; the dates fall inside the strategy calendar of the stock visibility case."
+    status: proposed
+  - id: integration-budget
+    value: "integration budget EUR 34 million over 24 months, fixed at the deal; architecture work about EUR 1.9 million of it; run-rate synergies of EUR 15 million a year from month 24, of which technology EUR 6 million"
+    used_in: [case, statement-of-work, deck]
+    why: "The handbook says the budget was fixed at the deal and that synergy targets were agreed with the board, without figures."
+    status: proposed
+  - id: target-estate
+    value: "Vantmoor webshop run by its platform partner on Google Cloud (Google Kubernetes Engine, Cloud SQL, Memorystore, Cloud Load Balancing) on a commerce platform version out of vendor support; Vantmoor ERP in a colocation hall, out of vendor support; own point-of-sale; supplier collaboration portal in Vantmoor's Azure landing zone; one directory forest"
+    used_in: [case, migration-plan]
+    why: "The handbook names an unsupported ERP, a webshop on an end-of-life platform and a better supplier portal, and says both companies used the same cloud provider with different landing zones; the partner hosting on Google Cloud and the products are illustrative (they let the examples cover the Google Cloud icon pack)."
+    status: proposed
+  - id: work-package-detail
+    value: "names, owners, quarters and dependencies of the 19 work packages; the gap counts per tranche (31, 27, 16)"
+    used_in: [roadmap, deck]
+    why: "The handbook gives 74 gaps, 19 work packages, three tranches and the critical path, not the list."
+    status: proposed
+  - id: bridge-list
+    value: "the nine temporary bridges and their removal dates; the remaining bridge is the supplier portal's link to the acquirer's ERP, removed when that ERP is replaced"
+    used_in: [roadmap, migration-plan]
+    why: "The handbook gives a peak of nine bridges and one remaining, not what they were."
+    status: proposed
+  - id: customer-migration
+    value: "account matching rules (exact email, then name and postcode); consent message with 30 days to answer; unanswered accounts kept separate with a new sign-in; first rehearsal on 2 September 2025; cutover planned 6 October 2025, moved to 3 November 2025"
+    used_in: [case, roadmap, migration-plan]
+    why: "The handbook reports 11% shared emails, a four-week delay and a matching and consent process, not the rules or dates."
+    status: proposed
+  - id: store-waves
+    value: "five waves of 8 stores from March to September 2026, each over two weeks, none between mid-November and early January"
+    used_in: [roadmap, migration-plan]
+    why: "The handbook gives waves of 8 and no store in the peak freeze; 40 stores gives five waves."
+    status: proposed
+  - id: architecture-team
+    value: "architecture team for the integration: chief architect (lead, 50%), three domain architects (commerce, merchandising, supply chain, 50% each), one data architect and one infrastructure architect full time, two acquired architects from month 3"
+    used_in: [statement-of-work]
+    why: "The handbook names the chief architect and the domain councils; the allocation is illustrative."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [statement-of-work, roadmap, migration-plan, deck]
+    why: "The handbook gives no dates; the documents are dated in the deal calendar above."
+    status: proposed

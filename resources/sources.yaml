@@ -55,3 +55,96 @@ sources:
     title: "Stock visibility case: illustrative assumptions (cases/stock-visibility/assumptions.yaml)"
     publisher: "DocForge enterprise architecture examples"
     date: "2026-12-08"
+  - id: port-handbook-6-2
+    title: "Enterprise Architecture Handbook, Section 6.2: Writing and cascading enterprise principles"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.qmd"
+  - id: port-handbook-6-4
+    title: "Enterprise Architecture Handbook, Section 6.4: Guardrails and paved roads"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.qmd"
+  - id: port-handbook-6-5
+    title: "Enterprise Architecture Handbook, Section 6.5: Exceptions and dispensations"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.qmd"
+  - id: port-handbook-6-6
+    title: "Enterprise Architecture Handbook, Section 6.6: Harmonizing principles and standards after the acquisition"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.qmd"
+  - id: port-handbook-11-7
+    title: "Enterprise Architecture Handbook, Section 11.7: Rationalizing the reference retailer's portfolio"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch11-application-portfolio-management.qmd"
+  - id: port-handbook-13-2
+    title: "Enterprise Architecture Handbook, Section 13.2: Standards catalogue and technology radar"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch13-technology-architecture-and-standards.qmd"
+  - id: port-handbook-13-7
+    title: "Enterprise Architecture Handbook, Section 13.7: Consolidating the database estate"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch13-technology-architecture-and-standards.qmd"
+  - id: port-handbook-14-3
+    title: "Enterprise Architecture Handbook, Section 14.3: Multi-cloud, sovereignty and exit"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch14-cloud-and-platform-strategy.qmd"
+  - id: port-handbook-14-4
+    title: "Enterprise Architecture Handbook, Section 14.4: Platform portfolio"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch14-cloud-and-platform-strategy.qmd"
+  - id: port-assumptions
+    title: "Portfolio rationalization case: illustrative assumptions (cases/portfolio-rationalization/assumptions.yaml)"
+    publisher: "DocForge enterprise architecture examples"
+    date: "2026-12-08"
+  - id: acq-handbook-a4
+    title: "Enterprise Architecture Handbook, Appendix A.4: Integrating an acquisition"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd"
+  - id: acq-handbook-16-7
+    title: "Enterprise Architecture Handbook, Section 16.7: Integration roadmap"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.qmd"
+  - id: acq-handbook-16-6
+    title: "Enterprise Architecture Handbook, Section 16.6: Migration planning"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.qmd"
+  - id: acq-handbook-19-3
+    title: "Enterprise Architecture Handbook, Section 19.3: Mergers and acquisitions"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch19-enterprise-transformation-and-modernization.qmd"
+  - id: acq-handbook-6-6
+    title: "Enterprise Architecture Handbook, Section 6.6: Harmonizing after the acquisition"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch06-enterprise-principles-policies-and-standards.qmd"
+  - id: acq-handbook-10-8
+    title: "Enterprise Architecture Handbook, Section 10.8: A single view of stock"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch10-enterprise-information-and-data-architecture.qmd"
+  - id: acq-handbook-15-7
+    title: "Enterprise Architecture Handbook, Section 15.7: Operational resilience"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd"
+  - id: acq-assumptions
+    title: "Acquisition integration case: illustrative assumptions (cases/acquisition-integration/assumptions.yaml)"
+    publisher: "DocForge enterprise architecture examples"
+    date: "2026-12-08"
+  - id: acq-handbook
+    title: "Enterprise Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"

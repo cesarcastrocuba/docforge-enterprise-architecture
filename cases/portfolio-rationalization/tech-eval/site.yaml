@@ -1,0 +1,5 @@
+summary: "Which relational database is the enterprise standard for new transactional workloads, and why the estate goes from nine products to six."
+section: "13.7"
+shows:
+  - "A weighted multi-criteria evaluation generated from a CSV file"
+  - "A sensitivity table and the migration evidence behind the scores"

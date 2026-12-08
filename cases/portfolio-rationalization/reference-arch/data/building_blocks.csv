@@ -1,0 +1,16 @@
+id,name,kind,domain,realises,description,standard,lifecycle,owner
+ABB-01,Service runtime,abb,technology,,"Runs a containerized service with scaling, health checks and zero-downtime deployment",,current,Developer platform
+ABB-02,API exposure,abb,application,,"Publishes a service's API as a product with security, quotas and a portal entry",,current,Integration platform
+ABB-03,Transactional data store,abb,data,,"Holds the service's own data with backup, encryption and point-in-time restore by default",,current,Developer platform
+ABB-04,Workload identity and secrets,abb,technology,,Gives the service an identity and its secrets without shared credentials,,current,Security architecture
+ABB-05,Observability,abb,technology,,"Collects traces, metrics and logs and alerts the owning team",,current,Developer platform
+ABB-06,Delivery pipeline,abb,technology,,"Builds, tests, scans and deploys from the repository, applying the guardrails",,current,Developer platform
+ABB-07,Cost allocation,abb,technology,,Tags every resource to an application and a team before it runs,,current,Cloud centre of excellence
+SBB-01,Azure Kubernetes Service with the platform's service template,sbb,technology,ABB-01,"Shared clusters per environment; one namespace per service; autoscaling and pod disruption budgets by default",Kubernetes,current,Developer platform
+SBB-02,Azure API Management with the developer portal,sbb,application,ABB-02,Product per domain API; OAuth 2.0 through enterprise identity; quotas per consumer,OpenAPI 3.1,current,Integration platform
+SBB-03,Azure Database for PostgreSQL flexible server,sbb,data,ABB-03,"Zone-redundant high availability; geo-redundant backup; private endpoint only",PostgreSQL,current,Developer platform
+SBB-04,Entra workload identity and Key Vault,sbb,technology,ABB-04,"Federated identity for the service account; secrets in a vault per environment",OAuth 2.0,current,Security architecture
+SBB-05,Azure Monitor with OpenTelemetry,sbb,technology,ABB-05,"OpenTelemetry SDK in the template; workspace per domain; alerts to the team's on-call",OpenTelemetry,current,Developer platform
+SBB-06,Pipeline templates with policy checks,sbb,technology,ABB-06,"Template pipeline with tests, dependency and image scans, and the 14 automated standards",,current,Developer platform
+SBB-07,Tagging policy in the landing zone,sbb,technology,ABB-07,Resources without application and team tags are denied,Azure Policy,current,Cloud centre of excellence
+SBB-08,Self-managed PostgreSQL on virtual machines,sbb,data,ABB-03,Database servers in the data centre; no new instances,PostgreSQL,containment,Database team

@@ -1,0 +1,6 @@
+summary: "How eleven Vantmoor workloads move, change or stop in three waves, with rehearsed cutovers, rollbacks and decommissioning."
+section: "16.6"
+shows:
+  - "Today, transition and target deployment views drawn from one infrastructure model, in the outline style"
+  - "The acquired webshop on Google Cloud with Google Cloud icons"
+  - "Workload inventory, strategy summary and waves generated from a CSV file"

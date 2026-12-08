@@ -1,0 +1,5 @@
+summary: "What the web service paved road gives a team, on which platform building blocks, and what conformance means."
+section: "6.4, 14.4"
+shows:
+  - "Architecture and solution building blocks generated from a CSV file"
+  - "A container diagram in the cloud style with Kubernetes icons and a deployment on Azure"

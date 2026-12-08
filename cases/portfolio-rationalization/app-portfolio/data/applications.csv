@@ -1,0 +1,38 @@
+id,name,owner,capability,business_value,technical_fit,annual_cost,users,time,lifecycle
+checkout,Checkout,Commerce,order-capture,5,4,640000.00,2400000,,active
+store-pos,Store POS,Store technology,order-capture,5,3,1180000.00,6200,,active
+marketplace-connector,Marketplace Connector,Commerce,order-capture,2,1,210000.00,40,,retiring
+call-centre-order-tool,Call-Centre Order Tool,Customer service,order-capture,2,2,260000.00,310,,retiring
+order-orchestration,Order Orchestration Service,Commerce,order-orchestration,5,4,520000.00,350,,planned
+web-shop,Web Shop,Commerce,order-capture,4,2,890000.00,2400000,,active
+mobile-app,Mobile App,Commerce,customer-identity,4,3,380000.00,610000,,active
+customer-identity,Customer Identity Service,Commerce,customer-identity,4,4,170000.00,2900000,,active
+crm,CRM,Customer service,customer-profile,3,2,720000.00,540,,active
+loyalty-platform,Loyalty Platform,Marketing,loyalty-management,3,2,450000.00,1800000,,active
+returns-portal,Returns Portal,Store operations,returns-management,3,3,150000.00,300000,,active
+payment-service,Payment Service,Finance,order-payment,5,4,330000.00,2400000,,active
+message-service,Customer Message Service,Marketing,customer-communication,4,4,120000.00,2900000,,active
+order-status-notifier,Order Status Notifier,Commerce,customer-order-service,2,2,60000.00,0,,retiring
+gift-card-system,Gift Card System,Finance,order-payment,2,3,90000.00,6200,,active
+store-stock-system,Store Stock System,Store technology,stock-visibility,4,2,610000.00,6200,,active
+stock-data-product,Stock Data Product,Supply chain,stock-visibility,5,4,410000.00,0,,planned
+forecasting-tool,Forecasting Tool,Supply chain,demand-forecasting,4,2,340000.00,60,,active
+wms,Warehouse Management System,Logistics,warehouse-operations,4,3,980000.00,1400,,active
+tms,Transport Management System,Logistics,transport-management,3,3,290000.00,120,,active
+carrier-gateway,Carrier Gateway,Logistics,carrier-management,4,3,140000.00,90,,active
+delivery-slot-booking,Delivery Slot Booking,Logistics,last-mile,3,2,110000.00,420000,,active
+store-picking-app,Store Picking App,Store technology,store-fulfilment,3,3,95000.00,2900,,active
+locker-service,Click-and-Collect Lockers,Store operations,store-fulfilment,2,3,70000.00,38,,active
+pim,PIM,Merchandising,product-information,4,3,420000.00,180,,active
+merch-planning-suite,Merchandise Planning Suite,Merchandising,assortment-planning,4,2,690000.00,95,,active
+space-planning-tool,Space Planning Tool,Merchandising,range-space,2,3,130000.00,25,,active
+price-engine,Price Engine,Commercial,price-setting,5,3,360000.00,70,,active
+promotion-engine,Promotion Engine,Commercial,promotion-execution,4,3,240000.00,85,,active
+legacy-promotions-tool,Legacy Promotions Tool,Commercial,promotion-execution,2,1,180000.00,12,,retiring
+supplier-portal,Supplier Portal,Purchasing,supplier-collaboration,3,2,200000.00,1100,,active
+data-warehouse,Data Warehouse,Data and analytics,marketing-analytics,3,2,820000.00,400,,active
+reporting-tool-a,Reporting Tool A,Data and analytics,performance-management,2,3,160000.00,650,,active
+reporting-tool-b,Reporting Tool B,Data and analytics,performance-management,2,2,140000.00,210,,retiring
+store-dashboard,Legacy Store Dashboard,Store technology,performance-management,2,2,75000.00,19,,retiring
+file-transfer-hub,File Transfer Hub,Integration,application-data-management,2,1,95000.00,0,,active
+service-bus,Enterprise Service Bus,Integration,application-data-management,2,3,310000.00,0,,active
