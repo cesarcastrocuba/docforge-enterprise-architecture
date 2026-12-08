@@ -1,0 +1,44 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: erp-datacentre-exit
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, as in the stock visibility case"
+    used_in: [case]
+    why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
+    status: proposed
+  - id: programme-calendar
+    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026; merchandise planning in May 2027; finance and procurement planned for March 2028, moved to April 2028; ERP switched off in May 2028 (month 34); vendor end of support in June 2028; final data centre wave by September 2028"
+    used_in: [case, sad, migration-plan, tco, arch-contract, deck]
+    why: "The handbook gives durations (three years, month 34, seven months to peak) and the order of the slices, not a calendar; the dates keep the acquisition case's tranche 3 (2026) on the legacy ERP for finance."
+    status: proposed
+  - id: erp-cost
+    value: "legacy ERP total cost of ownership about EUR 21.4 million a year: EUR 13.9 million inside the IT budget (licences and support 6.2, infrastructure and data centre share 3.6, staff and contractors 4.1) and EUR 7.5 million outside it (35%); extended support adds 18% a year to licence and support"
+    used_in: [case, tco, deck]
+    why: "The handbook gives the 35% outside the IT budget and rising extended support costs, not the amounts."
+    status: proposed
+  - id: option-costs
+    value: "five-year costs of the three options in the TCO data file: retain on extended support, single full-scope ERP, three slices"
+    used_in: [tco, deck]
+    why: "The handbook compares the options in words; the amounts are illustrative and only their ranking is meant."
+    status: proposed
+  - id: order-volumes
+    value: "about 160,000 orders a day across channels at peak, 2,000 order events a second at the Saturday peak; order and stock services on Azure Kubernetes Service with managed PostgreSQL, multi-region tier for orders"
+    used_in: [sad]
+    why: "Derived from the retailer's size; the handbook gives no volumes for the order platform."
+    status: proposed
+  - id: wave-1-detail
+    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective); the July 2025 replenishment cutover date; two-week parallel periods"
+    used_in: [migration-plan]
+    why: "The handbook names four of the seven applications and the approaches by count; AWS is used as the illustrative exit target so the examples cover its icon pack."
+    status: proposed
+  - id: integration-partner
+    value: "the finance and procurement slice is implemented by a system integrator under a fixed-scope contract with architecture clauses; contract signed in October 2026"
+    used_in: [arch-contract]
+    why: "The handbook describes supplier architecture clauses in general and the slice's SaaS disposition; the partner and dates are illustrative."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [sad, migration-plan, tco, arch-contract, deck]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

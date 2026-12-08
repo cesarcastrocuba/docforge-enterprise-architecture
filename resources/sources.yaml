@@ -192,3 +192,52 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-08"
     url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"
+  - id: erp-handbook-19-6
+    title: "Enterprise Architecture Handbook, Section 19.6: Retiring the legacy ERP"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch19-enterprise-transformation-and-modernization.qmd"
+  - id: erp-handbook-14-6
+    title: "Enterprise Architecture Handbook, Section 14.6: First data centre exit wave"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch14-cloud-and-platform-strategy.qmd"
+  - id: erp-handbook-14-3
+    title: "Enterprise Architecture Handbook, Section 14.3: Multi-cloud, sovereignty and exit"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch14-cloud-and-platform-strategy.qmd"
+  - id: erp-handbook-17-4
+    title: "Enterprise Architecture Handbook, Section 17.4: Total cost of ownership"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch17-investment-portfolio-and-value-management.qmd"
+  - id: erp-handbook-18-3
+    title: "Enterprise Architecture Handbook, Section 18.3: Architecture contracts"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch18-enterprise-architecture-governance.qmd"
+  - id: erp-handbook-12-3
+    title: "Enterprise Architecture Handbook, Section 12.3: API strategy and API products"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.qmd"
+  - id: erp-handbook-13-5
+    title: "Enterprise Architecture Handbook, Section 13.5: Hosting and infrastructure portfolio"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch13-technology-architecture-and-standards.qmd"
+  - id: erp-handbook-19-2
+    title: "Enterprise Architecture Handbook, Section 19.2: Portfolio-level modernization"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch19-enterprise-transformation-and-modernization.qmd"
+  - id: erp-assumptions
+    title: "ERP and data centre exit case: illustrative assumptions (cases/erp-datacentre-exit/assumptions.yaml)"
+    publisher: "DocForge enterprise architecture examples"
+    date: "2026-12-08"
+  - id: erp-handbook
+    title: "Enterprise Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"

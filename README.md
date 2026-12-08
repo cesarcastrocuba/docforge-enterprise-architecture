@@ -32,6 +32,7 @@ Handbook* builds.
 | [Rationalizing the application and technology estate](cases/portfolio-rationalization/case.md) | Which applications and technologies do we keep, change or remove, in what order, and what rules stop the estate from growing back? | Application portfolio, technology evaluation, principles, reference architecture, deck |
 | [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, roadmap, migration plan, deck |
 | [Keeping important business services within tolerance](cases/operational-resilience/case.md) | Which services must not fail, how much disruption can each tolerate, and can we prove we stay within it? | Continuity plan, threat model, ADR, risk register, deck |
+| [Retiring the ERP and leaving the data centre](cases/erp-datacentre-exit/case.md) | How do we retire the ERP within its end of support, without a failed cutover, and leave the data centre as we go? | Software architecture document with two ADRs, migration plan, total cost of ownership, architecture contract, deck |
 
 Each `case.md` tells its case in the same order: the enterprise and its
 drivers, the current state, the problem, objectives and measures, scope,
@@ -62,6 +63,9 @@ the same way in every case.
 | Continuity plan (`bcdr`) | ISO 22301:2019, ISO/TS 22317:2021 |
 | Threat model (`threat-model`) | STRIDE per element, OWASP Threat Modeling Process |
 | Risk register (`risk-register`) | ISO 31000:2018 |
+| Software architecture document (`sad`) | arc42 9.1, C4 model, ISO/IEC/IEEE 42010:2022 viewpoints annex |
+| Total cost of ownership (`tco`) | FinOps Framework cost categories |
+| Architecture contract (`arch-contract`, kind contract) | TOGAF Standard, 10th Edition, architecture contracts |
 
 ## Documents still to come
 

@@ -1,0 +1,30 @@
+# Wave 1 of the data centre exit, described once. The migration plan draws it
+# today, in transition and in the target. The three rehosted services are one box.
+# Each data centre instance is retired and its cloud instance is new, rather than
+# moved: a move would hand the old instance's direct ERP links to the new one.
+type: infra-model
+id: wave1
+title: Data centre exit, wave 1
+zones:
+  - {id: dc, label: Primary data centre, kind: site, contains: [oms-dc, stockif-dc, svc-dc, msg-dc, rpt-dc, erp]}
+  - {id: cloud, label: Primary cloud, kind: cloud, description: Landing zone, contains: [oms, stockif, svc]}
+elements:
+  - {id: oms-dc, kind: workload, label: Order management, technology: Virtual machines, description: Single site, state: retired}
+  - {id: stockif-dc, kind: workload, label: Stock interfaces, technology: ERP interfaces, description: Stock ledger, state: retired}
+  - {id: svc-dc, kind: workload, label: Three services, technology: Virtual machines, description: "Replenishment, payments, refunds", state: retired}
+  - {id: msg-dc, kind: workload, label: Collection messages, technology: In-house, description: Click and collect, state: retired}
+  - {id: rpt-dc, kind: workload, label: Store reporting, technology: Duplicate tool, description: Retired, state: retired}
+  - {id: erp, kind: store, label: Legacy ERP, technology: Stays, description: Until switch-off}
+  - {id: oms, kind: workload, label: Order management, technology: Kubernetes, description: Multi-region, state: new}
+  - {id: stockif, kind: workload, label: Stock APIs, technology: Integration platform, description: Encapsulate ERP, state: new}
+  - {id: svc, kind: workload, label: Three services, technology: Virtual machines, description: Multi-zone, state: new}
+  - {id: saas, kind: system, label: Messaging SaaS, description: Replaces in-house, state: new}
+relations:
+  - {from: oms-dc, to: erp, label: Orders, technology: Database link}
+  - {from: stockif-dc, to: erp, label: Stock ledger, technology: Direct SQL}
+  - {from: svc-dc, to: erp, label: Reads, technology: Direct SQL}
+  - {from: msg-dc, to: oms-dc, label: Order status, technology: Polling}
+  - {from: oms, to: stockif, label: Stock, technology: API}
+  - {from: stockif, to: erp, label: Stock ledger, technology: Private link}
+  - {from: svc, to: stockif, label: Stock, technology: API}
+  - {from: oms, to: saas, label: Messages, technology: HTTPS}
