@@ -1,0 +1,5 @@
+summary: "The architecture contract with the system integrator that implements the finance and procurement slice on a SaaS ERP: conformance, data, exit and acceptance clauses."
+section: "18.3"
+shows:
+  - "An architecture contract with a supplier, with the clauses the handbook lists for partners"
+  - "Conformance requirements, measures, a dispensation and the signature table"

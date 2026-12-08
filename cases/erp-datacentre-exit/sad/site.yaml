@@ -1,0 +1,5 @@
+summary: "How the ERP's order and stock functions are rebuilt as a platform behind the existing API products, with finance postings that survive the finance cutover."
+section: "19.6, 14.6"
+shows:
+  - "arc42 with C4 context, container and component views, a sequence and a deployment view"
+  - "Two escalated decision records indexed from the document"

@@ -1,0 +1,85 @@
+scenario,category,item,year,amount,kind
+Retain on extended support,Licences,"Legacy ERP licences and support (extended support from year 4)",1,6200000.00,opex
+Retain on extended support,Licences,"Legacy ERP licences and support (extended support from year 4)",2,6200000.00,opex
+Retain on extended support,Licences,"Legacy ERP licences and support (extended support from year 4)",3,6200000.00,opex
+Retain on extended support,Licences,"Legacy ERP licences and support (extended support from year 4)",4,7316000.00,opex
+Retain on extended support,Licences,"Legacy ERP licences and support (extended support from year 4)",5,8633000.00,opex
+Retain on extended support,Infrastructure,"Legacy ERP infrastructure and data centre share",1,3600000.00,opex
+Retain on extended support,Infrastructure,"Legacy ERP infrastructure and data centre share",2,3600000.00,opex
+Retain on extended support,Infrastructure,"Legacy ERP infrastructure and data centre share",3,3600000.00,opex
+Retain on extended support,Infrastructure,"Legacy ERP infrastructure and data centre share",4,3600000.00,opex
+Retain on extended support,Infrastructure,"Legacy ERP infrastructure and data centre share",5,3600000.00,opex
+Retain on extended support,People,"Legacy ERP staff and contractors",1,4100000.00,opex
+Retain on extended support,People,"Legacy ERP staff and contractors",2,4100000.00,opex
+Retain on extended support,People,"Legacy ERP staff and contractors",3,4100000.00,opex
+Retain on extended support,People,"Legacy ERP staff and contractors",4,4100000.00,opex
+Retain on extended support,People,"Legacy ERP staff and contractors",5,4100000.00,opex
+Retain on extended support,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",1,7500000.00,opex
+Retain on extended support,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",2,7500000.00,opex
+Retain on extended support,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",3,7500000.00,opex
+Retain on extended support,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",4,7500000.00,opex
+Retain on extended support,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",5,7500000.00,opex
+Single full-scope ERP,Licences,"Legacy ERP licences and support until cutover",1,6200000.00,opex
+Single full-scope ERP,Licences,"Legacy ERP licences and support until cutover",2,6200000.00,opex
+Single full-scope ERP,Licences,"Legacy ERP licences and support until cutover",3,6200000.00,opex
+Single full-scope ERP,Infrastructure,"Legacy ERP infrastructure and data centre share until cutover",1,3600000.00,opex
+Single full-scope ERP,Infrastructure,"Legacy ERP infrastructure and data centre share until cutover",2,3600000.00,opex
+Single full-scope ERP,Infrastructure,"Legacy ERP infrastructure and data centre share until cutover",3,3600000.00,opex
+Single full-scope ERP,People,"Legacy ERP staff and contractors until cutover",1,4100000.00,opex
+Single full-scope ERP,People,"Legacy ERP staff and contractors until cutover",2,4100000.00,opex
+Single full-scope ERP,People,"Legacy ERP staff and contractors until cutover",3,4100000.00,opex
+Single full-scope ERP,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",1,7500000.00,opex
+Single full-scope ERP,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",2,7500000.00,opex
+Single full-scope ERP,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",3,7500000.00,opex
+Single full-scope ERP,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",4,5000000.00,opex
+Single full-scope ERP,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",5,5000000.00,opex
+Single full-scope ERP,Build,"Full-scope ERP implementation (one cutover)",1,9000000.00,capex
+Single full-scope ERP,Build,"Full-scope ERP implementation (one cutover)",2,12000000.00,capex
+Single full-scope ERP,Build,"Full-scope ERP implementation (one cutover)",3,9000000.00,capex
+Single full-scope ERP,Licences,"Full-scope ERP subscription",1,2000000.00,opex
+Single full-scope ERP,Licences,"Full-scope ERP subscription",2,2000000.00,opex
+Single full-scope ERP,Licences,"Full-scope ERP subscription",3,2000000.00,opex
+Single full-scope ERP,Licences,"Full-scope ERP subscription",4,7000000.00,opex
+Single full-scope ERP,Licences,"Full-scope ERP subscription",5,7000000.00,opex
+Single full-scope ERP,People,"Full-scope ERP staff",4,2500000.00,opex
+Single full-scope ERP,People,"Full-scope ERP staff",5,2500000.00,opex
+Single full-scope ERP,Infrastructure,"Residual infrastructure",4,400000.00,opex
+Single full-scope ERP,Infrastructure,"Residual infrastructure",5,400000.00,opex
+Three slices,Licences,"Legacy ERP licences and support until switch-off",1,6200000.00,opex
+Three slices,Licences,"Legacy ERP licences and support until switch-off",2,6200000.00,opex
+Three slices,Licences,"Legacy ERP licences and support until switch-off",3,5700000.00,opex
+Three slices,Infrastructure,"Legacy ERP infrastructure and data centre share until switch-off",1,3600000.00,opex
+Three slices,Infrastructure,"Legacy ERP infrastructure and data centre share until switch-off",2,3400000.00,opex
+Three slices,Infrastructure,"Legacy ERP infrastructure and data centre share until switch-off",3,3000000.00,opex
+Three slices,People,"Legacy ERP staff and contractors until switch-off",1,4100000.00,opex
+Three slices,People,"Legacy ERP staff and contractors until switch-off",2,3900000.00,opex
+Three slices,People,"Legacy ERP staff and contractors until switch-off",3,3300000.00,opex
+Three slices,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",1,7500000.00,opex
+Three slices,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",2,6300000.00,opex
+Three slices,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",3,5000000.00,opex
+Three slices,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",4,3000000.00,opex
+Three slices,Outside IT,"Manual reconciliation, store workarounds, stock spreadsheets",5,3000000.00,opex
+Three slices,Build,"Decoupling: 96 direct interfaces to 11 behind APIs",1,2000000.00,capex
+Three slices,Build,"Order and stock platform build (slice 1)",1,6000000.00,capex
+Three slices,Build,"Order and stock platform build (slice 1)",2,3000000.00,capex
+Three slices,Build,"Merchandise planning SaaS implementation (slice 2)",1,1000000.00,capex
+Three slices,Build,"Merchandise planning SaaS implementation (slice 2)",2,1500000.00,capex
+Three slices,Build,"Finance and procurement SaaS implementation (slice 3)",2,2500000.00,capex
+Three slices,Build,"Finance and procurement SaaS implementation (slice 3)",3,4500000.00,capex
+Three slices,Infrastructure,"Order and stock platform run cost",2,800000.00,opex
+Three slices,Infrastructure,"Order and stock platform run cost",3,1600000.00,opex
+Three slices,Infrastructure,"Order and stock platform run cost",4,1600000.00,opex
+Three slices,Infrastructure,"Order and stock platform run cost",5,1600000.00,opex
+Three slices,Licences,"Merchandise planning SaaS subscription",2,500000.00,opex
+Three slices,Licences,"Merchandise planning SaaS subscription",3,1400000.00,opex
+Three slices,Licences,"Merchandise planning SaaS subscription",4,1400000.00,opex
+Three slices,Licences,"Merchandise planning SaaS subscription",5,1400000.00,opex
+Three slices,Licences,"Finance and procurement SaaS subscription",2,600000.00,opex
+Three slices,Licences,"Finance and procurement SaaS subscription",3,2400000.00,opex
+Three slices,Licences,"Finance and procurement SaaS subscription",4,3200000.00,opex
+Three slices,Licences,"Finance and procurement SaaS subscription",5,3200000.00,opex
+Three slices,Migration,"Two parallel month-end closes and contingency",3,800000.00,opex
+Three slices,People,"Staff for the platform and the two SaaS products",4,3000000.00,opex
+Three slices,People,"Staff for the platform and the two SaaS products",5,3000000.00,opex
+Three slices,Infrastructure,"Residual infrastructure",4,300000.00,opex
+Three slices,Infrastructure,"Residual infrastructure",5,300000.00,opex

@@ -1,0 +1,6 @@
+summary: "Wave 1 of the data centre exit: seven important-service applications out of the owned data centre before the peak freeze, with an exit plan to a second provider."
+section: "14.6"
+shows:
+  - "Today, transition and target deployment views drawn from one infrastructure model"
+  - "The order management system's exit target on AWS with AWS icons"
+  - "Workload inventory, strategy summary and waves generated from a CSV file"

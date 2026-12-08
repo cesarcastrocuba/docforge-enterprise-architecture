@@ -16,6 +16,5 @@
 #   layered-view         portfolio-rationalization, acquisition-integration
 #   value-stream         stock-visibility (the diagram)
 pending:
-  document_types: [sad, rfc, lld, tco, readiness, arch-review, postmortem, gap-analysis, value-stream, statement-of-work, tech-standards, business-case, operating-model]
-  diagram_types: [c4-component, layered-view, value-stream]
-  icon_packs: [aws]
+  document_types: [rfc, lld, readiness, arch-review, postmortem, gap-analysis, value-stream, statement-of-work, tech-standards, business-case, operating-model]
+  diagram_types: [layered-view, value-stream]

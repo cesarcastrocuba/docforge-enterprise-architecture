@@ -1,0 +1,9 @@
+id,name,strategy,wave,depends_on,complexity,owner,target
+WL-01,Order management system,replatform,1,WL-02,high,Order orchestration team,Kubernetes and managed PostgreSQL in the multi-region tier
+WL-02,Stock ledger interfaces of the ERP,replatform,1,,high,Integration platform team,Encapsulation APIs on the integration platform over a private link
+WL-03,Store replenishment service,rehost,1,WL-02,medium,Supply chain domain,Virtual machines in the multi-zone tier
+WL-04,Payment reconciliation service,rehost,1,,medium,Finance systems,Virtual machines in the multi-zone tier
+WL-05,Customer refunds service,rehost,1,,low,Commerce domain,Virtual machines in the multi-zone tier
+WL-06,Click-and-collect messaging,repurchase,1,WL-01,low,Commerce domain,SaaS messaging service
+WL-07,Duplicate store reporting tool,retire,1,,low,Store systems,Retired; its users moved to the data platform's store dashboards
+WL-08,Legacy ERP,retire,4,WL-01;WL-02,high,ERP programme,Stays in the data centre until switch-off in May 2028; replaced by the three slices

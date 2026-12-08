@@ -1,0 +1,75 @@
+---
+title: "Retire custom ERP reports opened by fewer than five people a year"
+doc_type: "adr"
+adr_id: 4
+status: "accepted"
+date: "2026-02-13"
+decision_makers:
+  - "Enterprise architecture board"
+consulted:
+  - "Programme design authority"
+  - "Finance and merchandising report owners"
+  - "Data platform team"
+informed:
+  - "All ERP users"
+tags:
+  - "erp"
+  - "reporting"
+  - "decommissioning"
+language: "en"
+---
+
+# Context and Problem Statement {#sec-context}
+
+The ERP carries hundreds of custom reports built over the years. Each one rebuilt on a new system costs design, build and test effort, and many are believed to be unused. Which custom reports should be rebuilt on the new systems or the data platform, and which retired?
+
+The decision was escalated to the enterprise architecture board because retiring reports without replacement removes something business units may believe they need [@erp-handbook-19-6].
+
+<!-- standards -->
+
+# Decision Drivers {#sec-decision_drivers}
+
+- Migrate only what the new systems need to operate.
+- Evidence of use, not assertions of need.
+- A safe way back for a report that turns out to matter.
+
+# Considered Options {#sec-considered_options}
+
+- Rebuild every custom report
+- Ask each business unit which reports to keep
+- Retire reports opened by fewer than five people in a year, from usage analysis
+
+# Decision Outcome {#sec-decision_outcome}
+
+Chosen option: "Retire reports opened by fewer than five people in a year, from usage analysis", because it rests on evidence of use and removes about 40% of the custom reports from the migration [@erp-handbook-19-6]. A retired report's definition and last output are archived; a report owner can ask for it to be rebuilt on the data platform, with the request handled as new demand.
+
+## Consequences {#sec-consequences}
+
+- Good, because about 40% fewer reports to rebuild, test and run.
+- Bad, because some users lose a report they opened rarely, such as for a year-end task.
+- Neutral, because year-end reports are checked by hand against the calendar before retirement.
+
+## Confirmation {#sec-confirmation}
+
+Usage logs of twelve months are analysed per report; the list of retired reports is published to all ERP users four weeks before each slice cutover. Requests to rebuild a retired report are counted; more than ten would trigger a review of the rule.
+
+# Pros and Cons of the Options {#sec-pros_and_cons}
+
+## Rebuild every custom report
+
+- Good, because nobody loses anything.
+- Bad, because it spends migration effort on reports that are not used.
+
+## Ask each business unit which reports to keep
+
+- Good, because owners are involved.
+- Bad, because owners rarely give up a report when asked.
+
+## Retire reports opened by fewer than five people in a year, from usage analysis
+
+- Good, because the rule is measurable and the same for everyone.
+- Bad, because rare but important reports need a manual check.
+
+# More Information {#sec-more_information}
+
+Decision record 0003 sets the slices whose migrations this rule reduces.
