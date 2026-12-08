@@ -31,6 +31,7 @@ Handbook* builds.
 | [One view of stock, from strategy to code](cases/stock-visibility/case.md) | What must be built, in what order, so an online customer is promised stock that exists, without making the ERP more central? | Architecture vision, capability map, data architecture, interface specification, ADR, deck |
 | [Rationalizing the application and technology estate](cases/portfolio-rationalization/case.md) | Which applications and technologies do we keep, change or remove, in what order, and what rules stop the estate from growing back? | Application portfolio, technology evaluation, principles, reference architecture, deck |
 | [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, roadmap, migration plan, deck |
+| [Keeping important business services within tolerance](cases/operational-resilience/case.md) | Which services must not fail, how much disruption can each tolerate, and can we prove we stay within it? | Continuity plan, threat model, ADR, risk register, deck |
 
 Each `case.md` tells its case in the same order: the enterprise and its
 drivers, the current state, the problem, objectives and measures, scope,
@@ -58,6 +59,9 @@ the same way in every case.
 | Data architecture (`data-architecture`) | DAMA-DMBOK, 2nd edition (revised 2024) |
 | Interface specification (`interface-spec`) | ISO/IEC/IEEE 29148, OpenAPI 3.1, RFC 9457 |
 | Architecture decision record (`adr`) | MADR 4.0.0 |
+| Continuity plan (`bcdr`) | ISO 22301:2019, ISO/TS 22317:2021 |
+| Threat model (`threat-model`) | STRIDE per element, OWASP Threat Modeling Process |
+| Risk register (`risk-register`) | ISO 31000:2018 |
 
 ## Documents still to come
 

@@ -1,0 +1,5 @@
+summary: "The technology risks of the important business services, from the nine vulnerabilities the scenario tests found to the two still open."
+section: "15.2, 15.7"
+shows:
+  - "Risks, assumptions, issues, dependencies and debt in one register generated from a CSV file"
+  - "A risk matrix with closed and open items against the board's risk tolerance"

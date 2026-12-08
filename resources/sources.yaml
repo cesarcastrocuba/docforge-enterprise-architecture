@@ -148,3 +148,47 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-08"
     url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"
+  - id: res-handbook-a5
+    title: "Enterprise Architecture Handbook, Appendix A.5: Responding to a resilience finding"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd"
+  - id: res-handbook-15-7
+    title: "Enterprise Architecture Handbook, Section 15.7: Operational resilience"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd"
+  - id: res-handbook-15-6
+    title: "Enterprise Architecture Handbook, Section 15.6: Operational resilience and continuity"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd"
+  - id: res-handbook-15-2
+    title: "Enterprise Architecture Handbook, Section 15.2: Enterprise risk management"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd"
+  - id: res-handbook-15-5
+    title: "Enterprise Architecture Handbook, Section 15.5: Control frameworks and compliance mapping"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd"
+  - id: res-handbook-17-2
+    title: "Enterprise Architecture Handbook, Section 17.2: Prioritization and portfolio balancing"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch17-investment-portfolio-and-value-management.qmd"
+  - id: res-handbook-18-4
+    title: "Enterprise Architecture Handbook, Section 18.4: Governance in federated and agile settings"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch18-enterprise-architecture-governance.qmd"
+  - id: res-assumptions
+    title: "Operational resilience case: illustrative assumptions (cases/operational-resilience/assumptions.yaml)"
+    publisher: "DocForge enterprise architecture examples"
+    date: "2026-12-08"
+  - id: res-handbook
+    title: "Enterprise Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"

@@ -1,0 +1,5 @@
+summary: "Why backup administration moved to a separate identity domain with immutable storage, and became a standard for every important service."
+section: "A.5, 15.7"
+shows:
+  - "A MADR 4.0.0 record that turns a tabletop finding into an enterprise standard"
+  - "Confirmation through a restore test, the checklist and landing zone policies"

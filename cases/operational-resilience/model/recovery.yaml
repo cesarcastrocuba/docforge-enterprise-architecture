@@ -1,0 +1,31 @@
+# The recovery path of the important business services, described once. The
+# continuity plan draws it today and after the change in its decision record.
+type: infra-model
+id: recovery
+title: Recovery path
+zones:
+  - {id: stores, label: Stores, kind: site, description: "180 stores", contains: [tills, store-srv]}
+  - {id: dc, label: Data centre, kind: site, contains: [prod-id, backup, disks]}
+  - {id: prod-id, label: Production identity, kind: network, contains: [store-acc, admin-grp]}
+  - {id: cloud, label: Primary cloud, kind: cloud, description: "Azure, no recovery role yet", contains: [rec-domain, vault]}
+  - {id: rec-domain, label: Recovery domain, kind: network, state: new, contains: [rec-id]}
+elements:
+  - {id: admins, kind: person, label: Backup admins, description: Infrastructure team}
+  - {id: tills, kind: workload, label: Tills, technology: Point-of-sale, description: Sell offline}
+  - {id: store-srv, kind: workload, label: Store servers, technology: Virtual machines, description: Stock and staff}
+  - {id: store-acc, kind: workload, label: Store accounts, technology: Directory, description: Staff and services}
+  - {id: admin-grp, kind: workload, label: Backup admin group, technology: Directory, description: Same directory, state: retired}
+  - {id: backup, kind: workload, label: Backup service, technology: Backup software, description: Schedules copies}
+  - {id: disks, kind: store, label: Backup disks, technology: Disk target, description: Deletable copies, state: retired}
+  - {id: vault, kind: store, label: Immutable vault, technology: Retention lock, description: "35 days, locked", state: new}
+  - {id: rec-id, kind: workload, label: Recovery identity, technology: Separate domain, description: Phishing-resistant, state: new}
+relations:
+  - {from: tills, to: store-srv, label: Sales, technology: Store LAN}
+  - {from: store-srv, to: store-acc, label: Authenticates, technology: Kerberos}
+  - {from: admins, to: admin-grp, label: Sign in, technology: Password and MFA}
+  - {from: admin-grp, to: backup, label: Administers, technology: Console}
+  - {from: admins, to: rec-id, label: Sign in, technology: FIDO2 key}
+  - {from: rec-id, to: backup, label: Administers, technology: Console}
+  - {from: store-srv, to: backup, label: Backed up, technology: Agent}
+  - {from: backup, to: disks, label: Writes copies, technology: Block}
+  - {from: backup, to: vault, label: Writes copies, technology: HTTPS}

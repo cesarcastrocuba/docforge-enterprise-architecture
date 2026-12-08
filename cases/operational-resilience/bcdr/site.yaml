@@ -1,0 +1,6 @@
+summary: "Six important business services with impact tolerances, the strategies that keep them within tolerance, and what the scenario tests measured."
+section: "15.7, A.5"
+shows:
+  - "Business impact analysis and test results generated from a CSV file"
+  - "The recovery path before and after the separate recovery domain, from one infrastructure model"
+  - "A restore sequence from the immutable vault"

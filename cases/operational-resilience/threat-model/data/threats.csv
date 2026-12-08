@@ -1,0 +1,31 @@
+id,element,stride,title,likelihood,impact,mitigation,status,residual
+T-01,admin,S,Phished administrator credentials are used to sign in to the recovery domain,medium,high,Hardware security keys only; no password sign-in; privileged access workstations,mitigated,low
+T-02,admin,R,An administrator denies deleting a restore point,low,medium,Every action logged to the audit log and the security monitoring; deletion needs a second administrator,mitigated,low
+T-03,recid,S,An attacker in production signs in to the recovery domain through a trust or a shared account,medium,high,No trust between the domains; no account exists in both; the standard forbids it,mitigated,low
+T-04,recid,T,A single administrator changes the recovery domain's sign-in policy,low,high,Policy changes need two administrators and raise an alert,mitigated,low
+T-05,recid,R,Recovery sign-ins cannot be attributed to a person,low,medium,Named accounts only; sign-in events to the audit log,mitigated,low
+T-06,recid,I,Recovery account names and roles leak from the production directory,low,medium,Recovery accounts are not mirrored in production; names follow no production pattern,mitigated,low
+T-07,recid,D,The recovery domain is unavailable during a crisis,low,high,Break-glass credentials sealed and held by the chief information security officer; tested twice a year,mitigated,low
+T-08,recid,E,A production administrator gains rights in the recovery domain,medium,high,Separate administrator population; quarterly access review by the chief information security officer,mitigated,low
+T-09,backup,S,A forged agent sends a poisoned backup stream,low,medium,Agents enrolled with certificates issued by the recovery domain,mitigated,low
+T-10,backup,T,An attacker shortens retention so that copies expire,medium,high,Retention lock in compliance mode: nobody can shorten it before it expires,mitigated,low
+T-11,backup,R,Changes to backup jobs are not attributable,low,medium,Job changes logged with the administrator's identity,mitigated,low
+T-12,backup,I,Backup data is read by someone who compromised production,medium,high,Copies encrypted with keys held in the recovery domain,mitigated,low
+T-13,backup,D,Ransomware encrypts the backup servers themselves,medium,high,Backup servers are not joined to the production directory and are managed only from the recovery domain; rebuilt from code,mitigated,low
+T-14,backup,E,The backup service account holds administrator rights in production,high,high,Service account moved to the recovery domain with push-only agent rights,mitigated,low
+T-15,vault,T,Copies are deleted or overwritten,high,high,Immutable vault with a 35-day retention lock,mitigated,low
+T-16,vault,R,Attempts to delete copies leave no trace,low,medium,Provider logs of the vault forwarded to the audit log,mitigated,low
+T-17,vault,I,Copies are read outside the retailer,low,high,Encryption with keys the retailer holds; private endpoint only,mitigated,low
+T-18,vault,D,The attacker was inside longer than the retention lock,medium,high,Monthly copy kept for 12 months under its own lock; dwell time measured in every incident,accepted,medium
+T-19,catalog,T,The catalogue is changed so that a restore picks an infected point,low,high,Restore points marked clean only by the malware scan; catalogue rebuildable from vault metadata,mitigated,low
+T-20,catalog,R,The audit log is altered to hide an action,low,medium,Audit log written once and copied to the security monitoring,mitigated,low
+T-21,catalog,I,The catalogue reveals which systems are backed up and when,low,low,Access limited to recovery administrators,mitigated,low
+T-22,catalog,D,The catalogue is lost with the backup servers,low,high,Rebuild the catalogue from vault metadata; procedure written but not yet tested,open,medium
+T-23,storesrv,S,A compromised store server impersonates another to the backup service,low,medium,Agent certificate per server,mitigated,low
+T-24,storesrv,T,Malware on store servers is backed up and restored with them,medium,high,Restore points scanned; the last clean point chosen before restoring; scanning covers 70% of store servers,open,medium
+T-25,storesrv,R,Changes on store servers cannot be traced after a restore,low,low,Server logs shipped to the security monitoring,mitigated,low
+T-26,storesrv,I,Staff data on store servers leaks during a restore,low,medium,Restores only into a clean isolated segment,mitigated,low
+T-27,storesrv,D,Store servers are encrypted and stores cannot order or receive stock,medium,high,Stores sell offline; servers restored from the vault within 12 hours,mitigated,medium
+T-28,storesrv,E,An attacker escalates from a store server to the backup agent,low,high,Agent runs with least privilege and can only push,mitigated,low
+T-29,dir,S,The production directory is compromised and its administrators impersonated,medium,high,Production identity cannot reach the recovery domain or the vault (the tabletop finding),mitigated,low
+T-30,dir,R,Directory changes made by the attacker are not attributable,medium,medium,Directory changes logged to the security monitoring,mitigated,low
