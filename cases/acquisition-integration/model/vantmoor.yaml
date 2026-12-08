@@ -1,0 +1,34 @@
+# The two estates, described once. Every deployment view of the migration plan
+# (today, transition, target) is drawn from this model. Directories, the PIM and
+# customer identity are left out to keep the views readable; the plan's tables
+# cover them.
+type: infra-model
+id: vantmoor
+title: Vantmoor integration
+zones:
+  - {id: partner-cloud, label: Google Cloud, kind: cloud, state: retired, contains: [webshop]}
+  - {id: colo, label: Vantmoor hall, kind: site, state: retired, contains: [vm-erp]}
+  - {id: vm-azure, label: Old Azure, kind: cloud, state: retired, contains: [vm-portal]}
+  - {id: stores, label: Stores, kind: site, description: "40 stores", contains: [vm-pos, std-pos]}
+  - {id: q-azure, label: Quillmere Azure, kind: cloud, contains: [commerce, portal]}
+  - {id: q-dc, label: Quillmere DC, kind: site, contains: [q-erp]}
+elements:
+  - {id: customers, kind: person, label: Customers, description: Both businesses}
+  - {id: webshop, kind: workload, label: Webshop, technology: Old platform, description: Shop and accounts, state: retired}
+  - {id: vm-erp, kind: store, label: Vantmoor ERP, technology: Unsupported, description: Finance and stock, state: retired}
+  - {id: vm-portal, kind: workload, label: Portal, technology: VMs, description: For suppliers, state: moved, moves_to: portal}
+  - {id: vm-pos, kind: workload, label: Old tills, technology: Own tills, description: 40 stores, state: retired}
+  - {id: std-pos, kind: workload, label: Store profile, technology: Group tills, description: Waves of 8, state: new}
+  - {id: commerce, kind: workload, label: Checkout, technology: Kubernetes, description: Orders and accounts}
+  - {id: portal, kind: workload, label: Portal, technology: VMs, description: For suppliers, state: new}
+  - {id: q-erp, kind: store, label: Quillmere ERP, technology: On-premises, description: Finance and stock}
+relations:
+  - {from: customers, to: webshop, label: Orders, technology: HTTPS}
+  - {from: customers, to: commerce, label: Orders, technology: HTTPS}
+  - {from: webshop, to: vm-erp, label: Orders, technology: VPN batch}
+  - {from: vm-pos, to: vm-erp, label: Sales, technology: Nightly batch}
+  - {from: vm-portal, to: vm-erp, label: Purchase orders, technology: API}
+  - {from: portal, to: q-erp, label: Purchase orders, technology: API}
+  - {from: vm-erp, to: q-erp, label: Ledger feed, technology: SFTP}
+  - {from: commerce, to: q-erp, label: Orders, technology: API}
+  - {from: std-pos, to: q-erp, label: Sales, technology: Events}

@@ -1,8 +1,120 @@
 # DocForge enterprise architecture examples
 
-Worked enterprise architecture cases from the *Enterprise Architecture
+Six worked enterprise architecture cases from the *Enterprise Architecture
 Handbook*, each with the documents an enterprise architect writes for it, built
-with [DocForge](https://github.com/cesarcastrocuba/docforge).
+with [DocForge](https://github.com/cesarcastrocuba/docforge) and its
+Architecture package.
+
+[DocForge's own site](https://cesarcastrocuba.github.io/docforge/) shows one
+invented sample per document type, and the
+[solutions architecture examples](https://github.com/cesarcastrocuba/docforge-solutions-architecture)
+work one system at a time. This repository works at the level of the whole
+enterprise: every case happens in the same company, the handbook's reference
+retailer, so the documents of one case are the context of the next.
+
+## The enterprise
+
+Quillmere Retail Group is a fictitious, mid-size omnichannel retailer: about 180
+stores, a web shop, a mobile app, a call centre and a marketplace channel; about
+150 applications, a legacy ERP reaching end of support, an owned data centre and
+a growing cloud estate. During its three-year strategy (2024 to 2026 in these
+examples) it acquires a regional competitor, Vantmoor Stores, becomes subject to
+operational resilience regulation, retires its ERP, exits its data centre and
+introduces generative AI in customer service. It runs the online checkout that
+the *Solutions Architecture Handbook* designs and the *Software Architecture
+Handbook* builds.
+
+## Cases
+
+| Case | The question | Documents |
+| --- | --- | --- |
+| [One view of stock, from strategy to code](cases/stock-visibility/case.md) | What must be built, in what order, so an online customer is promised stock that exists, without making the ERP more central? | Architecture vision, capability map, data architecture, interface specification, ADR, deck |
+| [Rationalizing the application and technology estate](cases/portfolio-rationalization/case.md) | Which applications and technologies do we keep, change or remove, in what order, and what rules stop the estate from growing back? | Application portfolio, technology evaluation, principles, reference architecture, deck |
+| [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, roadmap, migration plan, deck |
+| [Keeping important business services within tolerance](cases/operational-resilience/case.md) | Which services must not fail, how much disruption can each tolerate, and can we prove we stay within it? | Continuity plan, threat model, ADR, risk register, deck |
+
+Each `case.md` tells its case in the same order: the enterprise and its
+drivers, the current state, the problem, objectives and measures, scope,
+stakeholders, requirements and constraints, what is asked of the architects, how
+the documents answer it, the trade-offs accepted, what happened afterwards
+according to the handbook, the views, the tech stack, and the documents still
+to come.
+
+## Standards
+
+Every document follows the standard its DocForge profile names, so a type reads
+the same way in every case.
+
+| Document type | Standard |
+| --- | --- |
+| Architecture vision (`arch-vision`) | TOGAF Standard, 10th Edition, ADM Phase A |
+| Principles (`principles`) | TOGAF Standard, 10th Edition, architecture principles |
+| Statement of Architecture Work (`arch-contract`) | TOGAF Standard, 10th Edition, architecture governance |
+| Roadmap (`roadmap`) | TOGAF Standard, 10th Edition, ADM Phases E and F |
+| Capability map (`capability-map`) | BIZBOK Guide, TOGAF, CMMI maturity levels |
+| Application portfolio (`app-portfolio`) | Gartner TIME model, TOGAF Application Portfolio Catalog |
+| Technology evaluation (`tech-eval`) | Multi-criteria decision analysis, ISO/IEC 25010:2023 |
+| Reference architecture (`reference-arch`) | TOGAF building blocks, C4 model |
+| Migration plan (`migration-plan`) | AWS 7 Rs migration strategies, TOGAF ADM Phase F |
+| Data architecture (`data-architecture`) | DAMA-DMBOK, 2nd edition (revised 2024) |
+| Interface specification (`interface-spec`) | ISO/IEC/IEEE 29148, OpenAPI 3.1, RFC 9457 |
+| Architecture decision record (`adr`) | MADR 4.0.0 |
+| Continuity plan (`bcdr`) | ISO 22301:2019, ISO/TS 22317:2021 |
+| Threat model (`threat-model`) | STRIDE per element, OWASP Threat Modeling Process |
+| Risk register (`risk-register`) | ISO 31000:2018 |
+
+## Documents still to come
+
+Some documents of the cases need enterprise architecture types that DocForge is
+adding: gap analysis, value stream, statement of work, technology standards,
+business case and operating model, and the ArchiMate layered view and value
+stream diagrams. `coverage.yaml` lists them as pending, and each `case.md` names
+the documents that will use them.
+
+## Sources and figures
+
+The cases are derived from Appendix A and the worked examples of the chapters
+of the *Enterprise Architecture Handbook* by Franz César Castro Cuba, release
+v1.0.0, under CC BY-SA 4.0. Each `case.md` names the sections it comes from, and
+every document cites them.
+
+The handbook gives the method and the reference retailer's canonical facts, not
+every number. A figure it does not give is listed in the case's
+`assumptions.yaml`, with why it was chosen and where it is used, and is marked
+illustrative in the documents. The handbook leaves cloud products open, so the
+examples name Azure as the retailer's primary provider as an illustration, and
+Google Cloud as the hosting of the acquired retailer's webshop.
+
+## Repository layout
+
+```text
+cases/<case>/
+  case.md            the case narrative and its source
+  assumptions.yaml   every figure the handbook does not give
+  <document>/
+    draft.md         the DocForge draft
+    site.yaml        summary, handbook section and what the document shows
+    data/            CSV or YAML files that generated tables read
+resources/
+  sources.yaml       the bibliography the documents cite
+coverage.yaml        document and diagram types a later case will cover
+docforge.lock        the DocForge version that builds the repository
+```
+
+## Build
+
+```sh
+uv tool install "docforge @ $(sed -n 's/^source = //p' docforge.lock)@$(sed -n 's/^ref = //p' docforge.lock)"
+make build    # every document in every format
+make check    # validate every document
+make site     # the site pages and downloads under site/ (Quarto renders them)
+```
+
+Every document is built as DOCX, PDF, Markdown, Quarto and HTML, and decks
+also as PPTX. Every diagram is exported as SVG, PNG, PDF, Mermaid and the
+DocForge YAML.
+
+## Licence
 
 The documents and diagrams are under CC BY-SA 4.0 (`LICENSE`); the build files
-are under MIT (`LICENSE-CODE`).
+are under MIT (`LICENSE-CODE`). See `NOTICE.md` for attribution and provenance.

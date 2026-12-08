@@ -1,0 +1,7 @@
+criterion,group,weight,Managed PostgreSQL service,Commercial relational database,Self-managed PostgreSQL,Distributed SQL service
+Operational effort,Maintainability,25,5,2,2,4
+Licence and run cost,Cost,20,4,1,4,2
+Portability and exit,Flexibility,20,4,1,5,2
+Availability and recovery,Reliability,15,4,4,3,5
+Fit for transactional workloads,Functional Suitability,10,4,5,4,4
+Skills in the teams,Maintainability,10,4,3,4,1

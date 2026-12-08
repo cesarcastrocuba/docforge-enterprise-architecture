@@ -1,0 +1,5 @@
+summary: "STRIDE per element of the backup and recovery path, after the ransomware tabletop found the backups reachable from production identity."
+section: "15.6, A.5"
+shows:
+  - "A data-flow diagram with the recovery domain and production as trust boundaries"
+  - "Threats, coverage and a residual risk matrix generated from a CSV file"

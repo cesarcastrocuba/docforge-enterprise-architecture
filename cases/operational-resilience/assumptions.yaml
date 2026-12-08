@@ -1,0 +1,49 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: operational-resilience
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, as in the stock visibility case"
+    used_in: [case]
+    why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
+    status: proposed
+  - id: regulation-calendar
+    value: "the operational resilience regulation applies from 1 January 2026; services and tolerances agreed by the board in June 2024; tabletop exercises from November 2024 to March 2025, the ransomware tabletop on 20 February 2025; vulnerabilities to be remediated by June 2026"
+    used_in: [case, bcdr, risk-register, deck]
+    why: "The handbook says the regulation applied within two years and gives eighteen months for seven remediations, without dates."
+    status: proposed
+  - id: other-tolerances
+    value: "impact tolerances for click and collect 8 hours, customer refunds 24 hours, store replenishment 24 hours, supplier payment 72 hours; RTO and RPO per service and per shared dependency"
+    used_in: [bcdr, risk-register]
+    why: "The handbook gives the tolerances of online ordering (4 hours) and store sales (2 hours) only."
+    status: proposed
+  - id: vulnerability-list
+    value: "the nine vulnerabilities V-1 to V-9, their dates, and which two stay open (offline replenishment, loss of the main distribution centre)"
+    used_in: [case, bcdr, risk-register, deck]
+    why: "The handbook names three of the nine (single data centre dependency of seven applications, no second payment provider, store systems without offline replenishment) and the backup administration finding; the others are typical of the scenarios it lists."
+    status: proposed
+  - id: test-results
+    value: "test dates and measured results: store systems restore from isolated backups on 18 June 2025 in 9 h 40 min against a 12-hour objective; online ordering failover on 12 November 2025 in 2 h 50 min against the 4-hour tolerance; earlier online ordering test on 23 April 2025 failed at about 7 hours"
+    used_in: [bcdr, risk-register, deck]
+    why: "The handbook reports that the restore test succeeded within tolerance and that the repeated online ordering test recovered within four hours, without times."
+    status: proposed
+  - id: recovery-products
+    value: "backup service with an immutable vault (time-based retention lock of 35 days), a separate recovery identity domain with phishing-resistant authentication and its own privileged access workstations"
+    used_in: [bcdr, threat-model, adr]
+    why: "The handbook says a separate identity domain with immutable storage; products and retention are illustrative and left vendor-neutral."
+    status: proposed
+  - id: risk-scores
+    value: "likelihood and impact scores, owners and due dates in the risk register; the twelve technology risks shown out of 61"
+    used_in: [risk-register]
+    why: "The handbook gives the count of risks linked to the repository, not the risks."
+    status: proposed
+  - id: remediation-cost
+    value: "remediation of the backup administration finding: about EUR 0.6 million, funded from the resilience budget as a mandatory item"
+    used_in: [adr, deck]
+    why: "The handbook says the work was mandatory and funded from the resilience budget, without an amount."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [bcdr, threat-model, adr, risk-register, deck]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

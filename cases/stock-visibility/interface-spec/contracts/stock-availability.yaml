@@ -1,0 +1,196 @@
+openapi: 3.1.0
+info:
+  title: STOCK-AVAILABILITY-v1
+  version: 1.2.0
+  summary: Available stock by product, location and channel, from the stock data product
+  description: |
+    The authoritative schema of the Stock Availability API product, owned by the
+    Supply Chain domain. Quantities are available stock after open reservations,
+    filtered by the channel's stock rule. Every location carries the age of its
+    data; a location whose data is older than five minutes is returned as stale
+    and must not be promised. Errors use RFC 9457 problem details.
+servers:
+  - url: https://api.quillmere.example/stock/v1
+    description: Production, behind the API management gateway (illustrative)
+  - url: https://sandbox.api.quillmere.example/stock/v1
+    description: Sandbox with synthetic stock (illustrative)
+security:
+  - oauth2: [stock.read]
+paths:
+  /products/{product_id}/availability:
+    get:
+      operationId: getProductAvailability
+      summary: Available stock of one product, by location, for one channel
+      parameters:
+        - $ref: "#/components/parameters/ProductId"
+        - $ref: "#/components/parameters/Channel"
+        - name: location_ids
+          in: query
+          required: false
+          description: Up to 20 location identifiers; all locations of the channel when omitted
+          schema:
+            type: array
+            maxItems: 20
+            items: {type: string}
+          style: form
+          explode: false
+        - $ref: "#/components/parameters/Traceparent"
+      responses:
+        "200":
+          description: Availability of the product at each requested location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProductAvailability"
+              example:
+                product_id: "P-104233"
+                channel: "click-and-collect"
+                rule_version: "cc-7"
+                locations:
+                  - {location_id: "S-0412", available: 6, status: "AVAILABLE", data_age_seconds: 21}
+                  - {location_id: "S-0388", available: 0, status: "OUT_OF_STOCK", data_age_seconds: 34}
+                  - {location_id: "S-0102", available: 3, status: "STALE", data_age_seconds: 412}
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+  /availability-queries:
+    post:
+      operationId: queryAvailability
+      summary: Available stock of up to 50 products at up to 20 locations, for promising a basket
+      parameters:
+        - $ref: "#/components/parameters/Traceparent"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AvailabilityQuery"
+            example:
+              channel: "ship-from-store"
+              product_ids: ["P-104233", "P-220871"]
+              location_ids: ["S-0412", "S-0388", "DC-NORTH"]
+      responses:
+        "200":
+          description: One entry per product and location
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AvailabilityResult"
+        "422":
+          $ref: "#/components/responses/Invalid"
+        "429":
+          $ref: "#/components/responses/TooManyRequests"
+components:
+  securitySchemes:
+    oauth2:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: https://identity.quillmere.example/oauth2/token
+          scopes:
+            stock.read: Read available stock for the client's channels
+  parameters:
+    ProductId:
+      name: product_id
+      in: path
+      required: true
+      description: Product identifier from the PIM
+      schema: {type: string, maxLength: 32}
+    Channel:
+      name: channel
+      in: query
+      required: true
+      description: The channel whose stock rule applies
+      schema:
+        $ref: "#/components/schemas/Channel"
+    Traceparent:
+      name: traceparent
+      in: header
+      required: false
+      description: W3C Trace Context
+      schema: {type: string}
+  schemas:
+    Channel:
+      type: string
+      enum: [web-delivery, click-and-collect, ship-from-store, marketplace, store]
+    LocationAvailability:
+      type: object
+      required: [location_id, available, status, data_age_seconds]
+      properties:
+        location_id: {type: string, maxLength: 16}
+        available:
+          type: integer
+          minimum: 0
+          description: Units that can be promised now under the channel's rule
+        status:
+          type: string
+          enum: [AVAILABLE, OUT_OF_STOCK, STALE]
+          description: STALE when the location's data is older than five minutes; do not promise
+        data_age_seconds:
+          type: integer
+          minimum: 0
+          description: Age of the newest event received from the location
+    ProductAvailability:
+      type: object
+      required: [product_id, channel, rule_version, locations]
+      properties:
+        product_id: {type: string}
+        channel: {$ref: "#/components/schemas/Channel"}
+        rule_version: {type: string, description: Version of the channel stock rule applied}
+        locations:
+          type: array
+          items: {$ref: "#/components/schemas/LocationAvailability"}
+    AvailabilityQuery:
+      type: object
+      required: [channel, product_ids]
+      properties:
+        channel: {$ref: "#/components/schemas/Channel"}
+        product_ids:
+          type: array
+          minItems: 1
+          maxItems: 50
+          items: {type: string}
+        location_ids:
+          type: array
+          maxItems: 20
+          items: {type: string}
+    AvailabilityResult:
+      type: object
+      required: [channel, rule_version, products]
+      properties:
+        channel: {$ref: "#/components/schemas/Channel"}
+        rule_version: {type: string}
+        products:
+          type: array
+          items: {$ref: "#/components/schemas/ProductAvailability"}
+    Problem:
+      type: object
+      description: RFC 9457 problem details
+      properties:
+        type: {type: string, format: uri}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string}
+        instance: {type: string}
+  responses:
+    NotFound:
+      description: The product is not known to the PIM or not sold in the channel
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+    Invalid:
+      description: The request failed validation
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+    TooManyRequests:
+      description: The client's rate limit is reached; see Retry-After
+      headers:
+        Retry-After:
+          schema: {type: integer}
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}

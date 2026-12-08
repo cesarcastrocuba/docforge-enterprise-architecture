@@ -1,0 +1,5 @@
+summary: "The Stock Availability API product: what consumers can rely on, and how stale stock is never promised."
+section: "12.3, 10.8"
+shows:
+  - "An interface control document built from an OpenAPI contract"
+  - "A sequence diagram of a basket promise that skips a stale store"

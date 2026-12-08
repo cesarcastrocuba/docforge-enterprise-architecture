@@ -1,0 +1,20 @@
+id,name,plateau,start,end,depends_on,owner
+WP-01,Network connectivity with security controls,T1 Stable Day 1,2024-Q4,2024-Q4,,Infrastructure architect
+WP-02,Group identity for every employee through federation,T1 Stable Day 1,2024-Q4,2025-Q2,,Identity team
+WP-03,Consolidated reporting and common chart of accounts,T1 Stable Day 1,2024-Q4,2025-Q2,,Finance systems
+WP-04,Acquired important services on the resilience map,T1 Stable Day 1,2024-Q4,2025-Q1,WP-01,Chief risk officer
+WP-05,Baseline harvest and documentation triage,T1 Stable Day 1,2024-Q4,2025-Q1,,Chief architect
+WP-06,Harmonized standards and exception register,T1 Stable Day 1,2025-Q1,2025-Q1,WP-05,Integration design authority
+WP-07,Product data consolidated into the PIM,T2 Shared commerce,2025-Q2,2025-Q3,WP-02;WP-03,Merchandising data owner
+WP-08,Customer accounts migrated with matching and consent,T2 Shared commerce,2025-Q3,2025-Q4,WP-02,Commerce domain
+WP-09,Vantmoor orders on order orchestration,T2 Shared commerce,2025-Q3,2025-Q4,WP-07,Order team
+WP-10,Payments on the group's payment provider,T2 Shared commerce,2025-Q3,2025-Q4,WP-03,Payments team
+WP-11,Supplier portal relocated and connected,T2 Shared commerce,2025-Q2,2025-Q4,WP-02;WP-06,Supply chain domain
+WP-12,Vantmoor webshop retired,T2 Shared commerce,2026-Q1,2026-Q1,WP-08;WP-09;WP-10,Commerce domain
+WP-13,Stores on the standard profile in waves of 8,T3 Consolidated operations,2026-Q1,2026-Q3,WP-07;WP-10,Store systems
+WP-14,Finance on one ledger,T3 Consolidated operations,2026-Q1,2026-Q3,WP-03,Finance systems
+WP-15,Replenishment on the group's supply chain,T3 Consolidated operations,2026-Q1,2026-Q3,WP-07;WP-11,Supply chain domain
+WP-16,One HR system and one directory,T3 Consolidated operations,2026-Q1,2026-Q2,WP-02,People systems
+WP-17,Vantmoor ERP retired,T3 Consolidated operations,2026-Q4,2026-Q4,WP-13;WP-14;WP-15;WP-16,Integration programme director
+WP-18,Colocation hall exited,T3 Consolidated operations,2026-Q4,2026-Q4,WP-17,Infrastructure architect
+WP-19,Temporary bridges removed,T3 Consolidated operations,2026-Q4,2026-Q4,WP-17,Chief architect

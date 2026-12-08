@@ -1,0 +1,64 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: stock-visibility
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group: home, garden and everyday goods; about 180 stores, web shop, app, call centre and marketplace channel; about EUR 2.6 billion revenue, about 14% online at the start of the strategy; about 11,000 employees, about 380 in technology"
+    used_in: [case, arch-vision, deck]
+    why: "The handbook describes a mid-size omnichannel retailer without a name, revenue or headcount; the figures are typical of a retailer with 180 stores and 380 technology staff."
+    status: proposed
+  - id: strategy-calendar
+    value: "three-year strategy 2024-2026; architecture vision approved in week 6 (23 February 2024); minimum viable product in one region from September 2024; about 100 stores by December 2024; full rollout of 180 stores completed in March 2025"
+    used_in: [case, arch-vision, capability-map, data-architecture, interface-spec, adr, deck]
+    why: "The handbook gives durations (six weeks, MVP then rollout, six months to 84%) but no calendar."
+    status: proposed
+  - id: network
+    value: "three distribution centres; about 40,000 active products; about 3.2 million active product-location pairs"
+    used_in: [case, data-architecture]
+    why: "The handbook gives 180 stores but no distribution centres or range size; a store carries a subset of the range."
+    status: proposed
+  - id: stock-volumes
+    value: "store sales and movements: about 2.1 million stock events a day, about 250 a second at the Saturday peak; distribution-centre movements by change data capture: about 300,000 a day"
+    used_in: [case, data-architecture]
+    why: "Derived from the store count and a typical number of sales lines per store and day."
+    status: proposed
+  - id: api-load
+    value: "Stock Availability API: up to 1,500 requests a second at peak from the storefront and app; availability 99.9% a month; p95 latency 150 ms"
+    used_in: [case, interface-spec]
+    why: "The handbook requires availability matching the orchestration service and gives no figures; the latency fits a product page that waits for stock."
+    status: proposed
+  - id: stale-location
+    value: "a location whose data is older than five minutes is excluded from promising"
+    used_in: [data-architecture, interface-spec]
+    why: "Given by the handbook (10.8) after the first busy weekend; listed because the documents apply it per location."
+    status: approved
+  - id: cancellation-target
+    value: "target for online orders cancelled for lack of stock: below 3% (baseline 6.5%; reached 2.1%)"
+    used_in: [case, arch-vision]
+    why: "The handbook gives the baseline and the result, not the target set at the start."
+    status: proposed
+  - id: capability-heat
+    value: "names of the level-2 capabilities outside Order Management, maturity scores (1-5), owners and supporting applications"
+    used_in: [capability-map, deck]
+    why: "The handbook names the 12 level-1 capabilities, the five Order Management children and the five differentiating ones; the rest is a judgement for the example."
+    status: proposed
+  - id: stakeholders
+    value: "stakeholder roles, power, interest and concerns in the vision"
+    used_in: [arch-vision]
+    why: "The handbook says 34 stakeholders were mapped; the example shows the twelve that decide the vision."
+    status: proposed
+  - id: investment
+    value: "first-year commitment of about EUR 7.4 million: order orchestration increment about EUR 3.6 million, stock data product and API about EUR 2.4 million, marketplace integration about EUR 1.4 million"
+    used_in: [arch-vision, deck]
+    why: "The handbook says the first year funded these three items without amounts; the split follows team sizes and the epic's scope."
+    status: proposed
+  - id: cloud-provider
+    value: "Azure is the retailer's primary cloud provider, in a West Europe region"
+    used_in: [case, arch-vision]
+    why: "The handbook leaves the provider open; the examples name one as an illustration, as the solutions examples do."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [arch-vision, capability-map, data-architecture, interface-spec, adr, deck]
+    why: "The handbook gives no dates; the documents are dated in the strategy calendar above."
+    status: proposed

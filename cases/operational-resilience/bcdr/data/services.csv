@@ -1,0 +1,10 @@
+service,tier,mtpd,rto,rpo,strategy,depends_on,last_test,test_result
+Online ordering,1,4h,3h,5m,warm-standby,Order services;Payment authorization,2025-11-12,pass
+Store sales and payment,1,2h,15m,0m,multi-site,Payment authorization,2025-10-08,pass
+Click and collect,2,8h,4h,15m,warm-standby,Order services,2025-11-12,pass
+Customer refunds,2,24h,8h,15m,backup-restore,Payment authorization,2025-09-24,pass
+Store replenishment,2,24h,12h,1h,backup-restore,Store systems,2025-06-18,partial
+Supplier payment,3,72h,24h,24h,backup-restore,,2025-09-17,pass
+Order services,1,4h,1h,5m,warm-standby,,2025-11-12,pass
+Payment authorization,1,2h,5m,0m,multi-site,,2025-10-08,pass
+Store systems,2,24h,12h,24h,backup-restore,,2025-06-18,pass

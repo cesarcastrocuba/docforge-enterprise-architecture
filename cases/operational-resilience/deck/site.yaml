@@ -1,0 +1,5 @@
+summary: "The board deck that presents the self-assessment at the start of the regulation, full and condensed."
+section: "15.7, A.5"
+shows:
+  - "A units chart of vulnerabilities remediated and open over time"
+  - "A condensed one-sheet-per-part variant"

@@ -1,0 +1,21 @@
+# Items a later batch of cases will cover. Remove an item when its case lands:
+# `docforge site coverage .` fails while a covered item stays listed.
+#
+# Until every case has landed, the items its later cases cover are listed here.
+# The enterprise architecture types at the end of each list are not in the
+# DocForge this repository pins yet. They are being added to DocForge; the
+# documents that will use them are named in each case's case.md, under
+# "Documents still to come".
+#   gap-analysis         acquisition-integration (74 gaps, 19 work packages)
+#   value-stream         stock-visibility (Fulfil order, ship from store)
+#   statement-of-work    acquisition-integration (written today as arch-contract,
+#                        kind statement-of-work; moves to the new type)
+#   tech-standards       portfolio-rationalization (standards catalogue)
+#   business-case        stock-visibility, erp-datacentre-exit
+#   operating-model      acquisition-integration (diversification to coordination)
+#   layered-view         portfolio-rationalization, acquisition-integration
+#   value-stream         stock-visibility (the diagram)
+pending:
+  document_types: [sad, rfc, lld, tco, readiness, arch-review, postmortem, gap-analysis, value-stream, statement-of-work, tech-standards, business-case, operating-model]
+  diagram_types: [c4-component, layered-view, value-stream]
+  icon_packs: [aws]
