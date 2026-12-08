@@ -1,0 +1,5 @@
+summary: "The AI governance board's review of the answer service before customers use it: an ATAM review with a utility tree, nine findings and the conditions of the experiment."
+section: "22.3, 22.6"
+shows:
+  - "An ATAM review of a generative AI design with findings and utility tree from CSV files"
+  - "A finding accepted with a manual control, which the later postmortem revisits"

@@ -1,0 +1,7 @@
+id,action,type,priority,owner,due,status,ticket
+AI-01,Honour the 60-day period for the 214 customers who were told it and write to each of them,mitigate,p0,Head of customer operations,2026-03-20,done,CS-410
+AI-02,Index only documents listed in the policy register with an owner and an effective date,prevent,p0,AI platform team,2026-03-20,done,AIP-77
+AI-03,Flag in the daily sample any answer that cites a document not in the register,detect,p0,Customer assistant team,2026-03-27,done,CA-152
+AI-04,Add evaluation questions for every policy that differed between Quillmere and Vantmoor,detect,p1,Customer policy lead,2026-04-10,done,CS-412
+AI-05,Add knowledge content (policies and help pages) to the decommissioning checklist of every retired system,process,p1,Enterprise architecture,2026-05-29,open,EA-233
+AI-06,Tag complaints that mention the assistant so they reach the daily reviewer the same day,detect,p2,Head of customer operations,2026-04-30,open,CS-415

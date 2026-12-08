@@ -1,0 +1,14 @@
+time,event,source
+2026-01-30T18:00:00+00:00,The Vantmoor webshop is switched off; its customer policy pages are kept on the intranet as archive copies in the customer policy folders,decommissioning record
+2026-02-27T10:00:00+00:00,The monthly manual check compares the knowledge store with the policy register by title; the Vantmoor returns policy has the same title and passes,check record
+2026-03-02T07:00:00+00:00,The customer assistant launches for staff and then 20% of web shop customers; the index includes the Vantmoor returns policy,release log
+2026-03-09T07:00:00+00:00,The assistant serves all web shop customers,release log
+2026-03-13T15:20:00+00:00,A customer complains in a store that a return was refused after the assistant said 60 days; the complaint is logged without an AI tag,complaints system
+2026-03-16T08:40:00+00:00,The daily sample reviewer flags three answers citing the Vantmoor returns policy,daily sample
+2026-03-16T09:05:00+00:00,AI incident declared at severity 2; the AI governance board chair is informed,incident record
+2026-03-16T09:20:00+00:00,The assistant is switched to hand every conversation to agents,mode switch log
+2026-03-16T11:30:00+00:00,The Vantmoor policy documents are removed from the knowledge store and the index is rebuilt,pipeline log
+2026-03-16T13:00:00+00:00,The evaluation set passes on the rebuilt index; returns questions answered with the 30-day policy,evaluation report
+2026-03-16T13:30:00+00:00,The assistant returns to assist mode,mode switch log
+2026-03-18T12:00:00+00:00,Conversation logs show 214 customers were told the 60-day period; the board decides to honour it,incident record
+2026-03-20T16:00:00+00:00,The index pipeline accepts only documents listed in the policy register; incident resolved,pipeline change

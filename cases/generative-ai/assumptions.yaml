@@ -1,0 +1,34 @@
+# Figures the handbook does not give. Each one is illustrative and needs the
+# author's approval before a document uses it (status: proposed -> approved).
+case: generative-ai
+assumptions:
+  - id: client-profile
+    value: "Quillmere Retail Group, as in the stock visibility case"
+    used_in: [case]
+    why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
+    status: proposed
+  - id: programme-calendar
+    value: "AI inventory from June to September 2025; AI governance board from September 2025; RFC 0001 accepted on 31 October 2025; architecture review on 10 December 2025; readiness review on 20 February 2026; customer assistant and agent copilot launched on 2 March 2026; return-period incident detected on 16 March 2026; six-month results reported to the board in September 2026"
+    used_in: [case, rfc, arch-review, lld, readiness, postmortem, deck]
+    why: "The handbook gives the order of events and the six-month outcome, not dates; the launch comes after the Vantmoor webshop was retired in January 2026, which is what left its policy documents behind."
+    status: proposed
+  - id: return-periods
+    value: "Quillmere's return period 30 days; Vantmoor's former return period 60 days; 214 customers told the 60-day period before the fix, all honoured"
+    used_in: [postmortem, deck]
+    why: "The handbook says the acquired business's return period was longer, not how long, nor how many customers were affected."
+    status: proposed
+  - id: contact-volumes
+    value: "about 95,000 order contacts a month across chat, app and phone; about 260 call-centre agents; 4,800 evaluation questions in the customer service evaluation set; groundedness threshold 95% and wrong-policy answers below 0.5% of a daily sample of 400 conversations"
+    used_in: [rfc, arch-review, lld, readiness, postmortem]
+    why: "The handbook gives the outcome shares (34%, 18%) and a complaints threshold, not volumes or evaluation thresholds."
+    status: proposed
+  - id: platform-detail
+    value: "AI platform on the primary cloud (Azure, illustrative): model gateway on Azure API Management with three approved models (two external, one hosted), retrieval on Azure AI Search, evaluation service and conversation logs in the data platform; copilot tier elevated, like the customer assistant"
+    used_in: [rfc, lld, readiness]
+    why: "The handbook names the platform's parts and the customer assistant's tier, not the products or the copilot's tier."
+    status: proposed
+  - id: document-dates
+    value: "dates and versions in document control"
+    used_in: [rfc, arch-review, lld, readiness, postmortem, deck]
+    why: "The handbook gives no dates; the documents are dated in the calendar above."
+    status: proposed

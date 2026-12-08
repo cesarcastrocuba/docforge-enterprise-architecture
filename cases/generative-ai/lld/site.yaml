@@ -1,0 +1,5 @@
+summary: "How the answer service grounds an answer in the authoritative policy set and live order facts, cites it, and hands over to a person."
+section: "22.4, 22.6"
+shows:
+  - "Component and sequence views of a retrieval-grounded generative AI service"
+  - "Requirements traced to design elements and tests from a CSV file"

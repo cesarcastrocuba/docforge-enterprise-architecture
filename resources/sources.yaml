@@ -241,3 +241,47 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-08"
     url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"
+  - id: gai-handbook-22-6
+    title: "Enterprise Architecture Handbook, Section 22.6: Governing generative AI in customer service"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd"
+  - id: gai-handbook-22-1
+    title: "Enterprise Architecture Handbook, Section 22.1: AI strategy and capabilities"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd"
+  - id: gai-handbook-22-2
+    title: "Enterprise Architecture Handbook, Section 22.2: AI use-case portfolio"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd"
+  - id: gai-handbook-22-3
+    title: "Enterprise Architecture Handbook, Section 22.3: AI governance and regulation"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd"
+  - id: gai-handbook-22-4
+    title: "Enterprise Architecture Handbook, Section 22.4: Shared AI platforms and data foundations"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd"
+  - id: gai-handbook-12-3
+    title: "Enterprise Architecture Handbook, Section 12.3: API strategy and API products"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch12-enterprise-integration-and-api-strategy.qmd"
+  - id: gai-handbook-16-7
+    title: "Enterprise Architecture Handbook, Section 16.7: Integrating an acquired retailer"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.qmd"
+  - id: gai-assumptions
+    title: "Generative AI case: illustrative assumptions (cases/generative-ai/assumptions.yaml)"
+    publisher: "DocForge enterprise architecture examples"
+    date: "2026-12-08"
+  - id: gai-handbook
+    title: "Enterprise Architecture Handbook, release v1.0.0"
+    publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
+    date: "2026-12-08"
+    url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/releases/tag/v1.0.0"
