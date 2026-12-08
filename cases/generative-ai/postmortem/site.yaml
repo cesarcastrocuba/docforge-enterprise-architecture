@@ -1,0 +1,5 @@
+summary: "The postmortem of the assistant giving the acquired business's longer return period: a retired system's knowledge left behind in the retrieval index."
+section: "22.6"
+shows:
+  - "A blameless postmortem of a generative AI incident, with timeline and actions from CSV files"
+  - "A root cause that crosses two programmes: the acquisition's decommissioning and the AI platform's knowledge pipeline"

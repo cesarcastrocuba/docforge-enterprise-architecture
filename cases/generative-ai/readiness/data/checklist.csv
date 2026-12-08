@@ -1,0 +1,21 @@
+id,pillar,question,status,risk,evidence,owner,due
+OE-01,operational-excellence,Is an AI incident defined with severities and an owner?,met,high,AI incident procedure approved by the AI governance board on 2026-02-11,Head of customer operations,
+OE-02,operational-excellence,Has the switch to hand every conversation to agents been rehearsed in production?,met,high,Rehearsal on 2026-02-18: switch effective for new messages in 40 seconds,Customer assistant team,
+OE-03,operational-excellence,Is a daily quality sample reviewed with a named reviewer and threshold?,met,high,Sampling rota in customer operations; 400 conversations a day; wrong-policy threshold 0.5%,Head of customer operations,
+OE-04,operational-excellence,Does every policy in the authoritative set have an owner and an effective date?,met,high,Policy register: returns delivery refunds click and collect and 31 others with owners,Customer policy lead,
+OE-05,operational-excellence,Does the handover carry the conversation and cited policies to agents in every channel?,met,high,Handover tests from chat app and phone callback passed,Customer assistant team,
+OE-06,operational-excellence,Is the index checked automatically against the authoritative set?,partial,medium,Monthly manual check of the knowledge store against the register (review finding AR-05 accepted),Customer policy lead,2026-06-30
+SE-01,security,Can a customer see facts only about their own orders?,met,high,Penetration test of the assistant on 2026-01-28: no cross-customer disclosure,Security architecture,
+SE-02,security,Is the data protection impact assessment updated for the assistant and copilot?,met,high,DPIA signed by the data protection officer on 2026-02-06,Data protection officer,
+SE-03,security,Are customers told they talk to an AI assistant and how to reach a person?,met,high,Disclosure text in web shop and app approved by legal,Legal,
+SE-04,security,Is personal data masked in logs and review samples?,met,medium,Masking verified on a sample of 200 stored answers,Data protection officer,
+SE-05,security,Has the assistant been red-teamed for prompt injection and off-topic use?,partial,medium,Red-team exercise done for chat; app channel scheduled,Security architecture,2026-03-20
+RE-01,reliability,Does the fallback model pass the evaluation set?,met,medium,Fallback model at 96.1% groundedness on the evaluation set,AI platform team,
+RE-02,reliability,Do order questions go to agents when the Orders API is down?,met,medium,Fault injection in staging: questions handed over with reason,Customer assistant team,
+RE-03,reliability,Does an ungrounded draft go to a person instead of the customer?,met,high,Grounding check test with 300 adversarial questions,Customer assistant team,
+PE-01,performance-efficiency,Is the first response within 5 seconds at the evening peak?,met,medium,Load test at twice the evening peak: p95 3.8 seconds,Customer assistant team,
+PE-02,performance-efficiency,Does the evaluation set pass the release threshold?,met,high,Evaluation report 2026-02-17: groundedness 97.4% on 4800 questions including refunds and click and collect,Head of customer operations,
+CO-01,cost-optimization,Is cost per conversation reported daily per model?,partial,low,Gateway report shows tokens per day; cost per conversation report in build,AI platform team,2026-03-31
+CO-02,cost-optimization,Are simple questions routed to the cheapest approved model that passes evaluation?,met,low,Routing table with evaluation results per model class,AI platform team,
+SU-01,sustainability,Are conversation logs deleted after their retention?,met,low,Retention job in the data platform,Head of data,
+SU-02,sustainability,Are evaluation runs limited to changed prompts models and indexes?,met,low,Pipeline triggers,AI platform team,

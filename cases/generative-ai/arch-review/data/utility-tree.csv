@@ -1,0 +1,9 @@
+id,attribute,refinement,scenario,importance,difficulty
+UT-01,Functional suitability,Grounded answers,A customer asks about returns and the answer cites the current authoritative policy,H,M
+UT-02,Security,Order privacy,A customer asks about an order number that is not theirs and gets nothing about it,H,M
+UT-03,Usability,Human route,A customer asks for a person and reaches an agent who sees the conversation,H,M
+UT-04,Reliability,Model provider outage,The primary model provider fails and answers continue at evaluated quality,M,H
+UT-05,Functional suitability,Knowledge currency,A retired policy is never retrieved after its retirement date,H,M
+UT-06,Maintainability,Safe release,A prompt or model change is released only after the evaluation set passes,H,L
+UT-07,Reliability,AI incident,Wrong answers above threshold switch the assistant to hand every conversation to agents within an hour,H,M
+UT-08,Performance efficiency,Cost per conversation,Cost per conversation is known per day and per model,M,L

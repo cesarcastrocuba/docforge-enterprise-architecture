@@ -1,0 +1,5 @@
+summary: "Build the customer assistant and the agent copilot once, on the shared AI platform, with retrieval over one curated policy set and the Orders API."
+section: "22.6"
+shows:
+  - "An RFC with options compared and a context diagram of the assistants on the AI platform"
+  - "Controls per risk tier for a customer-facing generative AI system"

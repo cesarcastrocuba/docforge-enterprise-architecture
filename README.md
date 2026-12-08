@@ -33,6 +33,7 @@ Handbook* builds.
 | [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, roadmap, migration plan, deck |
 | [Keeping important business services within tolerance](cases/operational-resilience/case.md) | Which services must not fail, how much disruption can each tolerate, and can we prove we stay within it? | Continuity plan, threat model, ADR, risk register, deck |
 | [Retiring the ERP and leaving the data centre](cases/erp-datacentre-exit/case.md) | How do we retire the ERP within its end of support, without a failed cutover, and leave the data centre as we go? | Software architecture document with two ADRs, migration plan, total cost of ownership, architecture contract, deck |
+| [Governing generative AI in customer service](cases/generative-ai/case.md) | How do we put generative AI in front of customers safely, once, and in a way the next domains can reuse? | Request for comments with its ADR, architecture review, low-level design, readiness review, postmortem, deck |
 
 Each `case.md` tells its case in the same order: the enterprise and its
 drivers, the current state, the problem, objectives and measures, scope,
@@ -66,6 +67,11 @@ the same way in every case.
 | Software architecture document (`sad`) | arc42 9.1, C4 model, ISO/IEC/IEEE 42010:2022 viewpoints annex |
 | Total cost of ownership (`tco`) | FinOps Framework cost categories |
 | Architecture contract (`arch-contract`, kind contract) | TOGAF Standard, 10th Edition, architecture contracts |
+| Request for comments (`rfc`) | IETF RFC structure, PEP 1 lifecycle, RFC 2119 and RFC 8174 |
+| Architecture review (`arch-review`) | SEI ATAM, ISO/IEC/IEEE 42010:2022, ISO/IEC 25010:2023 |
+| Low-level design (`lld`) | IEEE Std 1016-2009 |
+| Readiness review (`readiness`) | AWS Well-Architected Framework, Google SRE production readiness review |
+| Postmortem (`postmortem`) | Google SRE book chapter 15 and appendix D, The Site Reliability Workbook chapter 10 |
 
 ## Documents still to come
 

@@ -1,0 +1,5 @@
+summary: "The launch review of the customer assistant and agent copilot: go with conditions, with the review's high findings closed and two medium items carried."
+section: "22.4, 22.6"
+shows:
+  - "A readiness review of a generative AI service against the six Well-Architected pillars, from a CSV checklist"
+  - "A go-with-conditions decision with a staged launch and a switch to agents as rollback"
