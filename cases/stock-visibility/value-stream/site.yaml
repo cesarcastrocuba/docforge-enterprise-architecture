@@ -1,0 +1,5 @@
+summary: "The Fulfil Order value stream for ship-from-store orders: stages, capabilities, and the map that took lead time from 52 to 24 hours."
+section: "9.6"
+shows:
+  - "A value stream with stages, stakeholders and enabling capabilities from a YAML file, and its generated diagram"
+  - "Current and future-state measures: lead time, handoffs and %C&A"

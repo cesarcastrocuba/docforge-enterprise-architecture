@@ -1,0 +1,15 @@
+- {area: processes, name: Online order to delivery, current: "Vantmoor's webshop orders run through its own ERP and warehouse process", target: Vantmoor customers order on the group checkout; orders run through group order orchestration, owner: Head of customer operations}
+- {area: processes, name: Store sales and returns, current: Vantmoor tills and returns rules, target: Standard store profile; Vantmoor stores keep local opening hours and assortment, owner: Head of stores}
+- {area: processes, name: Buying and supplier collaboration, current: Vantmoor buyers on the Vantmoor supplier portal, target: Both businesses' buyers and suppliers on the Vantmoor portal, owner: Supply chain director}
+- {area: processes, name: Local assortment, current: Chosen by Vantmoor buyers, target: Chosen locally within group product data; the eleventh enterprise principle, owner: Head of merchandising}
+- {area: organisation, name: Vantmoor management, current: A managing director with its own IT and finance, target: Vantmoor as a regional brand inside the group's domains, owner: Chief operating officer}
+- {area: organisation, name: Vantmoor IT, current: A small team running Vantmoor's systems and its hosting partner, target: Its people in the group's domain and platform teams, owner: Chief information officer}
+- {area: locations, name: Vantmoor stores, current: About 40 stores selling only, target: About 40 stores selling and fulfilling online orders from group stock, owner: Head of stores}
+- {area: locations, name: Colocation hall, current: Vantmoor's ERP and directory, target: Exited, owner: Head of infrastructure}
+- {area: information, name: Customers, current: About 0.9 million Vantmoor accounts in the webshop, target: One customer identity; accounts linked only with consent, owner: Commerce domain}
+- {area: information, name: Products, current: About 38000 items in the Vantmoor ERP and spreadsheets, target: One catalogue in the group PIM; about 11000 duplicates merged, owner: Merchandising data owner}
+- {area: information, name: Financial reporting, current: Vantmoor ledger and reports, target: One chart of accounts and one ledger, owner: Chief financial officer}
+- {area: suppliers, name: Technology suppliers, current: Webshop hosting partner and Vantmoor's own software contracts, target: The group's strategic suppliers; partner contract ended, owner: Chief information officer}
+- {area: suppliers, name: Payment provider, current: Vantmoor's own provider, target: The group payment provider, owner: Chief financial officer}
+- {area: management-system, name: Performance measures, current: Vantmoor's own sales and margin reports, target: The group scorecard with Vantmoor as a region, owner: Chief financial officer}
+- {area: management-system, name: Architecture governance, current: None formal, target: Group standards with a dated exception per Vantmoor deviation, owner: Chief architect}

@@ -1,0 +1,5 @@
+summary: "The gaps between the ERP-centred baseline and the three-slice target, with eliminations, solutions, dependencies and work packages."
+section: "16.2, 19.6"
+shows:
+  - "TOGAF gap matrices per domain and a consolidated gap list generated from one CSV file"
+  - "Every elimination treated as a gap with a work package"

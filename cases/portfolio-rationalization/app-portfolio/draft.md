@@ -92,6 +92,37 @@ The scores behind every decision other than Invest, with the reason the portfoli
 
 The order capture target is two applications, the checkout and the store point of sale [@port-handbook-11-7]; the marketplace connector and the call-centre tool go as the Orders API and the order orchestration service reach their channels.
 
+@fig-order-layers shows the order-to-delivery estate in ArchiMate layers today: the two order management capabilities, the four applications that capture orders (the two retiring ones drawn as one box), the orchestration service that is replacing the ERP's sourcing, and the platforms beneath them. The two retiring tools are the marketplace connector and the call-centre order tool; the ERP is left out of the view.
+
+```diagram
+type: layered-view
+id: fig-order-layers
+title: "Order to delivery, from capabilities to technology"
+alt: "In the strategy layer, the Order Capture and Order Orchestration capabilities. In the business layer, the order process, which realizes both capabilities. In the application layer, the checkout, the store point of sale and the two retiring tools (marketplace connector and call-centre order tool) serve the order process, as does the order orchestration service. In the technology layer, the developer platform serves the checkout and the orchestration service, and the store edge platform serves the point of sale."
+elements:
+  - {id: cap-capture, layer: strategy, kind: Capability, label: Order Capture}
+  - {id: cap-orch, layer: strategy, kind: Capability, label: Order Orchestration}
+  - {id: proc, layer: business, kind: Business process, label: Capture and fulfil order}
+  - {id: checkout, layer: application, kind: Application component, label: Checkout}
+  - {id: pos, layer: application, kind: Application component, label: Store POS}
+  - {id: retiring, layer: application, kind: Application component, label: Two retiring tools}
+  - {id: orch, layer: application, kind: Application component, label: Order orchestration}
+  - {id: devp, layer: technology, kind: Technology service, label: Developer platform}
+  - {id: edge, layer: technology, kind: Technology service, label: Store edge platform}
+relations:
+  - {from: proc, to: cap-capture, kind: realization}
+  - {from: proc, to: cap-orch, kind: realization}
+  - {from: checkout, to: proc, kind: serving}
+  - {from: pos, to: proc, kind: serving}
+  - {from: retiring, to: proc, kind: serving}
+  - {from: orch, to: proc, kind: serving}
+  - {from: devp, to: checkout, kind: serving}
+  - {from: devp, to: orch, kind: serving}
+  - {from: edge, to: pos, kind: serving}
+```
+
+In the target the retiring box is gone and every channel captures orders through the checkout or the point of sale.
+
 # Recommendations {#sec-recommendations}
 
 Remove whole applications in waves, protect the invest applications, and keep the savings with two funding rules. The recommendations follow from three analyses, the waves below and the rules the executive team approved.

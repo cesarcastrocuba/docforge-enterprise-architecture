@@ -1,0 +1,40 @@
+- id: capture
+  name: Capture Order
+  description: The customer places an online order; the checkout accepts it with a promised date.
+  stakeholders: [Customer]
+  entrance: The customer has chosen a product and a delivery option
+  exit: The order is accepted and paid
+  value_item: Order accepted with a promised date
+  capabilities: [Order Capture, Order Payment Handling]
+- id: source
+  name: Promise and Source
+  description: The order is assigned to the store or distribution centre that can fulfil it, and the carrier collection is booked.
+  stakeholders: [E-commerce operations]
+  entrance: An order is accepted and paid
+  exit: A location with stock is committed to the order
+  value_item: Order sourced to stock that exists
+  capabilities: [Order Orchestration, Inventory Management]
+- id: pick
+  name: Pick and Pack
+  description: Store staff pick the items from the shop floor or stockroom and pack the parcel.
+  stakeholders: [Store associate]
+  entrance: A store is committed to the order
+  exit: The parcel is packed and labelled
+  value_item: Parcel ready for collection
+  capabilities: [Store Fulfilment, Inventory Management]
+- id: deliver
+  name: Deliver or Hand Over
+  description: A carrier collects the parcel and delivers it, or the customer collects it in store.
+  stakeholders: [Carrier, Customer]
+  entrance: The parcel is packed
+  exit: The customer has the product
+  value_item: Product in the customer's hands
+  capabilities: [Last-Mile Fulfilment]
+- id: settle
+  name: Confirm and Settle
+  description: Delivery is confirmed, payment captured and the customer told; questions go to customer service.
+  stakeholders: [Customer, Customer service agent]
+  entrance: The customer has the product
+  exit: Payment captured and the order closed
+  value_item: Order closed as promised
+  capabilities: [Order Payment Handling, Customer Order Service]

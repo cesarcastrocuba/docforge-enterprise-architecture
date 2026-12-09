@@ -152,6 +152,8 @@ Open questions:
 | Statement of Architecture Work | Senior responsible owner, programme board | What the architecture work covers, who does it and how it is accepted |
 | Architecture roadmap | Executive team, programme board | The order of the 19 work packages and what each tranche delivers |
 | Migration plan | Programme board, domain teams | The strategy per workload, the waves, the cutovers and the rollbacks |
+| Gap analysis | Programme board, domain architects | Which gaps between the two estates close in which work package |
+| Operating model | Executive team, Vantmoor leadership | How far Vantmoor moves from diversification to coordination |
 | Executive deck | Board | Approve the integration plan and its first tranche |
 
 ## How the documents answer the brief
@@ -225,13 +227,6 @@ exceptions were opened for Vantmoor systems *(handbook 6.6)*.
 | Supplier collaboration | Vantmoor's portal, relocated into Quillmere's Azure landing zone | Migration plan |
 | Finance | Quillmere's ERP and its chart of accounts | Roadmap |
 | Workforce identity | One directory, Vantmoor's forest federated then retired | Migration plan |
-
-## Documents still to come
-
-- **Gap analysis**: the 74 gaps by layer and their consolidation into work packages
-  *(handbook 16.3)*.
-- **Operating model**: Vantmoor moving from diversification to coordination
-  *(handbook 20.1)*.
 
 ## Provenance
 

@@ -1,20 +1,10 @@
-# Items a later batch of cases will cover. Remove an item when its case lands:
-# `docforge site coverage .` fails while a covered item stays listed.
+# Document and diagram types these cases do not use. `docforge site coverage .`
+# fails when a type is neither covered by a document nor listed here, and when a
+# covered type stays listed.
 #
-# All six cases have landed. The enterprise architecture types still listed are
-# not in the DocForge this repository pins yet. They are being added to DocForge; the
-# documents that will use them are named in each case's case.md, under
-# "Documents still to come".
-#   gap-analysis         acquisition-integration (74 gaps, 19 work packages)
-#   value-stream         stock-visibility (Fulfil order, ship from store)
-#   statement-of-work    acquisition-integration (written today as arch-contract,
-#                        kind statement-of-work; moves to the new type)
-#   tech-standards       portfolio-rationalization (standards catalogue)
-#   business-case        stock-visibility, erp-datacentre-exit
-#   operating-model      acquisition-integration (diversification to coordination),
-#                        generative-ai (hub-and-spoke AI organization)
-#   layered-view         portfolio-rationalization, acquisition-integration
-#   value-stream         stock-visibility (the diagram)
+# The software-level types and diagrams below belong to a single system, not to the
+# enterprise. The software architecture examples
+# (cesarcastrocuba/docforge-software-architecture) cover them.
 pending:
-  document_types: [gap-analysis, value-stream, statement-of-work, tech-standards, business-case, operating-model]
-  diagram_types: [layered-view, value-stream]
+  document_types: [api-guidelines, domain-model, quality-scenarios, tech-debt-register]
+  diagram_types: [class-diagram, context-map, er-diagram, module-dependencies, state-machine]

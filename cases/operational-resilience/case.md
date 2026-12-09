@@ -206,6 +206,7 @@ services, as the principles of the portfolio rationalization case record *(handb
 | Deployment | The recovery path today and with the separate recovery domain, from one infrastructure model | Continuity plan |
 | Sequence | Restoring store systems from the isolated vault | Continuity plan |
 | Data flow | Backup and recovery path with its trust boundaries | Threat model |
+| Layered view | Online ordering from the customer through applications to regions and providers (ArchiMate) | Continuity plan |
 | Units | Vulnerabilities remediated, by half-year | Board deck |
 
 ## Tech stack of the design
@@ -217,12 +218,6 @@ services, as the principles of the portfolio rationalization case record *(handb
 | Payments | Second payment provider for stores and online | Risk register |
 | Order services | Warm standby on the primary cloud after the first data centre exit wave | Continuity plan |
 | Store sales | Offline point-of-sale for at least two hours | Continuity plan |
-
-## Documents still to come
-
-- **Layered view** (ArchiMate) of each important business service, from the service
-  through applications and technology to locations and suppliers *(handbook 5.3,
-  15.6)*.
 
 ## Provenance
 

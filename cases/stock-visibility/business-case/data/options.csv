@@ -1,0 +1,7 @@
+id,name,kind,description,meets,shortlisted,reason,optimism_bias
+O-1,Business as usual,bau,Store stock arrives in nightly files; staff correct stock by hand,,yes,,0
+O-2,Do minimum,do-minimum,Nightly stock files with safety buffers per store,CSF-3;CSF-4,yes,,10
+O-3,Extend the ERP stock module,less-ambitious,Near-real-time stock inside the ERP,CSF-1;CSF-2;CSF-3;CSF-4,no,Fails achievability: deepens dependence on an ERP that reaches end of support within four years,25
+O-4,SaaS order management with its own stock service,more-ambitious,Buy order management and use its stock service for every channel,CSF-1;CSF-3;CSF-5,no,Fails value for money and affordability: highest five-year cost once integration and per-order fees are counted,30
+O-5,Stock data product,preferred,Build a stock data product with events and change data capture from the ERP; Stock Availability API; orchestration rules,CSF-1;CSF-2;CSF-3;CSF-4;CSF-5,yes,,20
+O-6,Outsource fulfilment to a partner,other,Hand online fulfilment and its stock to a logistics partner,CSF-3,no,Fails strategic fit: stores would no longer fulfil online orders,0

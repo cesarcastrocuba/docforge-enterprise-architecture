@@ -57,3 +57,13 @@ assumptions:
     used_in: [statement-of-work, roadmap, migration-plan, deck]
     why: "The handbook gives no dates; the documents are dated in the deal calendar above."
     status: proposed
+  - id: gap-analysis-blocks
+    value: "Consolidated gap analysis dated 14 February 2025: 25 building blocks mapped to roadmap work packages WP-01 to WP-19; the 74 detailed gaps stay in the architecture repository"
+    used_in: [gap-analysis]
+    why: "The handbook gives 74 gaps and 19 work packages but not the gaps themselves."
+    status: proposed
+  - id: operating-model-elements
+    value: "Operating model dated 31 January 2025: Vantmoor moves from diversification to coordination; the elements per area (processes, organisation, locations, information, suppliers, management system) are illustrative"
+    used_in: [operating-model]
+    why: "The handbook gives the coordination operating model and the integration tranches, not the canvas elements."
+    status: proposed
