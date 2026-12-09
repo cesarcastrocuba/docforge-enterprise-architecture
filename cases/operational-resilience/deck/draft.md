@@ -27,7 +27,7 @@ Six services, each with a tolerance set from customer harm
 ---
 
 <!-- layout: cards -->
-Kicker: 1 · Important business services
+Kicker: Important business services
 # Six services must stay within their tolerance
 
 ## Online ordering
@@ -54,7 +54,7 @@ Twelve scenarios, nine vulnerabilities
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · The finding that mattered most
+Kicker: The finding that mattered most
 # Our backups could have been deleted by the attacker they protect against
 
 ## The finding
@@ -75,7 +75,7 @@ Source: [@res-handbook, Appendix A.5]
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 2 · Vulnerabilities over time
+Kicker: Vulnerabilities over time
 # Seven of nine are remediated, two remain open
 
 ```diagram
@@ -102,7 +102,7 @@ Accept two open items, with dates and owners
 ---
 
 <!-- layout: comparison -->
-Kicker: 3 · The two open vulnerabilities
+Kicker: The two open vulnerabilities
 # Both close with programmes already funded
 
 | Vulnerability | Today | Closes with |

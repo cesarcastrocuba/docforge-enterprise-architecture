@@ -27,7 +27,7 @@ Best-of-breed, decided capability by capability
 ---
 
 <!-- layout: cards -->
-Kicker: 1 · What due diligence found
+Kicker: What due diligence found
 # Two systems must go soon, and one is better than ours
 
 ## ERP
@@ -47,7 +47,7 @@ Source: [@acq-handbook, Appendix A.4]
 ---
 
 <!-- layout: comparison -->
-Kicker: 1 · Three ways to integrate
+Kicker: Three ways to integrate
 # Only a planned integration delivers the synergies without risking a peak
 
 | Option | Synergies | Risk |
@@ -71,7 +71,7 @@ Gaps grouped into work packages and tranches
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · Three tranches, each a stable place to stop
+Kicker: Three tranches, each a stable place to stop
 # Day 1 first, then commerce, then operations
 
 ## Stable Day 1
@@ -95,7 +95,7 @@ Identity and finance are on the critical path: almost every other package needs 
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 2 · Temporary architecture
+Kicker: Temporary architecture
 # Bridges peak at nine and fall to one
 
 ```diagram
@@ -121,7 +121,7 @@ Acceptance at each tranche end
 ---
 
 <!-- layout: cards -->
-Kicker: 3 · What we ask you to approve
+Kicker: What we ask you to approve
 # A tranche ends when its state is reached, not when its date arrives
 
 ## Acceptance

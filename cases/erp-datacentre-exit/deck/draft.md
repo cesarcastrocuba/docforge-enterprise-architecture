@@ -27,7 +27,7 @@ The ERP's cost, its support date and the data centre
 ---
 
 <!-- layout: cards -->
-Kicker: 1 · What the ERP costs us
+Kicker: What the ERP costs us
 # A third of the ERP's cost is not in the IT budget
 
 ## Inside IT
@@ -50,7 +50,7 @@ Counting the cost outside the IT budget is what moved the replacement forward. T
 ---
 
 <!-- layout: comparison -->
-Kicker: 1 · Three options
+Kicker: Three options
 # Only the slices keep differentiating functions ours and spread the risk
 
 | Option | Five-year cost | Risk |
@@ -73,7 +73,7 @@ Decouple first, then move one slice at a time
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · Three slices, each a stable place to stop
+Kicker: Three slices, each a stable place to stop
 # Build what differentiates, buy what does not
 
 ## Order and stock
@@ -94,7 +94,7 @@ Source: [@erp-handbook, Section 19.6]
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 2 · Decouple before migrating
+Kicker: Decouple before migrating
 # Direct interfaces fall from 96 to 11 before any slice moves
 
 ```diagram
@@ -115,7 +115,7 @@ The Orders, Stock Availability and finance APIs go in front of the ERP and consu
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · The data centre exit
+Kicker: The data centre exit
 # Seven important-service applications leave first
 
 ## Wave 1
@@ -141,7 +141,7 @@ The slices, the order and how we measure
 ---
 
 <!-- layout: cards -->
-Kicker: 3 · Decisions for today
+Kicker: Decisions for today
 # Approve the slices, the order and the measures
 
 ## Slices

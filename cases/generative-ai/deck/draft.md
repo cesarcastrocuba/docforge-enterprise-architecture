@@ -27,7 +27,7 @@ Know every system, tier it, control by tier
 ---
 
 <!-- layout: cards -->
-Kicker: 1 · What discovery found
+Kicker: What discovery found
 # We had more AI than we knew
 
 ## Inventory
@@ -51,7 +51,7 @@ The two high-risk systems are HR features in purchased suites, where we are the 
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 1 · Use cases on evidence
+Kicker: Use cases on evidence
 # Most AI ideas did not get funded, and some were stopped
 
 ```diagram
@@ -78,7 +78,7 @@ One platform, one policy set
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · Results after six months
+Kicker: Results after six months
 # A third of order contacts resolved without an agent
 
 ## Customer assistant
@@ -101,7 +101,7 @@ Complaints about wrong answers are below the threshold the AI governance board a
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · What went wrong
+Kicker: What went wrong
 # A retired policy came back through the index
 
 ## What happened
@@ -130,7 +130,7 @@ The next domain on the same platform
 ---
 
 <!-- layout: cards -->
-Kicker: 3 · Decisions for today
+Kicker: Decisions for today
 # Reuse the platform for the next domain
 
 ## Next domain

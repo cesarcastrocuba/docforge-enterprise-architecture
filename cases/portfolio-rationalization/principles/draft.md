@@ -43,7 +43,7 @@ The ten original principles were derived in two workshops with the executive tea
 
 # Principles {#sec-principles}
 
-The table is generated from the data file, so the architecture brief template, the review checklist and this document quote the same wording.
+The principles below are generated from the data file and grouped by TOGAF domain (business, data, application, technology), so the architecture brief template, the review checklist and this document quote the same wording.
 
 <!-- principles -->
 
