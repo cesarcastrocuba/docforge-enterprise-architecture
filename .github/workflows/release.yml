@@ -6,7 +6,10 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: Release tag to build and finish, such as v1.0.5
+        description: >-
+          Release tag, such as v1.0.5. Run from main to create a new release (the tag
+          is created from the run's commit when the release is published), or name an
+          existing tag to finish its release.
         required: true
 
 permissions:
@@ -21,9 +24,31 @@ jobs:
     env:
       TAG: ${{ inputs.tag || github.ref_name }}
     steps:
+      # A dispatched run builds the existing tag, or, when the tag does not exist
+      # yet, the main commit it was started from; the release then creates the tag.
+      - name: Resolve the commit to release
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event_name }}" = push ]; then
+            echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
+            echo "new_tag=false" >> "$GITHUB_OUTPUT"
+          elif gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+            echo "ref=refs/tags/$TAG" >> "$GITHUB_OUTPUT"
+            echo "new_tag=false" >> "$GITHUB_OUTPUT"
+          else
+            case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::tag must look like v1.2.3"; exit 1 ;; esac
+            if [ "$GITHUB_REF" != "refs/heads/${{ github.event.repository.default_branch }}" ]; then
+              echo "::error::a new release must be started from the default branch"
+              exit 1
+            fi
+            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+            echo "new_tag=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.tag || github.ref }}
+          ref: ${{ steps.source.outputs.ref }}
       - uses: astral-sh/setup-uv@v6
       - name: System tools
         run: |
@@ -53,7 +78,13 @@ jobs:
         # burst hit GitHub's secondary rate limit. The release stays a draft
         # until every file is attached, and a rerun only uploads what is missing.
         run: |
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --verify-tag --generate-notes --draft
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            if [ "${{ steps.source.outputs.new_tag }}" = true ]; then
+              gh release create "$TAG" --target "$(git rev-parse HEAD)" --generate-notes --draft
+            else
+              gh release create "$TAG" --verify-tag --generate-notes --draft
+            fi
+          fi
           have=$(gh release view "$TAG" --json assets -q '.assets[].name')
           upload() {
             for try in 1 2 3 4 5; do
