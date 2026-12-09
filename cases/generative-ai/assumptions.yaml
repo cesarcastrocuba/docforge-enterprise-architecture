@@ -32,3 +32,8 @@ assumptions:
     used_in: [rfc, arch-review, lld, readiness, postmortem, deck]
     why: "The handbook gives no dates; the documents are dated in the calendar above."
     status: proposed
+  - id: operating-model-elements
+    value: "Operating model of the AI organization dated 26 September 2025: replication, a central AI platform team with domain teams as spokes; the elements per area are illustrative"
+    used_in: [operating-model]
+    why: "The handbook describes the hub-and-spoke organization and the AI governance board, not the canvas elements."
+    status: proposed

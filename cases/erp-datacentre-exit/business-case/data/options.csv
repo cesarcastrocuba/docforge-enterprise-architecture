@@ -1,0 +1,6 @@
+id,name,kind,description,meets,shortlisted,reason,optimism_bias
+O-1,Retain on extended support,bau,Keep the legacy ERP and pay extended support after June 2028,,yes,,0
+O-2,Decouple only,do-minimum,Put APIs in front of the ERP and move consumers to them; keep the ERP,CSF-3;CSF-4;CSF-5,yes,,10
+O-3,Three slices,preferred,Build order and stock; move merchandise planning and finance and procurement to SaaS; switch the ERP off,CSF-1;CSF-2;CSF-3;CSF-4;CSF-5,yes,,20
+O-4,Single full-scope ERP,more-ambitious,Replace the ERP with one new full-scope ERP in one cutover,CSF-3,no,Fails strategic fit and achievability: differentiating functions configured for parity and all risk in one cutover,40
+O-5,Order and stock only,less-ambitious,Build order and stock; keep finance and planning on the legacy ERP,CSF-3;CSF-4;CSF-5,no,Fails strategic fit: the ERP stays and the data centre cannot close,15

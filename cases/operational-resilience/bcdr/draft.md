@@ -57,6 +57,34 @@ The tolerances other than online ordering and store sales, and all recovery obje
 
 The layered resilience view in the repository traces the six services through 23 applications, interfaces, infrastructure, locations and 17 suppliers [@res-handbook-15-7]. It is generated from the repository, so the mapping changes when the estate does.
 
+@fig-online-ordering-layers shows the slice of that view for online ordering, the service with a four-hour tolerance.
+
+```diagram
+type: layered-view
+id: fig-online-ordering-layers
+title: "Online ordering, from the business service to technology"
+alt: "In the business layer, the online ordering business service serves online customers. In the application layer, the checkout realizes it, served by the order services, which use payment authorization. In the technology layer, the primary cloud region serves the checkout and the order services, a warm standby region serves the order services, and the payment providers serve payment authorization."
+elements:
+  - {id: customer, layer: business, kind: Business actor, label: Online customer}
+  - {id: service, layer: business, kind: Business service, label: Online ordering}
+  - {id: checkout, layer: application, kind: Application component, label: Checkout}
+  - {id: orders, layer: application, kind: Application component, label: Order services}
+  - {id: payauth, layer: application, kind: Application service, label: Payment authorization}
+  - {id: region, layer: technology, kind: Node, label: Primary cloud region}
+  - {id: standby, layer: technology, kind: Node, label: Standby region}
+  - {id: providers, layer: technology, kind: Technology service, label: Two payment providers}
+relations:
+  - {from: service, to: customer, kind: serving}
+  - {from: checkout, to: service, kind: realization}
+  - {from: orders, to: checkout, kind: serving}
+  - {from: payauth, to: orders, kind: serving}
+  - {from: region, to: orders, kind: serving}
+  - {from: standby, to: orders, kind: serving}
+  - {from: providers, to: payauth, kind: serving}
+```
+
+The physical layer of the repository's view adds the main distribution centre, an open vulnerability with no alternative pick location yet (see the dependencies below).
+
 # Risk Assessment {#sec-risk_assessment}
 
 Twelve severe but plausible scenarios were defined and each was exercised in a tabletop [@res-handbook-15-7]. The five that shaped the plan:

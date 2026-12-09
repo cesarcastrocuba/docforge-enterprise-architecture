@@ -166,6 +166,8 @@ Open questions:
 | Data architecture | Supply chain director, domain teams | What the stock data product promises and who owns it |
 | Interface specification | Commerce and partner teams | How consumers read stock, and what they can rely on |
 | Architecture decision record | Design authority | Why API products sit in front of the ERP |
+| Value stream of Fulfil Order | Chief operating officer, store operations | Where ship from store loses time and which capabilities to fix first |
+| Business case for the stock visibility epic | Investment committee | Fund the stock data product and order orchestration, and in which option |
 | Stakeholder deck | Executive team, budget meeting | Approve the vision and the epic |
 
 ## How the documents answer the brief
@@ -231,6 +233,7 @@ consumers depend on published products, not on another system's internals.
 | Capability map | 12 level-1 capabilities and their children, coloured by maturity | Capability map, deck |
 | Data flow | Store events and ERP change data into the stock data product and out to its consumers | Data architecture |
 | Sequence | A storefront reading availability and the orchestration service reserving stock | Interface specification |
+| Value stream | Fulfil Order: five stages, stakeholders and enabling capabilities | Value stream, deck |
 | Units | Online orders promised from the single view, by quarter | Stakeholder deck |
 
 This is an enterprise-level case: it works from strategy to capabilities, data
@@ -246,16 +249,6 @@ and software levels.
 | Stock view | A stock data product on the data platform, owned by supply chain | Data architecture |
 | API product | Stock Availability API v1 behind the API management gateway, in the developer portal | Interface specification |
 | Hosting | Azure, the retailer's primary cloud provider (illustrative) | Architecture vision |
-
-## Documents still to come
-
-Two documents of this case need document types that DocForge does not have yet, and
-are listed as pending in `coverage.yaml`:
-
-- **Value stream** of "Fulfil order", with the ship-from-store flow from 52 to 24 hours
-  *(handbook 9.6)*.
-- **Business case** for the stock visibility epic, with four options, five-year TCO
-  and a benefits map *(handbook 17.6)*.
 
 ## Provenance
 

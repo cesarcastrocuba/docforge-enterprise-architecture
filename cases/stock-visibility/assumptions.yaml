@@ -62,3 +62,13 @@ assumptions:
     used_in: [arch-vision, capability-map, data-architecture, interface-spec, adr, deck]
     why: "The handbook gives no dates; the documents are dated in the strategy calendar above."
     status: proposed
+  - id: business-case-figures
+    value: "Outline business case for the epic dated 19 April 2024: six options in EUR thousand over five years at a 3.5% discount rate; options 3, 4 and 6 not shortlisted; optimism bias 10% (do minimum) and 20% (stock data product); net present social value of the stock data product about EUR 6.0 million"
+    used_in: [business-case]
+    why: "The handbook gives four options, a five-year TCO and a lean business case but no cash flows; the figures are consistent with the EUR 7.4 million first-year request in the deck and the TCO of a data product of this size."
+    status: proposed
+  - id: value-stream-stages
+    value: "Fulfil Order modelled in five stages (Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle) with their stakeholders, entrance and exit criteria; value stream document dated 13 June 2025"
+    used_in: [value-stream, deck]
+    why: "The handbook gives the measures of the ship-from-store flow (52 to 24 hours, 11 to 6 handoffs) but not the stage breakdown."
+    status: proposed

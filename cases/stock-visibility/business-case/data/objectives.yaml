@@ -1,0 +1,3 @@
+- {id: SO-1, objective: Promise online orders from one view of stock, measure: Share of online orders promised from the single stock view, target: "80%", by: 2025-12-31}
+- {id: SO-2, objective: Stop cancelling orders for stock that does not exist, measure: Online orders cancelled for unavailable stock, target: "Below 3%", by: 2025-12-31}
+- {id: SO-3, objective: Deliver ship-from-store orders faster, measure: Ship-from-store lead time from placement to delivery, target: "Under 30 hours", by: 2025-12-31}

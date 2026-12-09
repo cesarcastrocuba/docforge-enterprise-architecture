@@ -1,0 +1,4 @@
+- {id: SO-1, objective: Switch off the legacy ERP within its end of support, measure: Month of switch-off, target: "Month 34 (May 2028)", by: 2028-06-30}
+- {id: SO-2, objective: Decouple consumers before migrating, measure: Direct interfaces to the ERP, target: "11 before the first slice; 0 at switch-off", by: 2028-05-31}
+- {id: SO-3, objective: Close the books faster, measure: Month-end close, target: "5 working days", by: 2028-12-31}
+- {id: SO-4, objective: Let the data centre close, measure: ERP servers in the primary data centre, target: "0", by: 2028-09-30}

@@ -1,0 +1,26 @@
+id,name,domain,baseline,target,resolution,category,solution,depends_on,work_package
+B-01,Quillmere order to delivery,business,yes,yes,,,,,
+B-02,Vantmoor order to delivery,business,yes,no,eliminate,process,Vantmoor customers and stores adopt the group processes,A-02;A-05,WP-09
+B-03,Supplier collaboration on the Vantmoor portal,business,yes,yes,,,,,
+B-04,Vantmoor store staff on group store processes,business,no,yes,develop,people,Training and fallback for each wave of 8 stores,A-05,WP-13
+D-01,Vantmoor product data in the ERP and spreadsheets,data,yes,no,eliminate,information,About 38000 items into the PIM; about 11000 duplicates merged,D-02,WP-07
+D-02,Group product information in the PIM,data,yes,yes,,,,,
+D-03,Vantmoor customer accounts,data,yes,no,eliminate,information,Migrated with matching and consent; no merge on email alone,D-04,WP-08
+D-04,Group customer identity,data,yes,yes,,,,,
+D-05,Common chart of accounts,data,no,yes,develop,information,Map Vantmoor's ledger to the group chart,,WP-03
+A-01,Vantmoor webshop,application,yes,no,eliminate,,Retire after products and customers and payments have moved,D-01;D-03;A-03,WP-12
+A-02,Quillmere checkout,application,yes,yes,,,,,
+A-03,Vantmoor payment service,application,yes,no,eliminate,,Move to the group payment provider; card tokens moved between providers,,WP-10
+A-04,Vantmoor tills,application,yes,no,eliminate,,Replace with the standard store profile in waves of 8 stores,A-05,WP-13
+A-05,Standard store profile,application,yes,yes,,,,,
+A-06,Vantmoor ERP,application,yes,no,eliminate,,Retire last after stores and HR and the portal stop using it,A-04;A-07;A-09,WP-17
+A-07,Vantmoor HR system,application,yes,no,eliminate,,Move employees to the group HR system,T-01,WP-16
+A-08,Vantmoor management reporting,application,yes,no,eliminate,,Replace with the group's consolidated report from a monthly ledger feed,D-05,WP-03
+A-09,Supplier portal in the group landing zone,application,no,yes,develop,,Relocate the portal unchanged and connect it to Quillmere's ERP,T-06,WP-11
+T-01,Vantmoor directory forest,technology,yes,no,eliminate,,Remove when the last device has joined the group directory,T-02,WP-16
+T-02,Group directory,technology,yes,yes,,,,,
+T-03,Network connection between the estates,technology,no,yes,develop,,Connect the networks behind the group's security controls,,WP-01
+T-04,Colocation hall,technology,yes,no,eliminate,facilities,Hand back once the Vantmoor ERP and directory are gone,A-06;T-01,WP-18
+T-05,Partner hosting on Google Cloud,technology,yes,no,eliminate,,End the partner contract with the webshop's retirement,A-01,WP-12
+T-06,Group landing zone,technology,yes,yes,,,,,
+T-07,Vantmoor landing zone,technology,yes,no,eliminate,,Close after the portal has moved,A-09,WP-11

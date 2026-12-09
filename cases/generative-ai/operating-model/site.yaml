@@ -1,0 +1,5 @@
+summary: "The hub-and-spoke operating model for AI: a small central team for the platform, evaluation and governance, and AI engineers embedded in differentiating domains."
+section: "22.1, 22.3"
+shows:
+  - "An Operating Model Canvas for an enterprise capability rather than a business unit"
+  - "Current and target elements from a YAML file, with owners"

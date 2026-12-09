@@ -47,3 +47,8 @@ assumptions:
     used_in: [app-portfolio, tech-eval, principles, reference-arch, deck]
     why: "The handbook gives no dates; the documents are dated in the strategy calendar of the stock visibility case."
     status: proposed
+  - id: tech-standards-entries
+    value: "Technology standards catalogue version 2.0.0 dated 27 June 2025: 20 representative entries of the 186, with product names as labelled examples on Azure, and transition dates"
+    used_in: [tech-standards]
+    why: "The handbook gives 186 entries and the database consolidation from 9 products to 6 but names no products or dates."
+    status: proposed

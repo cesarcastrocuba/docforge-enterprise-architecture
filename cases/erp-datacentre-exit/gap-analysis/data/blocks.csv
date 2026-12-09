@@ -1,0 +1,22 @@
+id,name,domain,baseline,target,resolution,category,solution,depends_on,work_package
+B-01,Store replenishment,business,yes,yes,,,,,
+B-02,Month-end close in eight days with manual reconciliation,business,yes,no,eliminate,process,Replace with the standard close of the SaaS ERP,B-03,WP-4
+B-03,Month-end close in five days on standard processes,business,no,yes,develop,process,Design the close with finance users,A-04,WP-4
+B-04,Finance champions and close training,business,no,yes,develop,people,Champions in each finance team; adoption measured by journals without manual adjustment,B-03,WP-4
+B-05,Custom report requests to IT,business,yes,no,eliminate,process,Retire reports nobody opened in a year; the rest move to the data platform,A-07,WP-1
+D-01,Open orders and stock positions in the ERP,data,yes,no,eliminate,information,Migrate open orders and current stock positions only,A-02,WP-2
+D-02,Stock data product,data,yes,yes,,,,,
+D-03,Ledgers and open balances in the ERP,data,yes,no,eliminate,information,Migrate open balances and purchase orders and two years of supplier history,A-04,WP-4
+D-04,Seasonal plans in the ERP,data,yes,no,eliminate,information,Migrate the current and next season's plans,A-03,WP-3
+D-05,Read-only ERP archive,data,no,yes,develop,information,Archive older history for legal retention,,WP-5
+A-01,ERP order and stock functions,application,yes,no,eliminate,,Switch traffic to the order and stock platform,A-02;A-06,WP-2
+A-02,Order orchestration and stock services,application,no,yes,develop,,Build on the primary cloud,A-06,WP-2
+A-03,Merchandise planning SaaS,application,no,yes,procure,,Subscribe and configure,A-06,WP-3
+A-04,Finance and procurement SaaS ERP,application,no,yes,procure,,Implement through the integration partner under an architecture contract,A-06,WP-4
+A-05,Legacy ERP,application,yes,no,eliminate,,Switch off after the last slice,A-01;A-03;A-04,WP-5
+A-06,Orders and Stock Availability and finance APIs,application,no,yes,develop,,Place APIs in front of the ERP and move consumers,,WP-1
+A-07,Custom ERP reports,application,yes,no,eliminate,,About 40% retired after usage analysis; the rest rebuilt on the data platform,,WP-1
+A-08,Direct interfaces to the ERP (96),application,yes,no,eliminate,,Consumers moved to the APIs: 96 to 11 before any slice; 0 at switch-off,A-06,WP-1
+T-01,ERP servers in the primary data centre,technology,yes,no,eliminate,facilities,Removed in the data centre exit's final wave,A-05,WP-5
+T-02,Kubernetes and managed PostgreSQL on the primary cloud,technology,yes,yes,,,,,
+T-03,Integration platform and event backbone,technology,yes,yes,,,,,

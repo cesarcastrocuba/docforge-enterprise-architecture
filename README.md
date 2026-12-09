@@ -28,12 +28,12 @@ Handbook* builds.
 
 | Case | The question | Documents |
 | --- | --- | --- |
-| [One view of stock, from strategy to code](cases/stock-visibility/case.md) | What must be built, in what order, so an online customer is promised stock that exists, without making the ERP more central? | Architecture vision, capability map, data architecture, interface specification, ADR, deck |
-| [Rationalizing the application and technology estate](cases/portfolio-rationalization/case.md) | Which applications and technologies do we keep, change or remove, in what order, and what rules stop the estate from growing back? | Application portfolio, technology evaluation, principles, reference architecture, deck |
-| [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, roadmap, migration plan, deck |
-| [Keeping important business services within tolerance](cases/operational-resilience/case.md) | Which services must not fail, how much disruption can each tolerate, and can we prove we stay within it? | Continuity plan, threat model, ADR, risk register, deck |
-| [Retiring the ERP and leaving the data centre](cases/erp-datacentre-exit/case.md) | How do we retire the ERP within its end of support, without a failed cutover, and leave the data centre as we go? | Software architecture document with two ADRs, migration plan, total cost of ownership, architecture contract, deck |
-| [Governing generative AI in customer service](cases/generative-ai/case.md) | How do we put generative AI in front of customers safely, once, and in a way the next domains can reuse? | Request for comments with its ADR, architecture review, low-level design, readiness review, postmortem, deck |
+| [One view of stock, from strategy to code](cases/stock-visibility/case.md) | What must be built, in what order, so an online customer is promised stock that exists, without making the ERP more central? | Architecture vision, capability map, value stream, data architecture, interface specification, ADR, business case, deck |
+| [Rationalizing the application and technology estate](cases/portfolio-rationalization/case.md) | Which applications and technologies do we keep, change or remove, in what order, and what rules stop the estate from growing back? | Application portfolio with a layered view, technology evaluation, principles, technology standards, reference architecture, deck |
+| [Integrating an acquired retailer](cases/acquisition-integration/case.md) | In what order do we combine the two businesses, what is stable at each step, and how do we know a step is done? | Statement of Architecture Work, gap analysis, roadmap, migration plan, operating model, deck |
+| [Keeping important business services within tolerance](cases/operational-resilience/case.md) | Which services must not fail, how much disruption can each tolerate, and can we prove we stay within it? | Continuity plan with a layered view, threat model, ADR, risk register, deck |
+| [Retiring the ERP and leaving the data centre](cases/erp-datacentre-exit/case.md) | How do we retire the ERP within its end of support, without a failed cutover, and leave the data centre as we go? | Software architecture document with two ADRs, gap analysis, business case, migration plan, total cost of ownership, architecture contract, deck |
+| [Governing generative AI in customer service](cases/generative-ai/case.md) | How do we put generative AI in front of customers safely, once, and in a way the next domains can reuse? | Request for comments with its ADR, architecture review, low-level design, readiness review, postmortem, operating model, deck |
 
 Each `case.md` tells its case in the same order: the enterprise and its
 drivers, the current state, the problem, objectives and measures, scope,
@@ -72,14 +72,21 @@ the same way in every case.
 | Low-level design (`lld`) | IEEE Std 1016-2009 |
 | Readiness review (`readiness`) | AWS Well-Architected Framework, Google SRE production readiness review |
 | Postmortem (`postmortem`) | Google SRE book chapter 15 and appendix D, The Site Reliability Workbook chapter 10 |
+| Gap analysis (`gap-analysis`) | TOGAF Standard, 10th Edition, gap analysis technique |
+| Value stream (`value-stream`) | TOGAF Series Guide: Value Streams, BIZBOK Guide |
+| Technology standards (`tech-standards`) | TOGAF Standard, 10th Edition, Standards Information Base |
+| Business case (`business-case`) | HM Treasury Green Book, Five Case Model |
+| Operating model (`operating-model`) | Operating Model Canvas (POLISM), Ross, Weill and Robertson operating model types |
 
-## Documents still to come
+## DocForge version
 
-Some documents of the cases need enterprise architecture types that DocForge is
-adding: gap analysis, value stream, statement of work, technology standards,
-business case and operating model, and the ArchiMate layered view and value
-stream diagrams. `coverage.yaml` lists them as pending, and each `case.md` names
-the documents that will use them.
+The cases build with DocForge 0.5.0, which added the gap analysis, value stream,
+technology standards, business case and operating model types and the ArchiMate
+layered view and value stream diagrams. The Statement of Architecture Work stays an
+architecture contract of kind `statement-of-work`. `coverage.yaml` lists as pending
+only the software-level types that the
+[software architecture examples](https://github.com/cesarcastrocuba/docforge-software-architecture)
+cover.
 
 ## Sources and figures
 
@@ -107,7 +114,7 @@ cases/<case>/
     data/            CSV or YAML files that generated tables read
 resources/
   sources.yaml       the bibliography the documents cite
-coverage.yaml        document and diagram types a later case will cover
+coverage.yaml        document and diagram types these cases leave to sibling sites
 docforge.lock        the DocForge version that builds the repository
 ```
 

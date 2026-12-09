@@ -128,6 +128,7 @@ Open questions:
 | Low-level design of the answer service | Assistant team | How an answer is grounded, cited and handed over |
 | Production readiness review | Customer operations, risk | May it launch? |
 | Postmortem of the return-period incident | AI governance board | What failed and what changes |
+| Operating model of the AI organization | Executive board, AI governance board | How a central AI platform team and domain teams share the work |
 | Board deck | Executive board | Six-month results and the next domain |
 
 ## How the documents answer the brief
@@ -184,10 +185,6 @@ an owner *(handbook 6.2)*.
 | Orders and stock | Orders API and stock data product | RFC 0001, low-level design |
 | Evaluation | Shared evaluation service; daily samples | Low-level design, readiness review |
 | Governance | AI governance board; AI management system aligned with ISO/IEC 42001 | Architecture review |
-
-## Documents still to come
-
-- **Operating model** of the hub-and-spoke AI organization *(handbook 22.1)*.
 
 ## Provenance
 

@@ -42,3 +42,13 @@ assumptions:
     used_in: [sad, migration-plan, tco, arch-contract, deck]
     why: "The handbook gives no dates; the documents are dated in the calendar above."
     status: proposed
+  - id: business-case-figures
+    value: "Business case for the ERP retirement dated 4 July 2025: five options over ten years in EUR thousand at 3.5%; options 4 and 5 not shortlisted; three slices with a net present social value of about EUR 31.4 million; cash flows consistent with the total cost of ownership"
+    used_in: [business-case]
+    why: "The handbook gives the three-slice decision and that about 35% of the ERP's cost sat outside the IT budget, but no cash flows."
+    status: proposed
+  - id: gap-analysis-blocks
+    value: "Gap analysis of the three slices dated 12 September 2025: 21 building blocks grouped into work packages WP-1 to WP-5"
+    used_in: [gap-analysis]
+    why: "The handbook names the slices and the interface counts (96, 11, 0) but does not list the building blocks."
+    status: proposed

@@ -150,6 +150,7 @@ Open questions:
 | Technology evaluation | Chief information officer, head of infrastructure | Which relational database is the standard for new transactional workloads |
 | Principles | Design authority, all teams | What every design is reviewed against |
 | Reference architecture | Domain teams, platform owners | What a paved road provides, and on which building blocks |
+| Technology standards catalogue | Design authority, all teams | Which technologies are active, in trial, deprecated or obsolete, and when each moves |
 | Executive deck | Executive team | Approve the plan and its funding rules instead of a uniform cut |
 
 ## How the documents answer the brief
@@ -211,6 +212,7 @@ by default *(handbook 6.2)*.
 | --- | --- | --- |
 | Containers | The web service paved road: what a team gets from the four platforms | Reference architecture |
 | Deployment | The paved road on Azure, with Kubernetes and Azure icons | Reference architecture |
+| Layered view | Order capture from capabilities through applications to platforms (ArchiMate) | Application portfolio |
 | Units | Applications in the portfolio after each year | Executive deck |
 
 ## Tech stack of the design
@@ -223,13 +225,6 @@ by default *(handbook 6.2)*.
 | APIs | Azure API Management, through the integration platform | Reference architecture |
 | Secrets and identity | Key Vault and workload identity | Reference architecture |
 | Observability | Azure Monitor with OpenTelemetry | Reference architecture |
-
-## Documents still to come
-
-- **Technology standards** catalogue: the 186 entries, their lifecycle states and the
-  14 automated as guardrails *(handbook 6.6, 13.2)*.
-- **Layered view** (ArchiMate) of the order-to-delivery estate, from capabilities
-  through applications to technology.
 
 ## Provenance
 

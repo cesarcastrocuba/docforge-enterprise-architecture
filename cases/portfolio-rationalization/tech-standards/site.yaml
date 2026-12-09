@@ -1,0 +1,5 @@
+summary: "An extract of the standards catalogue: the entries of each domain with lifecycle state, owner and review date, after the database consolidation."
+section: "6.6, 13.7"
+shows:
+  - "A Standards Information Base from a YAML file, with lifecycle states and replacements"
+  - "Database products from 9 to 6 after 18 months, as catalogue states"

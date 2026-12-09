@@ -140,6 +140,8 @@ Open questions:
 | Migration plan for wave 1 of the data centre exit | Head of cloud platform, risk | Strategy per application, resilience and exit |
 | Total cost of ownership | Chief financial officer | Retain, replace in one go, or retire in slices |
 | Architecture contract | Integration partner, design authority | What the partner commits to for the finance slice |
+| Gap analysis of the three slices | Design authority, programme board | Which ERP functions each slice replaces, keeps or retires |
+| Business case for the ERP retirement | Chief financial officer, investment committee | Fund the three slices over the alternatives |
 | Executive deck | Executive team | Approve the slices and their order |
 
 ## How the documents answer the brief
@@ -206,12 +208,6 @@ and one system of record per business object *(handbook 6.2)*.
 | Runtime | Azure Kubernetes Service and managed PostgreSQL; AWS as the exit target | Software architecture document, migration plan |
 | Integration | API products and the event backbone | Software architecture document |
 | Archive | Read-only store for legal retention | Migration plan |
-
-## Documents still to come
-
-- **Business case** for the ERP retirement, with the benefits map the finance sponsor
-  tracked *(handbook 17.1, 19.6)*.
-- **Gap analysis** of the three slices *(handbook 16.2)*.
 
 ## Provenance
 

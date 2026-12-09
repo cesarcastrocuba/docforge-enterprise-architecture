@@ -51,6 +51,32 @@ Stock is mastered in the ERP and stores report once a day. The ERP reaches end o
 
 <!-- layout: content -->
 <!-- condensed: omit -->
+Kicker: 1 · Value stream
+# Ship from store takes 52 hours across five stages and eleven handoffs
+
+```diagram
+type: value-stream
+id: fig-deck-fulfil-order
+title: "Fulfil Order value stream"
+alt: "Five stages left to right from the customer to the order closed as promised: Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle, each with the main capability that enables it."
+trigger: Customer
+value_item: Order closed as promised
+min_text: 9
+stages:
+  - {id: capture, label: Capture Order, stakeholder: Customer, capabilities: [Order Capture]}
+  - {id: source, label: Promise and Source, stakeholder: Operations, capabilities: [Order Orchestration]}
+  - {id: pick, label: Pick and Pack, stakeholder: Store associate, capabilities: [Store Fulfilment]}
+  - {id: deliver, label: Deliver or Hand Over, stakeholder: Carrier, capabilities: [Last-Mile Fulfilment]}
+  - {id: settle, label: Confirm and Settle, stakeholder: Customer service, capabilities: [Customer Order Service]}
+```
+
+Note:
+Promise and Source is where stale stock turns into cancellations; the target is 24 hours and six handoffs [@stock-handbook-9-6].
+
+---
+
+<!-- layout: content -->
+<!-- condensed: omit -->
 Kicker: 1 · Capabilities
 # The online goal runs through the two weakest capabilities
 

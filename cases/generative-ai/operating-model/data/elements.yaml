@@ -1,0 +1,14 @@
+- {area: processes, name: Use-case intake and decision, current: Teams start experiments on their own; no stop criteria, target: "Intake, assessment, experiment with success and stop criteria, then scale or stop", owner: AI governance board}
+- {area: processes, name: Release of an AI feature, current: Released when the team is satisfied, target: Released only after the evaluation set passes at the board's thresholds, owner: AI platform team}
+- {area: processes, name: AI incidents, current: Not defined, target: Defined with severities; a switch to people for every customer-facing assistant, owner: Chief risk officer}
+- {area: organisation, name: Central AI team (hub), current: None, target: "A small team for the AI platform, evaluation and governance support", owner: Chief architect}
+- {area: organisation, name: Domain AI specialists (spokes), current: Enthusiasts in some teams, target: AI engineers embedded in product teams of differentiating domains, owner: Domain leads}
+- {area: organisation, name: AI governance board, current: None, target: "Chaired by the chief risk officer with the chief architect, the head of data, legal and customer operations", owner: Chief risk officer}
+- {area: organisation, name: AI literacy, current: None, target: A programme for staff and leaders; a community of practice across domains, owner: Chief people officer}
+- {area: locations, name: Model hosting, current: "Each experiment calls a provider directly, wherever it is", target: Models reached only through the gateway; customer data only to models approved for it, owner: Data protection officer}
+- {area: information, name: Knowledge for retrieval, current: Scattered policies and wikis, target: Curated sources with owners and currency rules; one authoritative customer policy set, owner: Head of customer operations}
+- {area: information, name: AI inventory, current: Unknown; 47 systems found in discovery, target: Every AI system in the repository with its tier, owner: Chief architect}
+- {area: suppliers, name: Model providers, current: Whatever each team signed up for, target: Three approved models behind the gateway with exit plans, owner: Chief information officer}
+- {area: suppliers, name: AI features of purchased products, current: Enabled by vendors without review, target: Accepted for parity capabilities after tiering, owner: AI governance board}
+- {area: management-system, name: AI value and cost, current: Not measured, target: Outcomes per use case and cost per conversation or transaction, owner: Chief financial officer}
+- {area: management-system, name: AI management system, current: ISO/IEC 27001 processes only, target: AI management system aligned with ISO/IEC 42001 on the 27001 processes, owner: Chief risk officer}

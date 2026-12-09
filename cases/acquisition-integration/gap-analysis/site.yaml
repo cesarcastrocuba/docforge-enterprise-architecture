@@ -1,0 +1,5 @@
+summary: "The gap matrices of the two estates after Day 1: what Quillmere keeps, what Vantmoor gives up, what is new, and the work package of each gap."
+section: "16.7"
+shows:
+  - "TOGAF gap matrices per domain for an acquisition, generated from one CSV file"
+  - "Gaps grouped into the roadmap's work packages, with dependencies"
