@@ -27,7 +27,7 @@ The estate is expensive because it is fragmented
 ---
 
 <!-- layout: comparison -->
-Kicker: 1 · Two ways to cut
+Kicker: Two ways to cut
 # A 10% cut everywhere removes no application, so the cost returns
 
 | Effect | Uniform cut | Rationalization |
@@ -45,7 +45,7 @@ Finance proposed the uniform cut. It would degrade applications that support dif
 ---
 
 <!-- layout: cards -->
-Kicker: 1 · What we found
+Kicker: What we found
 # Too many ways to do the same thing
 
 ## 11 capabilities
@@ -71,7 +71,7 @@ Three waves, each with an owner
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · TIME across the whole portfolio
+Kicker: TIME across the whole portfolio
 # Invest in 31, remove 28, move 27, leave 64 alone
 
 ## Invest 31
@@ -95,7 +95,7 @@ The other 64 are tolerated: stable, cheap, no reason to spend on them either way
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 2 · The portfolio over three years
+Kicker: The portfolio over three years
 # From 150 applications to about 118
 
 ```diagram
@@ -116,7 +116,7 @@ Fourteen applications were decommissioned in year 1; 131 remained after two year
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · Databases
+Kicker: Databases
 # Nine database products become six
 
 ## Standard
@@ -142,7 +142,7 @@ Two funding rules and eleven principles
 ---
 
 <!-- layout: cards -->
-Kicker: 3 · Rules we ask you to approve
+Kicker: Rules we ask you to approve
 # Savings count only when the servers are gone
 
 ## No new features

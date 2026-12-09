@@ -27,7 +27,7 @@ Not in the storefront: in stock and orchestration
 ---
 
 <!-- layout: cards -->
-Kicker: 1 · The problem in numbers
+Kicker: The problem in numbers
 # One in sixteen online orders is cancelled for stock we did not have
 
 ## 6.5%
@@ -51,7 +51,7 @@ Stock is mastered in the ERP and stores report once a day. The ERP reaches end o
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 1 · Value stream
+Kicker: Value stream
 # Ship from store takes 52 hours across five stages and eleven handoffs
 
 ```diagram
@@ -77,7 +77,7 @@ Promise and Source is where stale stock turns into cancellations; the target is 
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 1 · Capabilities
+Kicker: Capabilities
 # The online goal runs through the two weakest capabilities
 
 ```diagram
@@ -111,7 +111,7 @@ Stock as a product, then one orchestration
 ---
 
 <!-- layout: comparison -->
-Kicker: 2 · Options for stock visibility
+Kicker: Options for stock visibility
 # Build the stock data product; do not extend the ERP
 
 | Option | Freshness | Survives the ERP | Five-year cost |
@@ -129,7 +129,7 @@ Stock visibility is differentiating, so we build. The SaaS option stays open for
 ---
 
 <!-- layout: cards -->
-Kicker: 2 · The design in three rules
+Kicker: The design in three rules
 # Every channel reads one stock figure through one product
 
 ## One owner
@@ -150,7 +150,7 @@ Source: [@stock-handbook-10-8]
 
 <!-- layout: content -->
 <!-- condensed: omit -->
-Kicker: 2 · Rollout
+Kicker: Rollout
 # A region first, then every store, on evidence
 
 ```diagram
@@ -178,7 +178,7 @@ Three items in the first year
 ---
 
 <!-- layout: cards -->
-Kicker: 3 · First year
+Kicker: First year
 # EUR 7.4 million for three items that reduce the ERP's role
 
 ## Order orchestration
