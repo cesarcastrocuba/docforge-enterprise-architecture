@@ -131,6 +131,13 @@ Every document is built as DOCX, PDF, Markdown, Quarto and HTML, and decks
 also as PPTX. Every diagram is exported as SVG, PNG, PDF, Mermaid and the
 DocForge YAML.
 
+## Publish
+
+The Release workflow builds every document, attaches the downloads to a GitHub
+release and deploys the site to GitHub Pages. Start it from the Actions tab on
+`main` with the new tag, such as `v1.0.1`: the release creates the tag on the
+commit it built. Pushing a `v*` tag does the same.
+
 ## Licence
 
 The documents and diagrams are under CC BY-SA 4.0 (`LICENSE`); the build files
