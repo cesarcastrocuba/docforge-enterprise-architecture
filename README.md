@@ -138,6 +138,14 @@ release and deploys the site to GitHub Pages. Start it from the Actions tab on
 `main` with the new tag, such as `v1.0.1`: the release creates the tag on the
 commit it built. Pushing a `v*` tag does the same.
 
+## Reading on GitHub
+
+The [`read` branch](https://github.com/cesarcastrocuba/docforge-enterprise-architecture/tree/read) has every
+document as Markdown with its diagrams, so a case can be read on github.com
+without the site. Each release replaces it: the `Release` workflow runs
+`.github/scripts/read_edition.py` on DocForge's Markdown exports and pushes the
+result. Edit the sources on `main`, never the `read` branch.
+
 ## Licence
 
 The documents and diagrams are under CC BY-SA 4.0 (`LICENSE`); the build files
