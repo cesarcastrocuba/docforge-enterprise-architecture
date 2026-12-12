@@ -1,0 +1,208 @@
+# Risk Register: Important Business Services
+
+*Technology risks of the six important business services, from the scenario tests to the regulation's start*
+
+2026-01-30
+<a id="sec-context_and_scope"></a>
+
+# Context and Scope
+
+The register covers the technology risks of Quillmere's six important business services: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [1]. It holds the nine vulnerabilities the twelve scenario tabletops found, the risks the continuity plan and the threat model accepted, and the assumptions, issues, dependencies and debt behind them.
+
+Every item is linked in the repository to the elements it concerns: applications, interfaces, infrastructure, locations and suppliers. The repository holds 61 technology risks in all; this register shows the ones that concern the important business services [1]. The register is reviewed on 30 January 2026, a month after the operational resilience regulation started to apply [2].
+
+This document follows [ISO 31000:2018](https://www.iso.org/standard/65694.html). It is aligned with their structure and vocabulary; it is not a certification of conformance.
+
+<a id="sec-risk_criteria"></a>
+
+# Risk Criteria
+
+Risks and technical debt are scored on two dimensions from 1 to 5. **Likelihood** runs from 1, remote, to 5, expected unless something changes. **Impact** runs from 1, absorbed without customers noticing, to 5, an important business service outside its impact tolerance. The score is their product; DocForge's bands are high from 15, medium from 6 to 14 and low up to 5.
+
+The board's risk appetite statements set the limits [3]. A risk that can take an important business service outside its tolerance exceeds the cyber risk tolerance and must be reduced, not retained, unless the board retains it by name. Every score is illustrative [2].
+
+<a id="sec-register_summary"></a>
+
+# Register Summary
+
+<a id="tbl-risk-summary-kind"></a>**Table 1.** Items per kind
+
+| Kind | Open | In progress | Closed | Total |
+| :--- | ---: | ---: | ---: | ---: |
+| Risk | 2 | 2 | 8 | 12 |
+| Assumption | 2 | 0 | 0 | 2 |
+| Issue | 0 | 1 | 0 | 1 |
+| Dependency | 2 | 0 | 0 | 2 |
+| Technical debt | 1 | 0 | 0 | 1 |
+| **Total** | **7** | **3** | **8** | **18** |
+
+<a id="tbl-risk-summary-band"></a>**Table 2.** Items per band
+
+| Band | Open | In progress | Closed | Total |
+| :--- | ---: | ---: | ---: | ---: |
+| High | 0 | 0 | 3 | 3 |
+| Medium | 3 | 2 | 5 | 10 |
+| Low | 0 | 0 | 0 | 0 |
+| Not scored | 0 | 0 | 0 | 0 |
+| **Total** | **3** | **2** | **8** | **13** |
+
+<a id="tbl-raid-assumptions"></a>**Table 3.** Recorded assumptions
+
+| ID | Title | Owner | Due | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| A-01 | Tolerances stand under the final guidance | Chief risk officer | 2026-03-31 | Open |
+| A-02 | Stores sell offline for two hours | Store operations | 2026-03-31 | Open |
+
+<a id="tbl-raid-issues"></a>**Table 4.** Recorded issues
+
+| ID | Title | Owner | Due | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| I-01 | Store replenishment test was partial | Supply chain domain architect | 2026-09-30 | In progress |
+
+<a id="tbl-raid-dependencies"></a>**Table 5.** Recorded dependencies
+
+| ID | Title | Owner | Due | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| D-01 | Ship-from-store for online orders | Head of logistics | 2026-09-30 | Open |
+| D-02 | ERP replacement slice 1 | Chief architect | 2026-09-30 | Open |
+
+<a id="sec-risks"></a>
+
+# Risks
+
+<a id="tbl-risk-matrix"></a>**Table 6.** Likelihood × impact matrix
+
+| Likelihood \ Impact | 1 | 2 | 3 | 4 | 5 |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 5 | — | — | — | — | — |
+| 4 | — | — | — | — | R-03 |
+| 3 | — | — | R-07, R-08, T-01 | R-04, R-10 | R-01, R-02 |
+| 2 | — | — | — | R-09 | R-05, R-06, R-11, R-12 |
+| 1 | — | — | — | — | — |
+
+<a id="tbl-risk-register"></a>**Table 7.** Risks and technical debt by score
+
+| ID | Title | Score | Band |
+| :--- | :--- | ---: | :--- |
+| R-03 | Ransomware deletes the backups | 20 | High |
+| R-01 | Loss of the primary data centre | 15 | High |
+| R-02 | Failure of the only payment provider | 15 | High |
+| R-04 | Stores cannot replenish while store systems are down | 12 | Medium |
+| R-10 | Acquired store network trusted without identity | 12 | Medium |
+| R-05 | Loss of the main distribution centre | 10 | Medium |
+| R-06 | Cloud region outage | 10 | Medium |
+| R-11 | Dwell time beyond the retention lock | 10 | Medium |
+| R-12 | Concentration on the primary cloud provider | 10 | Medium |
+| R-07 | Single notification supplier for click and collect | 9 | Medium |
+| R-08 | No documented workaround for refunds | 9 | Medium |
+| T-01 | Catalogue rebuild untested | 9 | Medium |
+| R-09 | Supplier payment files on one unmanaged server | 8 | Medium |
+
+<a id="tbl-risk-treatment"></a>**Table 8.** Treatment, ownership and status
+
+| ID | Treatment | Owner | Due | Status |
+| :--- | :--- | :--- | :--- | :--- |
+| R-03 | Reduce | Chief information security officer | 2025-05-30 | Closed |
+| R-01 | Reduce | Head of infrastructure | 2025-10-31 | Closed |
+| R-02 | Reduce | Head of payments | 2025-09-30 | Closed |
+| R-04 | Reduce | Supply chain domain architect | 2026-09-30 | In progress |
+| R-10 | Reduce | Security architect | 2025-03-31 | Closed |
+| R-05 | Reduce | Head of logistics | 2026-12-31 | Open |
+| R-06 | Reduce | Head of infrastructure | 2025-11-30 | Closed |
+| R-11 | Retain | Chief information security officer | 2026-06-30 | Open |
+| R-12 | Reduce | Chief architect | 2026-12-31 | In progress |
+| R-07 | Reduce | Commerce domain architect | 2025-08-31 | Closed |
+| R-08 | Reduce | Head of customer service | 2025-07-31 | Closed |
+| T-01 | Reduce | Head of infrastructure | 2026-03-31 | Open |
+| R-09 | Reduce | Finance systems lead | 2025-06-30 | Closed |
+
+Each risk is written as cause, event and consequence, so the treatment aims at the cause. Nine of the risks are the vulnerabilities the scenario tests found; seven were remediated within eighteen months, mainly through the first data centre exit wave and a second payment provider [1].
+
+<a id="tbl-categories"></a>**Table 9.** Risks by category
+
+| Category | Risks |
+| :--- | :--- |
+| Site and region loss | R-01, R-05, R-06 |
+| Cyber | R-03, R-10, R-11 |
+| Supplier | R-02, R-07, R-12 |
+| Process and workaround | R-04, R-08, R-09 |
+
+The list of vulnerabilities beyond the four the handbook names is illustrative [2].
+
+<a id="sec-assumptions"></a>
+
+# Assumptions
+
+- **A-01** The regulator's final guidance does not shorten the tolerances the board approved. If it does, the continuity plan's strategies are reviewed service by service.
+- **A-02** Every store sells offline for at least two hours. A sample of 20 stores is tested each quarter, because store sales' tolerance depends on it.
+
+<a id="sec-issues"></a>
+
+# Issues
+
+- **I-01** The store replenishment test of June 2025 was partial: store servers were restored within their objective, but manual replenishment lists missed fresh products in two test stores.
+
+<a id="sec-dependencies"></a>
+
+# Dependencies
+
+- **D-01** An alternative pick location for online orders depends on ship-from-store, which the stock visibility programme delivers.
+- **D-02** Offline replenishment needs the order and stock services of the first slice of the ERP replacement.
+
+<a id="sec-technical_debt"></a>
+
+# Technical Debt
+
+- **T-01** The procedure to rebuild the backup catalogue from vault metadata has never been run. Until it is, a loss of the catalogue with the backup servers would slow a restore.
+
+<a id="sec-treatment_plan"></a>
+
+# Treatment Plan
+
+<a id="tbl-treatment"></a>**Table 10.** Treatment plan
+
+| Item | Treatment | Effectiveness measure |
+| :--- | :--- | :--- |
+| R-01 | First data centre exit wave moves the seven applications to the primary cloud | No important-service application only in the data centre |
+| R-02 | Second payment provider for every channel | Each provider takes the full load in a quarterly test |
+| R-03 | Separate recovery domain and immutable vault (decision record 0002) | Restore from the vault with production identity unused |
+| R-04, I-01, D-02 | Offline replenishment with the first ERP replacement slice; fresh products added to the manual lists now | A replenishment test passed in full |
+| R-05, D-01 | Ship-from-store as an alternative pick location in each region | Online orders fulfilled from stores in a test of distribution centre loss |
+| R-06 | Warm standby of the order services in a second region | Failover within the four-hour tolerance |
+| R-07 | Second notification channel by email and app | Collection codes delivered with the SMS supplier off |
+| R-08 | Refund voucher procedure for the call centre | Refunds issued in a test with payments down |
+| R-09 | Managed file transfer with an owner and a standby | Payment files sent with the primary server off |
+| R-10 | Identity federation to Vantmoor stores (exception EX-A19 closed) | No store access trusted on network location |
+| R-11, T-01 | Monthly copy kept 12 months under its own lock; catalogue rebuild tested | Restore from a copy older than 35 days |
+| R-12 | Exit plan for the primary provider, exercised yearly | Exit exercise completed with a measured duration |
+
+Triggers and residual scores, once the treatments are done:
+
+<a id="tbl-residual"></a>**Table 11.** Triggers and residual scores
+
+| Item | Trigger | Residual |
+| :--- | :--- | :--- |
+| R-03 | A restore test that needs production identity | 1 × 5 = 5 |
+| R-04 | A replenishment test with missing lines | 2 × 3 = 6 |
+| R-05 | A distribution centre test outside tolerance | 1 × 5 = 5 |
+| R-11 | An incident with a dwell time over 35 days | 2 × 4 = 8 |
+| R-12 | An exit exercise longer than its plan | 2 × 4 = 8 |
+
+<a id="sec-monitoring_and_review"></a>
+
+# Monitoring and Review
+
+The chief architect reviews the register after every scenario test and every incident that touches an important business service, and the chief risk officer reports the open items to the board each quarter. An item closes only with the evidence named in its effectiveness measure, and the resilience self-assessment records each closed vulnerability with that evidence [4].
+
+<a id="sec-references"></a>
+
+# References
+
+- Enterprise Architecture Handbook, Appendix A.5 [4] and Sections 15.2 [3] and 15.7 [1].
+
+# References
+
+1. Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 15.7: Operational resilience*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd
+2. DocForge enterprise architecture examples (2026). *Operational resilience case: illustrative assumptions (cases/operational-resilience/assumptions.yaml)*.
+3. Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 15.2: Enterprise risk management*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd
+4. Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Appendix A.5: Responding to a resilience finding*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd

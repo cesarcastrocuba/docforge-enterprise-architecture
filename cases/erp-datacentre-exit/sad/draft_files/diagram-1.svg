@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430.0 462.0" width="430.0pt" height="462.0pt" role="img">
+<title>Diagram</title>
+<desc>Channels (storefront, app, stores and marketplaces) place orders and read stock through the order and stock platform. The platform exchanges fulfilment requests and stock movements with the warehouse management system over the event backbone, and posts the financial effect of orders to finance, first the legacy ERP and later the SaaS ERP.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="120.0" x2="100.0" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,170.0 96.0,162.0 104.0,162.0" fill="#707070"/>
+<line x1="100.0" y1="270.0" x2="100.0" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,320.0 96.0,312.0 104.0,312.0" fill="#707070"/>
+<line x1="176.7" y1="270.0" x2="253.3" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="253.3,320.0 244.4,319.0 248.8,312.3" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="57.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Sales channels</text>
+<text x="100.0" y="69.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="80.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Storefront, app, stores,</text>
+<text x="100.0" y="91.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">marketplaces</text>
+<rect x="20.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="100.0" y="207.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order and stock platform</text>
+<text x="100.0" y="219.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="230.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Orchestrates orders; keeps one</text>
+<text x="100.0" y="241.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">view of stock</text>
+<rect x="20.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="100.0" y="357.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Warehouse management</text>
+<text x="100.0" y="369.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="380.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Picks and ships in the</text>
+<text x="100.0" y="391.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">distribution centres</text>
+<rect x="250.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Finance system</text>
+<text x="330.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="330.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Legacy ERP, then SaaS ERP</text>
+<rect x="40.8" y="135.0" width="118.4" height="20.0" fill="#FFFFFF"/>
+<text x="100.0" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Places orders, reads stock</text>
+<text x="100.0" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[HTTPS]</text>
+<rect x="38.6" y="285.0" width="122.8" height="20.0" fill="#FFFFFF"/>
+<text x="100.0" y="294.0" font-size="8.0" text-anchor="middle" fill="#444444">Fulfilment and stock events</text>
+<text x="100.0" y="302.4" font-size="6.4" text-anchor="middle" fill="#444444">[Event backbone]</text>
+<rect x="183.1" y="280.0" width="63.8" height="30.0" fill="#FFFFFF"/>
+<text x="215.0" y="289.0" font-size="8.0" text-anchor="middle" fill="#444444">Financial</text>
+<text x="215.0" y="299.0" font-size="8.0" text-anchor="middle" fill="#444444">postings</text>
+<text x="215.0" y="307.4" font-size="6.4" text-anchor="middle" fill="#444444">[Batch, then API]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="428.0" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="51.0" y="438.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="172.6" y="428.0" width="26.0" height="14.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="203.6" y="438.0" font-size="8.0" text-anchor="start" fill="#444444">Software System</text>
+<line x1="285.6" y1="435.0" x2="311.6" y2="435.0" stroke="#707070" stroke-width="1"/>
+<polygon points="311.6,435.0 303.6,439.0 303.6,431.0" fill="#707070"/>
+<text x="316.6" y="438.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

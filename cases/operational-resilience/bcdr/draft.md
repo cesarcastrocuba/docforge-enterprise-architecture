@@ -1,0 +1,206 @@
+# Operational Resilience Plan: Important Business Services
+
+*Impact tolerances, continuity strategies and scenario test results for six services*
+
+2025-11-28
+<a id="sec-scope_and_context"></a>
+
+# Scope and Context
+
+This plan covers the six important business services of Quillmere Retail Group, including the acquired Vantmoor stores: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [1]. It covers the shared technology they depend on (order services, payment authorization and store systems) and the recovery path that restores them after a destructive attack.
+
+The operational resilience regulation requires the retailer to identify important business services, set impact tolerances, map dependencies, test against severe but plausible scenarios and remediate vulnerabilities [1]. The regulation applies from 1 January 2026 [2].
+
+The plan is written for three readers: the chief risk officer, who presents the self-assessment to the board; the head of infrastructure, who runs the tests; and the business owners, who own the workarounds when technology fails. It replaces the per-application disaster recovery plans as the reference for the six services; those plans remain for the applications themselves.
+
+This document follows [ISO 22301:2019](https://www.iso.org/standard/75106.html) and [ISO/TS 22317:2021](https://www.iso.org/standard/79073.html). It is aligned with their structure and vocabulary; it is not a certification of conformance.
+
+<a id="sec-business_impact_analysis"></a>
+
+# Business Impact Analysis
+
+Each service's impact tolerance was set in workshops with its business owner from the harm to customers, not from what the systems could do: four hours for online ordering and two hours for store sales, with offline point-of-sale [1]. The tolerance is the maximum tolerable period of disruption; every recovery objective sits inside it.
+
+<a id="tbl-bcdr-bia"></a>**Table 1.** Business impact analysis
+
+| Service | Tier | MTPD | RTO | RPO | Strategy |
+| :--- | :--- | ---: | ---: | ---: | :--- |
+| Online ordering | Tier 1 | 4h | 3h | 5m | Warm standby |
+| Order services | Tier 1 | 4h | 1h | 5m | Warm standby |
+| Payment authorization | Tier 1 | 2h | 5m | 0m | Multi-site |
+| Store sales and payment | Tier 1 | 2h | 15m | 0m | Multi-site |
+| Click and collect | Tier 2 | 8h | 4h | 15m | Warm standby |
+| Customer refunds | Tier 2 | 24h | 8h | 15m | Backup and restore |
+| Store replenishment | Tier 2 | 24h | 12h | 1h | Backup and restore |
+| Store systems | Tier 2 | 24h | 12h | 24h | Backup and restore |
+| Supplier payment | Tier 3 | 72h | 24h | 24h | Backup and restore |
+
+The tolerances other than online ordering and store sales, and all recovery objectives, are illustrative [2]. The three shared dependencies are listed as their own rows, because every service that uses them inherits their recovery time.
+
+The layered resilience view in the repository traces the six services through 23 applications, interfaces, infrastructure, locations and 17 suppliers [1]. It is generated from the repository, so the mapping changes when the estate does.
+
+[Figure 1](#fig-online-ordering-layers) shows the slice of that view for online ordering, the service with a four-hour tolerance.
+
+<a id="fig-online-ordering-layers"></a>
+
+![In the business layer, the online ordering business service serves online customers. In the application layer, the checkout realizes it, served by the order services, which use payment authorization. In the technology layer, the primary cloud region serves the checkout and the order services, a warm standby region serves the order services, and the payment providers serve payment authorization.](draft_files/diagram-1.svg)
+
+Figure 1. Layered view diagram: Online ordering, from the business service to technology
+
+The physical layer of the repository's view adds the main distribution centre, an open vulnerability with no alternative pick location yet (see the dependencies below).
+
+<a id="sec-risk_assessment"></a>
+
+# Risk Assessment
+
+Twelve severe but plausible scenarios were defined and each was exercised in a tabletop [1]. The five that shaped the plan:
+
+<a id="tbl-scenarios"></a>**Table 2.** Scenarios that shaped the plan
+
+| Scenario | Services affected | Finding | Treatment |
+| :--- | :--- | :--- | :--- |
+| Loss of the primary data centre | All six | Seven important-service applications run only there | First data centre exit wave moves them to the primary cloud |
+| Cloud region outage | Online ordering, click and collect | Order services in one region | Warm standby in a second region |
+| Ransomware encrypting store systems | Store sales, replenishment, click and collect | Backup administration in the same directory as store systems | Separate recovery domain and immutable vault |
+| Failure of the payment provider | Online ordering, store sales, refunds | One provider for every channel | Second payment provider |
+| Loss of the main distribution centre | Online ordering, replenishment | No alternative pick location for online orders | Open: ship-from-store for online orders in the region |
+
+Nine vulnerabilities were found and placed on the roadmap [1]. The risk register carries them with scores, owners and treatments.
+
+<a id="sec-continuity_strategies"></a>
+
+# Continuity Strategies
+
+Resilience tiers follow each service's tolerance; a multi-region redesign of all 23 applications was rejected as disproportionate [1].
+
+- **Online ordering and click and collect: warm standby.** After the first data centre exit wave, the order services run on the primary cloud with a scaled-down standby in a second region, promoted on failover.
+- **Store sales and payment: every store is its own site.** Tills sell offline for at least two hours and forward sales when the network returns; payment is authorized by either of two providers.
+- **Customer refunds: backup and restore, with a manual workaround.** Refunds queue in the order services and are paid when payment authorization returns; the call centre can issue a refund voucher.
+- **Store replenishment and store systems: backup and restore.** Store servers are restored from the immutable vault; until then stores order by a manual list, which is the vulnerability still open.
+- **Supplier payment: backup and restore.** A day's delay is within tolerance; payment files are re-run from the ERP.
+
+Backups that a compromised production identity can delete protect against nothing in a ransomware attack [3]. [Figure 2](#fig-recovery-today) shows the recovery path as the ransomware tabletop found it: the backup administrators sign in through a group in the same directory as the store accounts.
+
+<a id="fig-recovery-today"></a>
+
+![Store tills send sales to store servers, which authenticate against store accounts in the production identity directory and are backed up by the backup service in the data centre. Backup administrators sign in through a backup admin group in the same production directory, and the backup service writes copies to backup disks that can be deleted.](draft_files/diagram-2.svg)
+
+Figure 2. Deployment diagram: Recovery path at the ransomware tabletop
+
+[Figure 3](#fig-recovery-target) shows the path after the change recorded in decision record 0002: backup administration moves to a separate recovery domain with phishing-resistant sign-in, and copies go to an immutable vault with a retention lock.
+
+<a id="fig-recovery-target"></a>
+
+![Store tills send sales to store servers, which authenticate against store accounts in the production identity directory and are backed up by the backup service. Backup administrators sign in to a recovery identity in a separate recovery domain in the primary cloud with a hardware key, and administer the backup service from there; the backup service writes copies to an immutable vault with a 35-day retention lock.](draft_files/diagram-3.svg)
+
+Figure 3. Deployment diagram: Recovery path with the separate recovery domain
+
+<a id="sec-recovery_procedures"></a>
+
+# Recovery Procedures
+
+**Declaration.** The crisis lead declares a disruption of an important business service when the service is outside its normal operation and its owner cannot name a recovery time inside its tolerance. The declaration starts the clock that the test records measure.
+
+**Store systems after ransomware.** [Figure 4](#fig-restore) shows the restore: the recovery domain is used because the production directory is presumed compromised. Stores sell offline throughout.
+
+<a id="fig-restore"></a>
+
+![The recovery administrator signs in to the backup service from the recovery domain with a hardware key and asks for the last clean restore point, which the backup service reads from the immutable vault; the backup service returns the last clean point, and the administrator restores the store servers into a clean network segment, which report that their checks pass.](draft_files/diagram-4.svg)
+
+Figure 4. Sequence diagram: Restoring store systems from the immutable vault
+
+<a id="tbl-restore-steps"></a>**Table 3.** Store systems restore, objective and measured
+
+| Step | Objective | Measured on 2025-06-18 |
+| :--- | :--- | :--- |
+| Declare; isolate store networks; stores to offline sales | 30 min | 25 min |
+| Sign in to the recovery domain; choose the last clean point | 30 min | 40 min |
+| Restore store servers into a clean segment, 20 stores at a time | 8 h | 7 h 10 min |
+| Rebuild store accounts; reconnect stores | 2 h | 1 h 25 min |
+| Store operations confirms ordering and receiving | 1 h | 20 min |
+| Total | 12 h | 9 h 40 min: pass |
+
+The measured times are illustrative [2]. The change was in place before this test, which then succeeded within tolerance [4].
+
+**Order services failover.** Promote the standby database in the second region, scale out the standby services, move traffic in global DNS and run order smoke tests. A first test on 2025-04-23, before the data centre exit wave, took about seven hours and failed; the repeat on 2025-11-12 recovered in 2 hours 50 minutes [2].
+
+<a id="sec-roles_and_communication"></a>
+
+# Roles and Communication
+
+<a id="tbl-roles"></a>**Table 4.** Roles during a disruption
+
+| Role | Responsibility |
+| :--- | :--- |
+| Crisis lead (chief operating officer) | Declares the disruption; decides on customer communication |
+| Incident commander (head of infrastructure) | Runs the technical recovery and records the measured times |
+| Chief information security officer | Leads the response when the scenario is an attack; decides when production identity is trusted again |
+| Service owners | Run the manual workarounds: offline sales, refund vouchers, manual replenishment lists |
+| Chief risk officer | Tells the regulator and the board; keeps the evidence |
+
+<a id="tbl-communication"></a>**Table 5.** Communication timeline
+
+| When | Who | Message |
+| :--- | :--- | :--- |
+| Within 30 min | Store operations to all stores | Switch to offline sales; what to tell customers |
+| At declaration | Crisis lead to executives | Services affected, expected recovery against tolerance |
+| Within 4 h | Customer service, website banner | What customers can and cannot do |
+| As the regulation requires | Chief risk officer to the regulator | Major incident notification |
+| Within 10 working days | Head of infrastructure | Incident report with measured times against tolerance |
+
+<a id="sec-dependencies"></a>
+
+# Dependencies
+
+<a id="tbl-dependencies"></a>**Table 6.** Dependencies of the recovery
+
+| Dependency | Used by | If it fails during recovery |
+| :--- | :--- | :--- |
+| Recovery domain | Every restore after an attack | Sealed break-glass credentials held by the chief information security officer |
+| Primary cloud provider | Order services, vault, recovery domain | Warm standby in a second region; exit plan for the provider |
+| Two payment providers | Online ordering, store sales, refunds | Each provider takes the full load; tested quarterly |
+| Main distribution centre | Online ordering, replenishment | Open vulnerability: no alternative pick location yet |
+| 17 mapped suppliers | All six services | Contract clauses for notification and recovery; tested in two scenarios |
+
+<a id="sec-exercising_and_testing"></a>
+
+# Exercising and Testing
+
+Tabletop exercises covered all twelve scenarios; technical tests covered failover of the order services and restoration of store systems from isolated backups [1]. The latest result per service is below.
+
+<a id="tbl-bcdr-tests"></a>**Table 7.** Continuity exercise record
+
+| Service | Last test | Result |
+| :--- | :--- | :--- |
+| Online ordering | 2025-11-12 | Pass |
+| Order services | 2025-11-12 | Pass |
+| Payment authorization | 2025-10-08 | Pass |
+| Store sales and payment | 2025-10-08 | Pass |
+| Click and collect | 2025-11-12 | Pass |
+| Customer refunds | 2025-09-24 | Pass |
+| Store replenishment | 2025-06-18 | Partial |
+| Store systems | 2025-06-18 | Pass |
+| Supplier payment | 2025-09-17 | Pass |
+
+Store replenishment is marked partial: store servers were restored within their objective, but replenishment relied on manual lists that missed fresh products in two test stores [2]. Offline replenishment is one of the two vulnerabilities still open.
+
+<a id="sec-maintenance_and_review"></a>
+
+# Maintenance and Review
+
+The plan is reviewed after every test, after every incident that invoked it, when a service's tolerance changes and when a dependency changes hosting or supplier. The services, tolerances and tests are reviewed by the board each year, and the resilience self-assessment records each vulnerability with its evidence [4].
+
+Tier 1 services are tested twice a year and the others once [2]. A failed test is reported to the chief risk officer within a week, with a treatment and a date for the repeat.
+
+<a id="sec-references"></a>
+
+# References
+
+- Enterprise Architecture Handbook, Appendix A.5 [4] and Sections 15.6 [3] and 15.7 [1].
+
+# References
+
+1. Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 15.7: Operational resilience*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd
+2. DocForge enterprise architecture examples (2026). *Operational resilience case: illustrative assumptions (cases/operational-resilience/assumptions.yaml)*.
+3. Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 15.6: Operational resilience and continuity*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch15-enterprise-security-architecture-and-risk.qmd
+4. Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Appendix A.5: Responding to a resilience finding*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd

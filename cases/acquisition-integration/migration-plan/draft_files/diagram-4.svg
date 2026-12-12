@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664.6 432.9" width="664.6pt" height="432.9pt" role="img">
+<title>Diagram</title>
+<desc>The transition view marks the webshop, the Vantmoor ERP and the Vantmoor tills as retired, with the partner hosting, the colocation hall and Vantmoor's landing zone; the supplier portal as moving from Vantmoor's landing zone to Quillmere's; and the standard store profile as new in the Vantmoor stores.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="14.0" y="6.0" width="120.8" height="109.2" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="142.8" y="157.8" width="120.8" height="117.2" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="14.0" y="315.0" width="120.8" height="90.3" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="142.8" y="315.0" width="249.6" height="97.9" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="271.6" y="6.0" width="241.6" height="107.9" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="271.6" y="157.8" width="120.8" height="110.3" fill="none" stroke="#424242" stroke-width="1.25"/>
+<line x1="151.2" y1="84.4" x2="126.4" y2="84.4" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="126.4,84.4 134.4,80.4 134.4,88.4" fill="#424242"/>
+<line x1="255.2" y1="83.8" x2="280.0" y2="83.8" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="280.0,83.8 272.0,87.8 272.0,79.8" fill="#424242"/>
+<polyline points="74.4,106.8 74.4,226.9 151.2,226.9" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="151.2,226.9 143.2,230.9 143.2,222.9" fill="#424242"/>
+<line x1="203.2" y1="333.2" x2="203.2" y2="266.5" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="203.2,266.5 207.2,274.5 199.2,274.5" fill="#424242"/>
+<polyline points="22.4,353.2 6.0,353.2 6.0,236.4 151.2,236.4" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="151.2,236.4 143.2,240.4 143.2,232.4" fill="#424242"/>
+<polyline points="452.8,99.1 452.8,226.9 384.0,226.9" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="384.0,226.9 392.0,222.9 392.0,230.9" fill="#424242"/>
+<line x1="255.2" y1="226.9" x2="280.0" y2="226.9" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="280.0,226.9 272.0,230.9 272.0,222.9" fill="#424242"/>
+<line x1="359.0" y1="105.5" x2="359.0" y2="194.7" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="359.0,194.7 355.0,186.7 363.0,186.7" fill="#424242"/>
+<line x1="332.0" y1="333.2" x2="332.0" y2="259.6" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="332.0,259.6 336.0,267.6 328.0,267.6" fill="#424242"/>
+<polyline points="22.4,353.2 6.0,353.2 6.0,121.5 409.0,121.5 409.0,99.1" fill="none" stroke="#2B6CB0" stroke-width="1" stroke-dasharray="1 2"/>
+<polygon points="409.0,99.1 413.0,107.1 405.0,107.1" fill="#2B6CB0"/>
+<rect x="151.2" y="62.0" width="104.0" height="46.2" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="203.2" y="78.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#2E7D32">Customers</text>
+<text x="203.2" y="89.8" font-size="9.0" text-anchor="middle" fill="#2E7D32">[Person]</text>
+<text x="203.2" y="101.0" font-size="9.0" text-anchor="middle" fill="#2E7D32">Both businesses</text>
+<rect x="22.4" y="35.5" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="74.4" y="51.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired ·</text>
+<text x="74.4" y="65.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Webshop</text>
+<text x="74.4" y="77.0" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container: Old</text>
+<text x="74.4" y="88.2" font-size="9.0" text-anchor="middle" fill="#B71C1C">platform]</text>
+<text x="74.4" y="99.5" font-size="9.0" text-anchor="middle" fill="#B71C1C">Shop and accounts</text>
+<path d="M 151.2,191.2 L 151.2,262.5 A 52.0,4.0 0 0 0 255.2,262.5 L 255.2,191.2 Z" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<ellipse cx="203.2" cy="191.2" rx="52.0" ry="4.0" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="203.2" y="211.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired ·</text>
+<text x="203.2" y="225.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Vantmoor ERP</text>
+<text x="203.2" y="236.8" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Database:</text>
+<text x="203.2" y="248.0" font-size="9.0" text-anchor="middle" fill="#B71C1C">Unsupported]</text>
+<text x="203.2" y="259.2" font-size="9.0" text-anchor="middle" fill="#B71C1C">Finance and stock</text>
+<rect x="22.4" y="340.9" width="104.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="74.4" y="361.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Moving · Portal</text>
+<text x="74.4" y="373.5" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: VMs]</text>
+<text x="74.4" y="384.8" font-size="9.0" text-anchor="middle" fill="#1565C0">For suppliers</text>
+<rect x="151.2" y="333.2" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="203.2" y="349.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired · Old</text>
+<text x="203.2" y="363.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">tills</text>
+<text x="203.2" y="374.8" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container: Own</text>
+<text x="203.2" y="386.0" font-size="9.0" text-anchor="middle" fill="#B71C1C">tills]</text>
+<text x="203.2" y="397.2" font-size="9.0" text-anchor="middle" fill="#B71C1C">40 stores</text>
+<rect x="280.0" y="333.2" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="332.0" y="349.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">New · Store</text>
+<text x="332.0" y="363.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">profile</text>
+<text x="332.0" y="374.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Group</text>
+<text x="332.0" y="386.0" font-size="9.0" text-anchor="middle" fill="#1565C0">tills]</text>
+<text x="332.0" y="397.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Waves of 8</text>
+<rect x="280.0" y="36.8" width="104.0" height="68.8" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="332.0" y="52.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Checkout</text>
+<text x="332.0" y="64.5" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="332.0" y="75.8" font-size="9.0" text-anchor="middle" fill="#1565C0">Kubernetes]</text>
+<text x="332.0" y="87.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Orders and</text>
+<text x="332.0" y="98.2" font-size="9.0" text-anchor="middle" fill="#1565C0">accounts</text>
+<rect x="400.8" y="43.1" width="104.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="452.8" y="64.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">New · Portal</text>
+<text x="452.8" y="75.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: VMs]</text>
+<text x="452.8" y="87.0" font-size="9.0" text-anchor="middle" fill="#1565C0">For suppliers</text>
+<path d="M 280.0,198.1 L 280.0,255.6 A 52.0,4.0 0 0 0 384.0,255.6 L 384.0,198.1 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="332.0" cy="198.1" rx="52.0" ry="4.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="332.0" y="218.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Quillmere ERP</text>
+<text x="332.0" y="229.9" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database:</text>
+<text x="332.0" y="241.1" font-size="9.0" text-anchor="middle" fill="#1565C0">On-premises]</text>
+<text x="332.0" y="252.4" font-size="9.0" text-anchor="middle" fill="#1565C0">Finance and stock</text>
+<circle cx="203.2" cy="48.0" r="14.0" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<rect x="18.0" y="11.0" width="83.2" height="24.5" fill="#FFFFFF"/>
+<text x="20.0" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Retired · Google</text>
+<text x="20.0" y="32.2" font-size="9.0" text-anchor="start" fill="#424242">Cloud</text>
+<rect x="146.8" y="162.8" width="93.1" height="24.5" fill="#FFFFFF"/>
+<text x="148.8" y="172.8" font-size="9.0" text-anchor="start" fill="#424242">Retired · Vantmoor</text>
+<text x="148.8" y="184.0" font-size="9.0" text-anchor="start" fill="#424242">hall</text>
+<rect x="18.0" y="320.0" width="98.1" height="13.2" fill="#FFFFFF"/>
+<text x="20.0" y="330.0" font-size="9.0" text-anchor="start" fill="#424242">Retired · Old Azure</text>
+<rect x="146.8" y="320.0" width="33.7" height="13.2" fill="#FFFFFF"/>
+<text x="148.8" y="330.0" font-size="9.0" text-anchor="start" fill="#424242">Stores</text>
+<rect x="275.6" y="11.0" width="78.2" height="13.2" fill="#FFFFFF"/>
+<text x="277.6" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Quillmere Azure</text>
+<rect x="275.6" y="162.8" width="63.4" height="13.2" fill="#FFFFFF"/>
+<text x="277.6" y="172.8" font-size="9.0" text-anchor="start" fill="#424242">Quillmere DC</text>
+<g class="diagram-legend">
+<rect x="521.2" y="12.0" width="26.0" height="8.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1"/>
+<circle cx="534.2" cy="8.5" r="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="552.2" y="16.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="521.2" y="26.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="1"/>
+<text x="552.2" y="36.0" font-size="8.0" text-anchor="start" fill="#444444">Retired container</text>
+<path d="M 521.2,49.5 L 521.2,56.5 A 13.0,3.5 0 0 0 547.2,56.5 L 547.2,49.5 Z" fill="#FFFFFF" stroke="#B71C1C" stroke-width="1"/>
+<ellipse cx="534.2" cy="49.5" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#B71C1C" stroke-width="1"/>
+<text x="552.2" y="56.0" font-size="8.0" text-anchor="start" fill="#444444">Retired database</text>
+<rect x="521.2" y="66.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="552.2" y="76.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 521.2,89.5 L 521.2,96.5 A 13.0,3.5 0 0 0 547.2,96.5 L 547.2,89.5 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<ellipse cx="534.2" cy="89.5" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="552.2" y="96.0" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="521.2" y="107.0" width="26.0" height="12.0" fill="none" stroke="#424242" stroke-width="1.25"/>
+<text x="552.2" y="116.0" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="521.2" y1="133.0" x2="547.2" y2="133.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="552.2" y="136.0" font-size="8.0" text-anchor="start" fill="#444444">Migration</text>
+<line x1="521.2" y1="153.0" x2="547.2" y2="153.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="547.2,153.0 539.2,157.0 539.2,149.0" fill="#424242"/>
+<text x="552.2" y="156.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+<line x1="521.2" y1="173.0" x2="547.2" y2="173.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="547.2,173.0 539.2,177.0 539.2,169.0" fill="#424242"/>
+<text x="552.2" y="176.0" font-size="8.0" text-anchor="start" fill="#444444">Asynchronous relation</text>
+</g>
+</g>
+</svg>

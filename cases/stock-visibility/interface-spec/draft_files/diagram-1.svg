@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.0 304.0" width="660.0pt" height="304.0pt" role="img">
+<title>Diagram</title>
+<desc>Order orchestration posts an availability query for two products at three locations; the gateway checks the token and forwards it; the stock data product answers with one store available, one out of stock and one stale; orchestration reserves at the available store.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="80.0" x2="100.0" y2="284.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="80.0" x2="330.0" y2="284.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="80.0" x2="560.0" y2="284.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="100.0" y1="114.0" x2="330.0" y2="114.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,114.0 322.0,118.0 322.0,110.0" fill="#707070"/>
+<line x1="330.0" y1="148.0" x2="560.0" y2="148.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,148.0 552.0,152.0 552.0,144.0" fill="#707070"/>
+<line x1="560.0" y1="182.0" x2="330.0" y2="182.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="338.0,178.0 330.0,182.0 338.0,186.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="330.0" y1="216.0" x2="100.0" y2="216.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="108.0,212.0 100.0,216.0 108.0,220.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polyline points="100.0,250.0 130.0,250.0 130.0,272.0 100.0,272.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,272.0 108.0,268.0 108.0,276.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order orchestration</text>
+<text x="100.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">API gateway</text>
+<text x="330.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="480.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Stock data product</text>
+<text x="560.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="118.4" y="95.0" width="193.2" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="104.0" font-size="8.0" text-anchor="middle" fill="#444444">POST /availability-queries, ship-from-store</text>
+<rect x="372.6" y="129.0" width="144.8" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">Forward, token and quota checked</text>
+<rect x="344.0" y="153.0" width="202.0" height="22.0" fill="#FFFFFF"/>
+<text x="445.0" y="162.0" font-size="8.0" text-anchor="middle" fill="#444444">S-0412 AVAILABLE, S-0388 OUT_OF_STOCK, S-0102</text>
+<text x="445.0" y="172.0" font-size="8.0" text-anchor="middle" fill="#444444">STALE</text>
+<rect x="162.4" y="197.0" width="105.2" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">200, rule version sfs-4</text>
+<rect x="136.0" y="250.0" width="109.6" height="22.0" fill="#FFFFFF"/>
+<text x="190.8" y="259.0" font-size="8.0" text-anchor="middle" fill="#444444">Reserve at S-0412; never</text>
+<text x="190.8" y="269.0" font-size="8.0" text-anchor="middle" fill="#444444">promise STALE</text>
+</g>
+</svg>

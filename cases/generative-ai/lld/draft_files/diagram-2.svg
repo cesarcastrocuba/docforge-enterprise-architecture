@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 890.0 406.0" width="890.0pt" height="406.0pt" role="img">
+<title>Diagram</title>
+<desc>The customer asks whether an order can still be returned. The answer service reads the order through the Orders API with the customer's token, retrieves the returns policy in force from the policy index, sends the facts and passages to the model gateway, and returns an answer that cites the returns policy.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="100.0" y1="80.0" x2="100.0" y2="386.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="330.0" y1="80.0" x2="330.0" y2="386.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="560.0" y1="80.0" x2="560.0" y2="386.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="790.0" y1="80.0" x2="790.0" y2="386.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="100.0,114.0 130.0,114.0 130.0,136.0 100.0,136.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,136.0 108.0,132.0 108.0,140.0" fill="#707070"/>
+<line x1="100.0" y1="148.0" x2="330.0" y2="148.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,148.0 322.0,152.0 322.0,144.0" fill="#707070"/>
+<line x1="330.0" y1="182.0" x2="100.0" y2="182.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="108.0,178.0 100.0,182.0 108.0,186.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="100.0" y1="216.0" x2="560.0" y2="216.0" stroke="#707070" stroke-width="1"/>
+<polygon points="560.0,216.0 552.0,220.0 552.0,212.0" fill="#707070"/>
+<line x1="560.0" y1="250.0" x2="100.0" y2="250.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="108.0,246.0 100.0,250.0 108.0,254.0" fill="none" stroke="#707070" stroke-width="1"/>
+<line x1="100.0" y1="284.0" x2="790.0" y2="284.0" stroke="#707070" stroke-width="1"/>
+<polygon points="790.0,284.0 782.0,288.0 782.0,280.0" fill="#707070"/>
+<line x1="790.0" y1="318.0" x2="100.0" y2="318.0" stroke="#707070" stroke-width="1" stroke-dasharray="4 3"/>
+<polyline points="108.0,314.0 100.0,318.0 108.0,322.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polyline points="100.0,352.0 130.0,352.0 130.0,374.0 100.0,374.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,374.0 108.0,370.0 108.0,378.0" fill="#707070"/>
+<rect x="20.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="100.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Answer service</text>
+<text x="100.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="250.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="330.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Orders API</text>
+<text x="330.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<path d="M 480.0,32.0 L 480.0,68.0 A 80.0,12.0 0 0 0 640.0,68.0 L 640.0,32.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="560.0" cy="32.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="560.0" y="60.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Policy index</text>
+<text x="560.0" y="72.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database]</text>
+<rect x="710.0" y="20.0" width="160.0" height="60.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="790.0" y="48.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Model gateway</text>
+<text x="790.0" y="60.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container]</text>
+<rect x="136.0" y="119.0" width="92.0" height="12.0" fill="#FFFFFF"/>
+<text x="182.0" y="128.0" font-size="8.0" text-anchor="middle" fill="#444444">Customer: return it?</text>
+<rect x="191.0" y="129.0" width="48.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="138.0" font-size="8.0" text-anchor="middle" fill="#444444">Read order</text>
+<rect x="193.2" y="163.0" width="43.6" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="172.0" font-size="8.0" text-anchor="middle" fill="#444444">Delivered</text>
+<rect x="180.0" y="197.0" width="70.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="206.0" font-size="8.0" text-anchor="middle" fill="#444444">Policy in force</text>
+<rect x="425.4" y="231.0" width="39.2" height="12.0" fill="#FFFFFF"/>
+<text x="445.0" y="240.0" font-size="8.0" text-anchor="middle" fill="#444444">Passages</text>
+<rect x="180.0" y="265.0" width="70.0" height="12.0" fill="#FFFFFF"/>
+<text x="215.0" y="274.0" font-size="8.0" text-anchor="middle" fill="#444444">Grounded prompt</text>
+<rect x="662.0" y="299.0" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="675.0" y="308.0" font-size="8.0" text-anchor="middle" fill="#444444">Draft</text>
+<rect x="136.0" y="357.0" width="109.6" height="12.0" fill="#FFFFFF"/>
+<text x="190.8" y="366.0" font-size="8.0" text-anchor="middle" fill="#444444">Cited answer to customer</text>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504.0 117.8" width="504.0pt" height="117.8pt" role="img">
+<title>Diagram</title>
+<desc>Three bridges on Day 1 and at the end of tranche 1; nine at the peak, during the 2025 peak freeze; eight at the end of tranche 2; one at the end of tranche 3.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="104.0" y="38.8" width="380.0" height="0.8" fill="#DDD3C0" stroke="#DDD3C0" stroke-width="1"/>
+<rect x="123.4" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="136.8" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="150.2" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="199.4" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="212.8" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="226.2" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="262.0" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="275.4" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="288.8" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="302.2" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="315.6" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="268.7" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="282.1" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="295.5" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="308.9" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="338.0" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="351.4" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="364.8" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="378.2" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="391.6" y="48.0" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="351.4" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="364.8" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="378.2" y="61.4" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="440.8" y="54.7" width="10.4" height="10.4" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="104.0" y="20.0" width="76.0" height="22.0" fill="none" stroke="none" stroke-width="1"/>
+<text x="142.0" y="34.2" font-size="8.5" text-anchor="middle" fill="#1D2A2C">Day 1</text>
+<rect x="180.0" y="20.0" width="76.0" height="22.0" fill="none" stroke="none" stroke-width="1"/>
+<text x="218.0" y="34.2" font-size="8.5" text-anchor="middle" fill="#1D2A2C">End of T1</text>
+<rect x="256.0" y="20.0" width="76.0" height="22.0" fill="none" stroke="none" stroke-width="1"/>
+<text x="294.0" y="34.2" font-size="8.5" text-anchor="middle" fill="#1D2A2C">Peak</text>
+<rect x="332.0" y="20.0" width="76.0" height="22.0" fill="none" stroke="none" stroke-width="1"/>
+<text x="370.0" y="34.2" font-size="8.5" text-anchor="middle" fill="#1D2A2C">End of T2</text>
+<rect x="408.0" y="20.0" width="76.0" height="22.0" fill="none" stroke="none" stroke-width="1"/>
+<text x="446.0" y="34.2" font-size="8.5" text-anchor="middle" fill="#1D2A2C">End of T3</text>
+<rect x="20.0" y="42.0" width="76.0" height="35.8" fill="none" stroke="none" stroke-width="1"/>
+<text x="24.0" y="63.3" font-size="9.0" text-anchor="start" fill="#1D2A2C">Bridges</text>
+<g class="diagram-legend">
+<rect x="20.0" y="85.8" width="12.0" height="12.0" fill="#FFFDF8" stroke="#4A5568" stroke-width="1.25"/>
+<text x="37.0" y="94.8" font-size="8.0" text-anchor="start" fill="#444444">= one bridge</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966.0 168.0" width="966.0pt" height="168.0pt" role="img">
+<title>Diagram</title>
+<desc>Five stages left to right from the customer to the order closed as promised: Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle, each with the main capability that enables it.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="116.0" y1="56.0" x2="140.0" y2="56.0" stroke="#4A5568" stroke-width="1"/>
+<polygon points="140.0,56.0 132.0,60.0 132.0,52.0" fill="#4A5568"/>
+<line x1="199.0" y1="92.0" x2="199.0" y2="114.0" stroke="#718096" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="258.0" y1="56.0" x2="282.0" y2="56.0" stroke="#4A5568" stroke-width="1"/>
+<polygon points="282.0,56.0 274.0,60.0 274.0,52.0" fill="#4A5568"/>
+<line x1="341.0" y1="92.0" x2="341.0" y2="114.0" stroke="#718096" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="400.0" y1="56.0" x2="424.0" y2="56.0" stroke="#4A5568" stroke-width="1"/>
+<polygon points="424.0,56.0 416.0,60.0 416.0,52.0" fill="#4A5568"/>
+<line x1="483.0" y1="92.0" x2="483.0" y2="114.0" stroke="#718096" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="542.0" y1="56.0" x2="566.0" y2="56.0" stroke="#4A5568" stroke-width="1"/>
+<polygon points="566.0,56.0 558.0,60.0 558.0,52.0" fill="#4A5568"/>
+<line x1="625.0" y1="92.0" x2="625.0" y2="114.0" stroke="#718096" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="684.0" y1="56.0" x2="708.0" y2="56.0" stroke="#4A5568" stroke-width="1"/>
+<polygon points="708.0,56.0 700.0,60.0 700.0,52.0" fill="#4A5568"/>
+<line x1="767.0" y1="92.0" x2="767.0" y2="114.0" stroke="#718096" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="826.0" y1="56.0" x2="850.0" y2="56.0" stroke="#4A5568" stroke-width="1"/>
+<polygon points="850.0,56.0 842.0,60.0 842.0,52.0" fill="#4A5568"/>
+<ellipse cx="68.0" cy="56.0" rx="48.0" ry="36.0" fill="#FFF4D6" stroke="#B7791F" stroke-width="1"/>
+<text x="68.0" y="52.8" font-size="8.0" text-anchor="middle" fill="#4A5568">Triggering stakeholder</text>
+<text x="68.0" y="64.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Customer</text>
+<rect x="140.0" y="20.0" width="118.0" height="72.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="199.0" y="54.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Capture Order</text>
+<text x="199.0" y="65.2" font-size="8.0" text-anchor="middle" fill="#4A5568">Customer</text>
+<rect x="148.0" y="114.0" width="102.0" height="34.0" rx="6" ry="6" fill="#FFFFFF" stroke="#718096" stroke-width="1"/>
+<text x="199.0" y="134.2" font-size="8.5" text-anchor="middle" fill="#1A202C">Order Capture</text>
+<rect x="282.0" y="20.0" width="118.0" height="72.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="341.0" y="54.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Promise and Source</text>
+<text x="341.0" y="65.2" font-size="8.0" text-anchor="middle" fill="#4A5568">Operations</text>
+<rect x="290.0" y="114.0" width="102.0" height="34.0" rx="6" ry="6" fill="#FFFFFF" stroke="#718096" stroke-width="1"/>
+<text x="341.0" y="134.2" font-size="8.5" text-anchor="middle" fill="#1A202C">Order Orchestration</text>
+<rect x="424.0" y="20.0" width="118.0" height="72.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="483.0" y="54.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Pick and Pack</text>
+<text x="483.0" y="65.2" font-size="8.0" text-anchor="middle" fill="#4A5568">Store associate</text>
+<rect x="432.0" y="114.0" width="102.0" height="34.0" rx="6" ry="6" fill="#FFFFFF" stroke="#718096" stroke-width="1"/>
+<text x="483.0" y="134.2" font-size="8.5" text-anchor="middle" fill="#1A202C">Store Fulfilment</text>
+<rect x="566.0" y="20.0" width="118.0" height="72.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="625.0" y="48.5" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Deliver or Hand</text>
+<text x="625.0" y="61.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Over</text>
+<text x="625.0" y="71.5" font-size="8.0" text-anchor="middle" fill="#4A5568">Carrier</text>
+<rect x="574.0" y="114.0" width="102.0" height="34.0" rx="6" ry="6" fill="#FFFFFF" stroke="#718096" stroke-width="1"/>
+<text x="625.0" y="128.9" font-size="8.5" text-anchor="middle" fill="#1A202C">Last-Mile</text>
+<text x="625.0" y="139.5" font-size="8.5" text-anchor="middle" fill="#1A202C">Fulfilment</text>
+<rect x="708.0" y="20.0" width="118.0" height="72.0" fill="#DCE8F7" stroke="#2B6CB0" stroke-width="1.5"/>
+<text x="767.0" y="54.8" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Confirm and Settle</text>
+<text x="767.0" y="65.2" font-size="8.0" text-anchor="middle" fill="#4A5568">Customer service</text>
+<rect x="716.0" y="114.0" width="102.0" height="34.0" rx="6" ry="6" fill="#FFFFFF" stroke="#718096" stroke-width="1"/>
+<text x="767.0" y="128.9" font-size="8.5" text-anchor="middle" fill="#1A202C">Customer Order</text>
+<text x="767.0" y="139.5" font-size="8.5" text-anchor="middle" fill="#1A202C">Service</text>
+<ellipse cx="898.0" cy="56.0" rx="48.0" ry="36.0" fill="#FFF4D6" stroke="#B7791F" stroke-width="1"/>
+<text x="898.0" y="46.5" font-size="8.0" text-anchor="middle" fill="#4A5568">Value item</text>
+<text x="898.0" y="58.5" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">Order closed as</text>
+<text x="898.0" y="71.0" font-size="10.0" font-weight="bold" text-anchor="middle" fill="#1A202C">promised</text>
+</g>
+</svg>
