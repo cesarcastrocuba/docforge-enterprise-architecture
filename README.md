@@ -80,7 +80,8 @@ the same way in every case.
 
 ## DocForge version
 
-The cases build with DocForge 0.5.0, which added the gap analysis, value stream,
+The cases build with the DocForge release pinned in `docforge.lock` (the stack block of
+`CONTRIBUTING.md` names it). DocForge 0.5.0 added the gap analysis, value stream,
 technology standards, business case and operating model types and the ArchiMate
 layered view and value stream diagrams. The Statement of Architecture Work stays an
 architecture contract of kind `statement-of-work`. `coverage.yaml` lists as pending
