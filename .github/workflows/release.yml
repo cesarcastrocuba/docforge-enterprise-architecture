@@ -1,141 +1,25 @@
 name: Release
 
+# Runs when a tag vX.Y.Z is pushed, or by hand (workflow_dispatch from main). By hand, a tag that
+# does not exist yet is created on the dispatched commit of main; an existing tag is built as it is.
 on:
   push:
     tags: ["v*"]
   workflow_dispatch:
     inputs:
       tag:
-        description: >-
-          Release tag, such as v1.0.5. Run from main to create a new release (the tag
-          is created from the run's commit when the release is published), or name an
-          existing tag to finish its release.
+        description: Release tag to create or finish, such as v1.0.5
         required: true
 
-permissions:
-  contents: read
+permissions: {}
 
 jobs:
   release:
     permissions:
       contents: write # tag, release assets and the read branch
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    env:
-      TAG: ${{ inputs.tag || github.ref_name }}
-    steps:
-      # A dispatched run builds the existing tag, or, when the tag does not exist
-      # yet, the main commit it was started from; the release then creates the tag.
-      - name: Resolve the commit to release
-        id: source
-        env:
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if [ "${{ github.event_name }}" = push ]; then
-            echo "ref=$GITHUB_REF" >> "$GITHUB_OUTPUT"
-            echo "new_tag=false" >> "$GITHUB_OUTPUT"
-          elif gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
-            echo "ref=refs/tags/$TAG" >> "$GITHUB_OUTPUT"
-            echo "new_tag=false" >> "$GITHUB_OUTPUT"
-          else
-            case "$TAG" in v[0-9]*.[0-9]*.[0-9]*) ;; *) echo "::error::tag must look like v1.2.3"; exit 1 ;; esac
-            if [ "$GITHUB_REF" != "refs/heads/$DEFAULT_BRANCH" ]; then
-              echo "::error::a new release must be started from the default branch"
-              exit 1
-            fi
-            echo "ref=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
-            echo "new_tag=true" >> "$GITHUB_OUTPUT"
-          fi
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          ref: ${{ steps.source.outputs.ref }}
-      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
-        with:
-          version: "0.13.14"
-          enable-cache: false
-      - name: System tools
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends poppler-utils libreoffice-impress fonts-dejavu fonts-liberation
-      - name: DocForge from docforge.lock
-        run: |
-          source=$(sed -n 's/^source = //p' docforge.lock)
-          ref=$(sed -n 's/^ref = //p' docforge.lock)
-          uv tool install "docforge @ ${source}@${ref}"
-      - name: Icon packs (vendor terms accepted by the repository owner)
-        run: for pack in azure aws gcp k8s; do docforge icons sync "$pack" --accept-terms; done
-      - uses: quarto-dev/quarto-actions/setup@8a96df13519ee81fd526f2dfca5962811136661b # v2.2.0
-        with:
-          version: "1.11.9"
-      - name: Build documents, downloads and pages
-        run: |
-          base="https://github.com/${GITHUB_REPOSITORY}/releases/download/${TAG}/"
-          docforge site build . --release-url "$base"
-          docforge site check .
-      - name: Write the GitHub edition
-        # Every document as Markdown with its diagrams, from the exports the build just made.
-        run: python3 .github/scripts/read_edition.py . "$RUNNER_TEMP/read" --tag "$TAG"
-      - name: Render the site
-        run: |
-          quarto render
-          docforge site audit _site
-      - name: Attach the downloads to the release
-        env:
-          NEW_TAG: ${{ steps.source.outputs.new_tag }}
-          GH_TOKEN: ${{ github.token }}
-        # One upload per file, retried with a pause: hundreds of uploads in one
-        # burst hit GitHub's secondary rate limit. The release stays a draft
-        # until every file is attached, and a rerun only uploads what is missing.
-        run: |
-          if ! gh release view "$TAG" >/dev/null 2>&1; then
-            if [ "$NEW_TAG" = true ]; then
-              gh release create "$TAG" --target "$(git rev-parse HEAD)" --generate-notes --draft
-            else
-              gh release create "$TAG" --verify-tag --generate-notes --draft
-            fi
-          fi
-          have=$(gh release view "$TAG" --json assets -q '.assets[].name')
-          upload() {
-            for try in 1 2 3 4 5; do
-              gh release upload "$TAG" "$1" --clobber && return 0
-              sleep $((try * 30))
-            done
-            return 1
-          }
-          for file in site/downloads/*; do
-            grep -qxF "$(basename "$file")" <<<"$have" && continue
-            upload "$file"
-            sleep 1
-          done
-          gh release edit "$TAG" --draft=false --latest
-      - name: Publish the GitHub edition on the read branch
-        # Replaces the orphan `read` branch with this release's edition. Nothing is
-        # committed to main.
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          cd "$RUNNER_TEMP/read"
-          git init -q -b read
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "GitHub edition of $TAG"
-          git push --force -q "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" read
-      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-        with:
-          path: _site
-
-  # A job of its own: the Pages artifact is only listed once the job that
-  # uploaded it has finished. Deploying in the same job failed with "No
-  # artifacts named github-pages were found".
-  deploy:
-    permissions:
-      pages: write
-      id-token: write
-    needs: release
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      pages: write # deploy the site
+      id-token: write # deploy-pages proves the run's identity
+    uses: cesarcastrocuba/docforge/.github/workflows/reusable-cases-release.yml@f968015089fbcb086794c10368620eb380929feb # v0.7.0
+    with:
+      tag: ${{ inputs.tag || github.ref_name }}
+      quarto-version: "1.11.9"
