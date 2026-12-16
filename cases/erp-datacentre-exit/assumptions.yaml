@@ -28,7 +28,7 @@ assumptions:
     why: "Derived from the retailer's size; the handbook gives no volumes for the order platform."
     status: proposed
   - id: wave-1-detail
-    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective); the July 2025 replenishment cutover date; two-week parallel periods"
+    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective); the 25 other applications that move in the same period, as in the security architecture cases' cloud migration wave (31 in all); the July 2025 replenishment cutover date; two-week parallel periods"
     used_in: [migration-plan]
     why: "The handbook names four of the seven applications and the approaches by count; AWS is used as the illustrative exit target so the examples cover its icon pack."
     status: proposed
