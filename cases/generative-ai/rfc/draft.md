@@ -78,7 +78,7 @@ The customer assistant is tiered elevated: customer-facing, with transparency ob
 | Disclosure | Customers are told they talk to an AI assistant | Agents know suggestions are generated |
 | Human route | A person at any time, with the conversation passed on | The agent decides |
 | Grounding | Answers cite the policy used; order facts come only from the APIs | Suggestions cite the policy |
-| Actions | Read only; no refund approval [@gai-handbook-22-6] | Suggestions need agent confirmation [@gai-handbook-22-6] |
+| Actions | No refund approval [@gai-handbook-22-6]; reads orders, and starts a return or offers a goodwill voucher within policy once the customer confirms | Suggestions need agent confirmation [@gai-handbook-22-6] |
 | Release gate | Evaluation set passed at the thresholds agreed by the board | Same |
 | Monitoring | Daily quality sample and complaints [@gai-handbook-22-6] | Weekly sample |
 

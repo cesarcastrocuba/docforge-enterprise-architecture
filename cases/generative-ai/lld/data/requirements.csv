@@ -4,6 +4,6 @@ R-02,"Order and stock facts come only from the Orders API and the stock data pro
 R-03,"A customer only ever sees facts about their own orders.","Fact tools; customer-scoped token","SEC-ORDER-01: order number of another customer returns nothing"
 R-04,"Only documents in the authoritative policy set, in force on the day, are retrieved.","Retrieval client; index filter","IT-RET-01: retired and unlisted documents never returned"
 R-05,"A customer can reach a person at any time and the agent sees the conversation.","Handover","IT-HAND-01: handover from chat and from a phone callback carries the conversation"
-R-06,"The assistant never approves a refund or changes an order.","Fact tools (read only)","SEC-ACT-01: no write scope in the assistant's token"
+R-06,"The assistant never approves a refund or changes an order; its only writes are starting a return and requesting a goodwill voucher within policy, after the customer confirms.","Customer-scoped tools; voucher policy engine","SEC-ACT-01: the assistant's token has no refund or order-change scope; a voucher above policy is refused"
 R-07,"An AI incident switch hands every conversation to agents within an hour.","Mode switch","OPS-SWITCH-01: switch rehearsed in production with a test conversation"
 R-08,"Every model call goes through the model gateway and is logged with the conversation identifier.","Gateway client","IT-GW-01: direct calls to model endpoints blocked by network policy"

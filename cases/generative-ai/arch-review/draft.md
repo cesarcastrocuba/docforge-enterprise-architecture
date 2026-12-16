@@ -130,11 +130,11 @@ Each scenario is ranked by importance and difficulty: high (H), medium (M) or lo
 
 - **Sensitivity point**: the groundedness threshold of the release gate. Raising it blocks more releases; lowering it lets more unsupported answers through.
 - **Trade-off**: model routing to the cheapest approved model lowers cost per conversation, at the price of evaluating every model on every question type [@gai-handbook-22-4].
-- **Trade-off**: read-only assistants resolve fewer contacts; autonomous refunds wait for evaluation evidence [@gai-handbook-22-6].
+- **Trade-off**: assistants without refund approval resolve fewer contacts; autonomous refunds wait for evaluation evidence [@gai-handbook-22-6].
 
 # Recommendations {#sec-recommendations}
 
-1. Read orders only through the customer-scoped Orders API.
+1. Read and act on orders only through the customer-scoped Orders API.
 2. Define AI incidents and rehearse the switch to agents.
 3. Extend the evaluation set to refunds and click and collect.
 4. Carry the conversation into every handover.
