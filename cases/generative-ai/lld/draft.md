@@ -77,7 +77,7 @@ boundaries:
   - {id: svc, label: "Answer service", contains: [router, facts, retrieval, composer, handover]}
 elements:
   - {id: orders, kind: system, external: true, label: "Orders API", description: "Order status", at: [0, 0]}
-  - {id: facts, kind: component, label: "Fact tools", technology: "Read-only clients", description: "Customer-scoped", at: [0, 1]}
+  - {id: facts, kind: component, label: "Fact tools", technology: "Customer-scoped clients", description: "No refund scope", at: [0, 1]}
   - {id: retrieval, kind: component, label: "Retrieval client", technology: "Index query", description: "Authoritative set only", at: [0, 2]}
   - {id: index, kind: database, external: true, label: "Policy index", technology: "Retrieval service", description: "AI platform", at: [0, 3]}
   - {id: router, kind: component, label: "Intent router", technology: "Classifier", description: "Order, policy or person", at: [1, 1]}
@@ -153,7 +153,7 @@ on message(conversation, text, identity):
   if mode != assist or asks_for_person(text):
     return handover(conversation)
   intent = router.classify(text)
-  facts = fact_tools.read(intent, identity)          # customer-scoped, read only
+  facts = fact_tools.read(intent, identity)          # customer-scoped, no refund scope
   passages = retrieval.query(text, in_authoritative_set=true, in_force_on=today)
   if intent needs a policy and passages is empty:
     return handover(conversation, reason="no policy")
