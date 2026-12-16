@@ -177,8 +177,8 @@ Open questions:
 - **A tax location.** The first parallel close found that click-and-collect tax
   postings differed: the old ERP derived the tax location from the store, the new
   mapping from the customer's address. The cutover moved one month *(handbook 19.6)*.
-- **The outcome.** Wave 1 moved six applications and retired one before peak, and
-  cloud workloads rose from 35% to 48%. The ERP was switched off in month 34, within
+- **The outcome.** Wave 1 moved its six important-service applications and retired one
+  before peak, alongside 25 other applications, and cloud workloads rose from 35% to 48%. The ERP was switched off in month 34, within
   end of support; the data centre exit completed on schedule and month-end close fell
   from eight to five working days *(handbook 14.6, 19.6)*.
 
