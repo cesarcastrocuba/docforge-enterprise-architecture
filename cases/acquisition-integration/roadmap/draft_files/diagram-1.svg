@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794.0 424.0" width="794.0pt" height="424.0pt" role="img">
+<title>Diagram</title>
+<desc>The migration job extracts each Vantmoor account; the matching service checks whether the email address is already used. If not, the customer identity service creates a group account. If it is, the matching service compares name and postcode: if they do not match, the identity service keeps the accounts separate with a new sign-in; if they match, the customer is asked to link the accounts and the identity service links them only if the customer agrees within 30 days, otherwise it keeps them separate.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="754.0" height="96.0" fill="#F5F7FA" stroke="#424242" stroke-width="1.25"/>
+<line x1="110.0" y1="20.0" x2="110.0" y2="116.0" stroke="#424242" stroke-width="1.25"/>
+<rect x="20.0" y="116.0" width="754.0" height="96.0" fill="#FFFFFF" stroke="#424242" stroke-width="1.25"/>
+<line x1="110.0" y1="116.0" x2="110.0" y2="212.0" stroke="#424242" stroke-width="1.25"/>
+<rect x="20.0" y="212.0" width="754.0" height="96.0" fill="#F5F7FA" stroke="#424242" stroke-width="1.25"/>
+<line x1="110.0" y1="212.0" x2="110.0" y2="308.0" stroke="#424242" stroke-width="1.25"/>
+<rect x="20.0" y="308.0" width="754.0" height="96.0" fill="#FFFFFF" stroke="#424242" stroke-width="1.25"/>
+<line x1="110.0" y1="308.0" x2="110.0" y2="404.0" stroke="#424242" stroke-width="1.25"/>
+<polyline points="242.0,68.0 182.0,68.0 182.0,132.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="182.0,132.0 178.0,124.0 186.0,124.0" fill="#424242"/>
+<polyline points="162.0,181.8 182.0,181.8 182.0,232.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="182.0,232.0 178.0,224.0 186.0,224.0" fill="#424242"/>
+<line x1="227.0" y1="164.0" x2="297.0" y2="164.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="297.0,164.0 289.0,168.0 289.0,160.0" fill="#424242"/>
+<polyline points="322.0,181.8 342.0,181.8 342.0,328.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="342.0,328.0 338.0,320.0 346.0,320.0" fill="#424242"/>
+<polyline points="362.0,146.2 502.0,146.2 502.0,232.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="502.0,232.0 498.0,224.0 506.0,224.0" fill="#424242"/>
+<line x1="402.0" y1="356.0" x2="457.0" y2="356.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="457.0,356.0 449.0,360.0 449.0,352.0" fill="#424242"/>
+<polyline points="522.0,338.2 662.0,338.2 662.0,288.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="662.0,288.0 666.0,296.0 658.0,296.0" fill="#424242"/>
+<polyline points="457.0,356.0 502.0,356.0 502.0,288.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="502.0,288.0 506.0,296.0 498.0,296.0" fill="#424242"/>
+<rect x="122.0" y="40.0" width="120.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="182.0" y="71.8" font-size="10.0" text-anchor="middle" fill="#1565C0">Extracts an account</text>
+<polygon points="182.0,132.0 227.0,164.0 182.0,196.0 137.0,164.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="182.0" y="161.8" font-size="9.0" text-anchor="middle" fill="#1565C0">Email in</text>
+<text x="182.0" y="173.0" font-size="9.0" text-anchor="middle" fill="#1565C0">use?</text>
+<rect x="122.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="182.0" y="257.5" font-size="10.0" text-anchor="middle" fill="#1565C0">Creates group</text>
+<text x="182.0" y="270.0" font-size="10.0" text-anchor="middle" fill="#1565C0">account</text>
+<polygon points="342.0,132.0 387.0,164.0 342.0,196.0 297.0,164.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="342.0" y="161.8" font-size="9.0" text-anchor="middle" fill="#1565C0">Name</text>
+<text x="342.0" y="173.0" font-size="9.0" text-anchor="middle" fill="#1565C0">matches?</text>
+<rect x="442.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="502.0" y="257.5" font-size="10.0" text-anchor="middle" fill="#1565C0">Keeps separate</text>
+<text x="502.0" y="270.0" font-size="10.0" text-anchor="middle" fill="#1565C0">sign-in</text>
+<rect x="282.0" y="328.0" width="120.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="342.0" y="353.5" font-size="10.0" text-anchor="middle" fill="#1565C0">Asked to link</text>
+<text x="342.0" y="366.0" font-size="10.0" text-anchor="middle" fill="#1565C0">accounts</text>
+<polygon points="502.0,324.0 547.0,356.0 502.0,388.0 457.0,356.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="502.0" y="359.4" font-size="9.0" text-anchor="middle" fill="#1565C0">Agrees?</text>
+<rect x="602.0" y="232.0" width="120.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="662.0" y="263.8" font-size="10.0" text-anchor="middle" fill="#1565C0">Links with consent</text>
+<rect x="172.0" y="184.8" width="12.8" height="12.0" fill="#FFFFFF"/>
+<text x="178.4" y="193.8" font-size="8.0" text-anchor="middle" fill="#444444">no</text>
+<rect x="237.0" y="167.0" width="17.2" height="12.0" fill="#FFFFFF"/>
+<text x="245.6" y="176.0" font-size="8.0" text-anchor="middle" fill="#444444">yes</text>
+<rect x="332.0" y="184.8" width="17.2" height="12.0" fill="#FFFFFF"/>
+<text x="340.6" y="193.8" font-size="8.0" text-anchor="middle" fill="#444444">yes</text>
+<rect x="372.0" y="131.2" width="12.8" height="12.0" fill="#FFFFFF"/>
+<text x="378.4" y="140.2" font-size="8.0" text-anchor="middle" fill="#444444">no</text>
+<rect x="532.0" y="323.2" width="17.2" height="12.0" fill="#FFFFFF"/>
+<text x="540.6" y="332.2" font-size="8.0" text-anchor="middle" fill="#444444">yes</text>
+<rect x="467.0" y="359.0" width="12.8" height="12.0" fill="#FFFFFF"/>
+<text x="473.4" y="368.0" font-size="8.0" text-anchor="middle" fill="#444444">no</text>
+<rect x="22.0" y="61.4" width="68.4" height="13.2" fill="#F5F7FA"/>
+<text x="24.0" y="71.4" font-size="9.0" text-anchor="start" fill="#424242">Migration job</text>
+<rect x="22.0" y="157.4" width="83.2" height="13.2" fill="#FFFFFF"/>
+<text x="24.0" y="167.4" font-size="9.0" text-anchor="start" fill="#424242">Matching service</text>
+<rect x="22.0" y="247.8" width="83.2" height="24.5" fill="#F5F7FA"/>
+<text x="24.0" y="257.8" font-size="9.0" text-anchor="start" fill="#424242">Customer</text>
+<text x="24.0" y="269.0" font-size="9.0" text-anchor="start" fill="#424242">identity service</text>
+<rect x="22.0" y="349.4" width="43.6" height="13.2" fill="#FFFFFF"/>
+<text x="24.0" y="359.4" font-size="9.0" text-anchor="start" fill="#424242">Customer</text>
+</g>
+</svg>

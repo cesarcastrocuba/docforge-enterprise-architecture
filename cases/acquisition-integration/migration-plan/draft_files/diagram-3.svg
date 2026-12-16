@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518.2 360.1" width="518.2pt" height="360.1pt" role="img">
+<title>Diagram</title>
+<desc>In the target, customers order on Quillmere's checkout, which sends orders to Quillmere's ERP. The Vantmoor stores run the standard store profile, which sends sales to Quillmere's ERP. The supplier portal runs in Quillmere's landing zone and sends purchase orders to Quillmere's ERP.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="151.6" y="256.0" width="120.8" height="84.1" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="151.6" y="6.0" width="241.6" height="95.4" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="151.6" y="134.0" width="120.8" height="92.2" fill="none" stroke="#424242" stroke-width="1.25"/>
+<line x1="110.0" y1="71.2" x2="160.0" y2="71.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="160.0,71.2 152.0,75.2 152.0,67.2" fill="#424242"/>
+<polyline points="332.8,86.6 332.8,185.0 264.0,185.0" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="264.0,185.0 272.0,181.0 272.0,189.0" fill="#424242"/>
+<line x1="239.0" y1="93.0" x2="239.0" y2="152.8" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="239.0,152.8 235.0,144.8 243.0,144.8" fill="#424242"/>
+<line x1="212.0" y1="274.2" x2="212.0" y2="217.8" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="212.0,217.8 216.0,225.8 208.0,225.8" fill="#424242"/>
+<rect x="6.0" y="49.5" width="104.0" height="46.2" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="58.0" y="65.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#2E7D32">Customers</text>
+<text x="58.0" y="77.2" font-size="9.0" text-anchor="middle" fill="#2E7D32">[Person]</text>
+<text x="58.0" y="88.5" font-size="9.0" text-anchor="middle" fill="#2E7D32">Both businesses</text>
+<rect x="160.0" y="274.2" width="104.0" height="57.5" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="212.0" y="290.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Store profile</text>
+<text x="212.0" y="302.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: Group</text>
+<text x="212.0" y="313.2" font-size="9.0" text-anchor="middle" fill="#1565C0">tills]</text>
+<text x="212.0" y="324.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Waves of 8</text>
+<rect x="160.0" y="24.2" width="104.0" height="68.8" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="212.0" y="40.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Checkout</text>
+<text x="212.0" y="52.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="212.0" y="63.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Kubernetes]</text>
+<text x="212.0" y="74.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Orders and</text>
+<text x="212.0" y="85.8" font-size="9.0" text-anchor="middle" fill="#1565C0">accounts</text>
+<rect x="280.8" y="30.6" width="104.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="332.8" y="51.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Portal</text>
+<text x="332.8" y="63.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: VMs]</text>
+<text x="332.8" y="74.5" font-size="9.0" text-anchor="middle" fill="#1565C0">For suppliers</text>
+<path d="M 160.0,156.2 L 160.0,213.8 A 52.0,4.0 0 0 0 264.0,213.8 L 264.0,156.2 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="212.0" cy="156.2" rx="52.0" ry="4.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="212.0" y="176.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Quillmere ERP</text>
+<text x="212.0" y="188.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database:</text>
+<text x="212.0" y="199.2" font-size="9.0" text-anchor="middle" fill="#1565C0">On-premises]</text>
+<text x="212.0" y="210.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Finance and stock</text>
+<circle cx="58.0" cy="35.5" r="14.0" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<rect x="116.0" y="65.2" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="131.0" y="74.8" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="322.2" y="129.8" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="332.8" y="139.3" font-size="8.0" text-anchor="middle" fill="#222222">API</text>
+<rect x="228.4" y="116.9" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="239.0" y="126.4" font-size="8.0" text-anchor="middle" fill="#222222">API</text>
+<rect x="194.8" y="240.0" width="34.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="212.0" y="249.5" font-size="8.0" text-anchor="middle" fill="#222222">Events</text>
+<rect x="155.6" y="261.0" width="33.7" height="13.2" fill="#FFFFFF"/>
+<text x="157.6" y="271.0" font-size="9.0" text-anchor="start" fill="#424242">Stores</text>
+<rect x="155.6" y="11.0" width="78.2" height="13.2" fill="#FFFFFF"/>
+<text x="157.6" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Quillmere Azure</text>
+<rect x="155.6" y="139.0" width="63.4" height="13.2" fill="#FFFFFF"/>
+<text x="157.6" y="149.0" font-size="9.0" text-anchor="start" fill="#424242">Quillmere DC</text>
+<g class="diagram-legend">
+<rect x="401.2" y="12.0" width="26.0" height="8.0" rx="6" ry="6" fill="#FFFFFF" stroke="#2E7D32" stroke-width="1"/>
+<circle cx="414.2" cy="8.5" r="2.5" fill="#FFFFFF" stroke="#2E7D32" stroke-width="2"/>
+<text x="432.2" y="16.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="401.2" y="26.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="432.2" y="36.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 401.2,49.5 L 401.2,56.5 A 13.0,3.5 0 0 0 427.2,56.5 L 427.2,49.5 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<ellipse cx="414.2" cy="49.5" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="432.2" y="56.0" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="401.2" y="67.0" width="26.0" height="12.0" fill="none" stroke="#424242" stroke-width="1.25"/>
+<text x="432.2" y="76.0" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="401.2" y1="93.0" x2="427.2" y2="93.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="427.2,93.0 419.2,97.0 419.2,89.0" fill="#424242"/>
+<text x="432.2" y="96.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

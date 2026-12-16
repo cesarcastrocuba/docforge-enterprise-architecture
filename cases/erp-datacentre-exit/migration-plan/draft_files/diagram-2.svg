@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 657.4 355.5" width="657.4pt" height="355.5pt" role="img">
+<title>Diagram</title>
+<desc>In the target, the order management system in the primary cloud reads stock through the stock APIs, which reach the legacy ERP in the data centre over a private link; the three rehosted services also use the stock APIs; and the order management system sends click-and-collect messages to a SaaS messaging service.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="140.1" width="128.0" height="86.2" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="203.4" y="6.0" width="128.0" height="329.5" fill="none" stroke="#424242" stroke-width="1.25"/>
+<line x1="267.4" y1="95.5" x2="267.4" y2="152.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="267.4,152.0 263.4,144.0 271.4,144.0" fill="#424242"/>
+<line x1="215.4" y1="186.4" x2="122.0" y2="186.4" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="122.0,186.4 130.0,182.4 130.0,190.4" fill="#424242"/>
+<line x1="267.4" y1="266.0" x2="267.4" y2="220.8" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="267.4,220.8 271.4,228.8 263.4,228.8" fill="#424242"/>
+<line x1="319.4" y1="59.9" x2="388.8" y2="59.9" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="388.8,59.9 380.8,63.9 380.8,55.9" fill="#424242"/>
+<path d="M 18.0,162.4 L 18.0,210.4 A 52.0,4.0 0 0 0 122.0,210.4 L 122.0,162.4 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="70.0" cy="162.4" rx="52.0" ry="4.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="70.0" y="183.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Legacy ERP</text>
+<text x="70.0" y="195.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database: Stays]</text>
+<text x="70.0" y="206.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Until switch-off</text>
+<rect x="215.4" y="24.2" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="267.4" y="40.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Order</text>
+<text x="267.4" y="54.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">management</text>
+<text x="267.4" y="65.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="267.4" y="77.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Kubernetes]</text>
+<text x="267.4" y="88.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Multi-region</text>
+<rect x="215.4" y="152.0" width="104.0" height="68.8" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="267.4" y="168.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Stock APIs</text>
+<text x="267.4" y="179.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="267.4" y="191.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Integration</text>
+<text x="267.4" y="202.2" font-size="9.0" text-anchor="middle" fill="#1565C0">platform]</text>
+<text x="267.4" y="213.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Encapsulate ERP</text>
+<rect x="215.4" y="266.0" width="104.0" height="57.5" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="267.4" y="282.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Three services</text>
+<text x="267.4" y="293.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="267.4" y="305.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Virtual machines]</text>
+<text x="267.4" y="316.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Multi-zone</text>
+<rect x="388.8" y="31.9" width="104.0" height="56.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="440.8" y="52.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Messaging SaaS</text>
+<text x="440.8" y="64.5" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Software System]</text>
+<text x="440.8" y="75.8" font-size="9.0" text-anchor="middle" fill="#B71C1C">Replaces in-house</text>
+<rect x="256.8" y="117.8" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="267.4" y="127.2" font-size="8.0" text-anchor="middle" fill="#222222">API</text>
+<rect x="138.3" y="180.4" width="60.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="168.7" y="189.9" font-size="8.0" text-anchor="middle" fill="#222222">Private link</text>
+<rect x="256.8" y="237.4" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="267.4" y="246.9" font-size="8.0" text-anchor="middle" fill="#222222">API</text>
+<rect x="339.1" y="53.9" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="354.1" y="63.4" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="10.0" y="145.1" width="98.1" height="13.2" fill="#FFFFFF"/>
+<text x="12.0" y="155.1" font-size="9.0" text-anchor="start" fill="#424242">Primary data centre</text>
+<rect x="207.4" y="11.0" width="68.3" height="13.2" fill="#FFFFFF"/>
+<text x="209.4" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Primary cloud</text>
+<g class="diagram-legend">
+<path d="M 500.8,9.5 L 500.8,16.5 A 13.0,3.5 0 0 0 526.8,16.5 L 526.8,9.5 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<ellipse cx="513.8" cy="9.5" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="531.8" y="16.0" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="500.8" y="26.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="531.8" y="36.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="500.8" y="46.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="1"/>
+<text x="531.8" y="56.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="500.8" y="67.0" width="26.0" height="12.0" fill="none" stroke="#424242" stroke-width="1.25"/>
+<text x="531.8" y="76.0" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="500.8" y1="93.0" x2="526.8" y2="93.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="526.8,93.0 518.8,97.0 518.8,89.0" fill="#424242"/>
+<text x="531.8" y="96.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980.0 234.0" width="980.0pt" height="234.0pt" role="img">
+<title>Diagram</title>
+<desc>Twelve level-1 capabilities in three rows of four, coloured by maturity: Brand and Marketing and Finance and Accounting at level 3, the other ten at level 2.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="20.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="260.0" y="20.0" width="220.0" height="44.0" fill="#9EC1E5" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="500.0" y="20.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="740.0" y="20.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="20.0" y="84.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="260.0" y="84.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="500.0" y="84.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="740.0" y="84.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="20.0" y="148.0" width="220.0" height="44.0" fill="#9EC1E5" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="260.0" y="148.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="500.0" y="148.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="740.0" y="148.0" width="220.0" height="44.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1.25"/>
+<rect x="24.0" y="25.0" width="147.6" height="13.2" fill="#CFE0F2"/>
+<text x="26.0" y="35.0" font-size="9.0" text-anchor="start" fill="#1A365D">Strategy, Risk and Compliance</text>
+<rect x="264.0" y="25.0" width="98.1" height="13.2" fill="#9EC1E5"/>
+<text x="266.0" y="35.0" font-size="9.0" text-anchor="start" fill="#1A365D">Brand and Marketing</text>
+<rect x="504.0" y="25.0" width="98.0" height="13.2" fill="#CFE0F2"/>
+<text x="506.0" y="35.0" font-size="9.0" text-anchor="start" fill="#1A365D">Customer Management</text>
+<rect x="744.0" y="25.0" width="112.9" height="13.2" fill="#CFE0F2"/>
+<text x="746.0" y="35.0" font-size="9.0" text-anchor="start" fill="#1A365D">Product and Assortment</text>
+<rect x="24.0" y="89.0" width="107.9" height="13.2" fill="#CFE0F2"/>
+<text x="26.0" y="99.0" font-size="9.0" text-anchor="start" fill="#1A365D">Pricing and Promotion</text>
+<rect x="264.0" y="89.0" width="83.2" height="13.2" fill="#CFE0F2"/>
+<text x="266.0" y="99.0" font-size="9.0" text-anchor="start" fill="#1A365D">Order Management</text>
+<rect x="504.0" y="89.0" width="103.0" height="13.2" fill="#CFE0F2"/>
+<text x="506.0" y="99.0" font-size="9.0" text-anchor="start" fill="#1A365D">Inventory Management</text>
+<rect x="744.0" y="89.0" width="122.8" height="13.2" fill="#CFE0F2"/>
+<text x="746.0" y="99.0" font-size="9.0" text-anchor="start" fill="#1A365D">Fulfilment and Logistics</text>
+<rect x="24.0" y="153.0" width="112.9" height="13.2" fill="#9EC1E5"/>
+<text x="26.0" y="163.0" font-size="9.0" text-anchor="start" fill="#1A365D">Finance and Accounting</text>
+<rect x="264.0" y="153.0" width="103.0" height="13.2" fill="#CFE0F2"/>
+<text x="266.0" y="163.0" font-size="9.0" text-anchor="start" fill="#1A365D">Workforce Management</text>
+<rect x="504.0" y="153.0" width="157.5" height="13.2" fill="#CFE0F2"/>
+<text x="506.0" y="163.0" font-size="9.0" text-anchor="start" fill="#1A365D">Supplier and Partner Management</text>
+<rect x="744.0" y="153.0" width="187.1" height="13.2" fill="#CFE0F2"/>
+<text x="746.0" y="163.0" font-size="9.0" text-anchor="start" fill="#1A365D">Information and Technology Management</text>
+<g class="diagram-legend">
+<rect x="20.0" y="200.0" width="26.0" height="14.0" fill="#EEF3F9" stroke="#1A365D" stroke-width="1"/>
+<text x="51.0" y="210.0" font-size="8.0" text-anchor="start" fill="#444444">1 Initial</text>
+<rect x="106.6" y="200.0" width="26.0" height="14.0" fill="#CFE0F2" stroke="#1A365D" stroke-width="1"/>
+<text x="137.6" y="210.0" font-size="8.0" text-anchor="start" fill="#444444">2 Managed</text>
+<rect x="193.2" y="200.0" width="26.0" height="14.0" fill="#9EC1E5" stroke="#1A365D" stroke-width="1"/>
+<text x="224.2" y="210.0" font-size="8.0" text-anchor="start" fill="#444444">3 Defined</text>
+<rect x="279.8" y="200.0" width="26.0" height="14.0" fill="#4577B3" stroke="#1A365D" stroke-width="1"/>
+<text x="310.8" y="210.0" font-size="8.0" text-anchor="start" fill="#444444">4 Quantitatively managed</text>
+<rect x="432.4" y="200.0" width="26.0" height="14.0" fill="#1A365D" stroke="#0B1F33" stroke-width="1"/>
+<text x="463.4" y="210.0" font-size="8.0" text-anchor="start" fill="#444444">5 Optimizing</text>
+</g>
+</g>
+</svg>

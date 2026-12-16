@@ -1,0 +1,189 @@
+# Promise only stock that exists
+
+*Unified commerce: one view of stock, one orchestration of all orders*
+
+Enterprise architecture · 2024-02-27
+# Promise only stock that exists
+
+<sub>BUDGET MEETING · UNIFIED COMMERCE</sub>
+
+One view of stock, one orchestration of all orders
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 7.6: From strategy to architecture vision at the reference retailer*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch07-strategy-and-business-motivation.qmd
+
+<details>
+<summary>Speaker notes</summary>
+
+The strategy competes on delivery reliability and stock availability. Three parts: where we lose orders today, what we build first, and what we ask the budget to fund.
+
+</details>
+
+## Where we lose orders today
+
+Not in the storefront: in stock and orchestration
+
+<sub>THE PROBLEM IN NUMBERS</sub>
+
+## One in sixteen online orders is cancelled for stock we did not have
+
+### 6.5%
+
+- Online orders cancelled for lack of stock
+- Promised from a nightly file with buffers
+
+### 72%
+
+- Of sourcing decisions get correct stock data
+- Three channels, three calculations
+
+### 52 hours
+
+- For a ship-from-store order to leave the store
+- Stores do not trust system stock
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 9.6: Improving the Fulfil order value stream*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch09-value-streams-processes-and-organization.qmd
+
+<details>
+<summary>Speaker notes</summary>
+
+Stock is mastered in the ERP and stores report once a day. The ERP reaches end of support within four years.
+
+</details>
+
+<sub>VALUE STREAM</sub>
+
+## Ship from store takes 52 hours across five stages and eleven handoffs
+
+<a id="fig-deck-fulfil-order"></a>
+
+![Five stages left to right from the customer to the order closed as promised: Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle, each with the main capability that enables it.](draft_files/diagram-1.svg)
+
+Figure 1. Value stream diagram: Fulfil Order value stream
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 9.6: Improving the Fulfil order value stream*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch09-value-streams-processes-and-organization.qmd
+
+<details>
+<summary>Speaker notes</summary>
+
+Promise and Source is where stale stock turns into cancellations; the target is 24 hours and six handoffs.
+
+</details>
+
+<sub>CAPABILITIES</sub>
+
+## The online goal runs through the two weakest capabilities
+
+<a id="fig-deck-capabilities"></a>
+
+![Two columns. Order Management: Order Capture at 2, Order Orchestration at 1, Order Payment Handling at 4. Inventory Management: Stock Visibility at 1, Replenishment at 3, Stock Counting at 2.](draft_files/diagram-2.svg)
+
+Figure 2. Capability map diagram: Order and inventory capabilities by maturity
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 8.6: Building the retailer's capability map*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch08-business-capability-modelling.qmd
+
+<details>
+<summary>Speaker notes</summary>
+
+Four applications capture orders, each with its own rules; orchestration sits inside the ERP at maturity 1.
+
+</details>
+
+## What we build first
+
+Stock as a product, then one orchestration
+
+<sub>OPTIONS FOR STOCK VISIBILITY</sub>
+
+## Build the stock data product; do not extend the ERP
+
+| Option | Freshness | Survives the ERP | Five-year cost |
+|:--- |:--- |:--- |:--- |
+| Nightly files with buffers | A day | Yes | Lowest, but cancellations stay |
+| Extend the ERP's stock module | Hours | No | Medium |
+| SaaS order management | Minutes | Yes | Highest, with per-order fees |
+| Stock data product | 60 seconds | Yes | Medium |
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 17.6: Funding and tracking the single stock view*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch17-investment-portfolio-and-value-management.qmd
+
+<details>
+<summary>Speaker notes</summary>
+
+Stock visibility is differentiating, so we build. The SaaS option stays open for non-differentiating order capture.
+
+</details>
+
+<sub>THE DESIGN IN THREE RULES</sub>
+
+## Every channel reads one stock figure through one product
+
+### One owner
+
+- Supply chain owns available stock
+- Channel views are rules, not copies
+
+### No new ERP consumers
+
+- Store events and change data capture
+- Survives the ERP's replacement
+
+### Never promise stale stock
+
+- Freshness measured per location
+- Older than five minutes: excluded
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 10.8: A single view of stock*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch10-enterprise-information-and-data-architecture.qmd
+
+<sub>ROLLOUT</sub>
+
+## A region first, then every store, on evidence
+
+<a id="fig-deck-rollout"></a>
+
+![In September 2024 the 30 stores of the first region promise from the single view and 150 do not; by December 2024 about 100 do and 80 do not; by March 2025 all 180 do.](draft_files/diagram-3.svg)
+
+Figure 3. Units diagram: Stores promising from the single view
+
+Source: Franz César Castro Cuba (CC BY-SA 4.0) (2026). *Enterprise Architecture Handbook, Section 17.6: Funding and tracking the single stock view*. https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch17-investment-portfolio-and-value-management.qmd
+
+<details>
+<summary>Speaker notes</summary>
+
+The full rollout is released on the evidence of the minimum viable product: share of orders promised from the single view, freshness, cancellations.
+
+</details>
+
+## What we ask the budget to fund
+
+Three items in the first year
+
+<sub>FIRST YEAR</sub>
+
+## EUR 7.4 million for three items that reduce the ERP's role
+
+### Order orchestration
+
+- About EUR 3.6 million
+- Every channel's orders outside the ERP
+
+### Stock data product and API
+
+- About EUR 2.4 million
+- An epic: region first, then all stores
+
+### Marketplace integration
+
+- About EUR 1.4 million
+- Marketplace orders through the Orders API
+
+Source: DocForge enterprise architecture examples (2026). *Stock visibility case: illustrative assumptions (cases/stock-visibility/assumptions.yaml)*.
+
+<details>
+<summary>Speaker notes</summary>
+
+The split is illustrative. Each item is measured against the vision's outcomes quarterly.
+
+</details>
+
+## Most online orders promised from one view of stock by the end of next year
+
+Next: the stock data product contract and the first region in September

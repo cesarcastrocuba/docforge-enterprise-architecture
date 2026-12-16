@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 696.0 476.0" width="696.0pt" height="476.0pt" role="img">
+<title>Diagram</title>
+<desc>The backup administrator signs in with a hardware key to the recovery identity, which opens an administrative session on the backup service. In production, the production directory authenticates the store servers, which send their backup stream to the backup service. Inside the recovery domain the backup service writes locked copies to the immutable vault, reads them back for a restore, and records restore points and audit events in the catalogue and audit log.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="250.0" y="20.0" width="426.0" height="436.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<rect x="20.0" y="170.0" width="196.0" height="286.0" fill="none" stroke="#C0392B" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="198.0" y1="88.0" x2="288.0" y2="88.0" stroke="#707070" stroke-width="1"/>
+<polygon points="288.0,88.0 280.0,92.0 280.0,84.0" fill="#707070"/>
+<line x1="348.0" y1="138.0" x2="348.0" y2="188.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,188.0 344.0,180.0 352.0,180.0" fill="#707070"/>
+<line x1="118.0" y1="371.0" x2="118.0" y2="288.0" stroke="#707070" stroke-width="1"/>
+<polygon points="118.0,288.0 122.0,296.0 114.0,296.0" fill="#707070"/>
+<line x1="178.0" y1="238.0" x2="288.0" y2="238.0" stroke="#707070" stroke-width="1"/>
+<polygon points="288.0,238.0 280.0,242.0 280.0,234.0" fill="#707070"/>
+<line x1="406.8" y1="228.0" x2="498.0" y2="228.0" stroke="#707070" stroke-width="1"/>
+<polygon points="498.0,228.0 490.0,232.0 490.0,224.0" fill="#707070"/>
+<line x1="498.0" y1="248.0" x2="406.8" y2="248.0" stroke="#707070" stroke-width="1"/>
+<polygon points="406.8,248.0 414.8,244.0 414.8,252.0" fill="#707070"/>
+<line x1="348.0" y1="288.0" x2="348.0" y2="371.0" stroke="#707070" stroke-width="1"/>
+<polygon points="348.0,371.0 344.0,363.0 352.0,363.0" fill="#707070"/>
+<rect x="38.0" y="71.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="92.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Backup admin</text>
+<ellipse cx="348.0" cy="88.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="85.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">1. Recovery</text>
+<text x="348.0" y="99.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">identity</text>
+<ellipse cx="118.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="118.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">3. Store</text>
+<text x="118.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">servers</text>
+<ellipse cx="348.0" cy="238.0" rx="60.0" ry="50.0" fill="#438DD5" stroke="#1168BD" stroke-width="1"/>
+<text x="348.0" y="235.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">2. Backup</text>
+<text x="348.0" y="249.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">service</text>
+<path d="M 658.0,221.0 L 498.0,221.0 L 498.0,255.0 L 658.0,255.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="578.0" y="242.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D1 Immutable vault</text>
+<rect x="38.0" y="371.0" width="160.0" height="34.0" fill="#FFFFFF" stroke="#999999" stroke-width="1"/>
+<text x="118.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">Directory</text>
+<path d="M 428.0,371.0 L 268.0,371.0 L 268.0,405.0 L 428.0,405.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="348.0" y="392.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#333333">D2 Catalogue, audit log</text>
+<rect x="206.6" y="82.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="224.0" y="91.0" font-size="8.0" text-anchor="middle" fill="#444444">sign-in</text>
+<rect x="330.6" y="157.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="166.0" font-size="8.0" text-anchor="middle" fill="#444444">session</text>
+<rect x="85.2" y="323.5" width="65.6" height="12.0" fill="#FFFFFF"/>
+<text x="118.0" y="332.5" font-size="8.0" text-anchor="middle" fill="#444444">authentication</text>
+<rect x="179.6" y="232.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="197.0" y="241.0" font-size="8.0" text-anchor="middle" fill="#444444">backups</text>
+<rect x="437.2" y="215.0" width="30.4" height="12.0" fill="#FFFFFF"/>
+<text x="452.4" y="224.0" font-size="8.0" text-anchor="middle" fill="#444444">copies</text>
+<rect x="435.0" y="249.0" width="34.8" height="12.0" fill="#FFFFFF"/>
+<text x="452.4" y="258.0" font-size="8.0" text-anchor="middle" fill="#444444">restore</text>
+<rect x="335.0" y="323.5" width="26.0" height="12.0" fill="#FFFFFF"/>
+<text x="348.0" y="332.5" font-size="8.0" text-anchor="middle" fill="#444444">audit</text>
+<rect x="254.0" y="437.8" width="78.2" height="13.2" fill="#FFFFFF"/>
+<text x="256.0" y="450.0" font-size="9.0" text-anchor="start" fill="#C0392B">Recovery domain</text>
+<rect x="24.0" y="437.8" width="53.5" height="13.2" fill="#FFFFFF"/>
+<text x="26.0" y="450.0" font-size="9.0" text-anchor="start" fill="#C0392B">Production</text>
+</g>
+</svg>

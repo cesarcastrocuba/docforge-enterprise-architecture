@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 531.8 346.2" width="531.8pt" height="346.2pt" role="img">
+<title>Diagram</title>
+<desc>The transition view marks the order management system, the stock interfaces and the three services in the data centre as retired, with their new instances in the primary cloud, and marks the in-house messaging tool and the duplicate reporting tool as retired.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="6.0" width="256.0" height="320.2" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="270.0" y="6.0" width="128.0" height="314.6" fill="none" stroke="#424242" stroke-width="1.25"/>
+<line x1="122.0" y1="66.8" x2="146.0" y2="66.8" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="146.0,66.8 138.0,70.8 138.0,62.8" fill="#424242"/>
+<line x1="334.0" y1="102.4" x2="334.0" y2="129.2" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="334.0,129.2 330.0,121.2 338.0,121.2" fill="#424242"/>
+<line x1="334.0" y1="237.4" x2="334.0" y2="211.8" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="334.0,211.8 338.0,219.8 330.0,219.8" fill="#424242"/>
+<rect x="146.0" y="31.1" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="198.0" y="47.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired · Order</text>
+<text x="198.0" y="60.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">management</text>
+<text x="198.0" y="72.6" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container:</text>
+<text x="198.0" y="83.9" font-size="9.0" text-anchor="middle" fill="#B71C1C">Virtual machines]</text>
+<text x="198.0" y="95.1" font-size="9.0" text-anchor="middle" fill="#B71C1C">Single site</text>
+<rect x="146.0" y="134.9" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="198.0" y="150.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired · Stock</text>
+<text x="198.0" y="164.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">interfaces</text>
+<text x="198.0" y="176.4" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container: ERP</text>
+<text x="198.0" y="187.6" font-size="9.0" text-anchor="middle" fill="#B71C1C">interfaces]</text>
+<text x="198.0" y="198.9" font-size="9.0" text-anchor="middle" fill="#B71C1C">Stock ledger</text>
+<rect x="146.0" y="231.8" width="104.0" height="82.5" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="198.0" y="247.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired · Three</text>
+<text x="198.0" y="261.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">services</text>
+<text x="198.0" y="273.2" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container:</text>
+<text x="198.0" y="284.5" font-size="9.0" text-anchor="middle" fill="#B71C1C">Virtual machines]</text>
+<text x="198.0" y="295.8" font-size="9.0" text-anchor="middle" fill="#B71C1C">Replenishment,</text>
+<text x="198.0" y="307.0" font-size="9.0" text-anchor="middle" fill="#B71C1C">payments, refunds</text>
+<rect x="18.0" y="24.2" width="104.0" height="85.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="70.0" y="40.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired ·</text>
+<text x="70.0" y="54.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Collection</text>
+<text x="70.0" y="67.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">messages</text>
+<text x="70.0" y="79.5" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container:</text>
+<text x="70.0" y="90.8" font-size="9.0" text-anchor="middle" fill="#B71C1C">In-house]</text>
+<text x="70.0" y="102.0" font-size="9.0" text-anchor="middle" fill="#B71C1C">Click and collect</text>
+<rect x="18.0" y="237.4" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="2"/>
+<text x="70.0" y="253.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">Retired · Store</text>
+<text x="70.0" y="267.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#B71C1C">reporting</text>
+<text x="70.0" y="278.9" font-size="9.0" text-anchor="middle" fill="#B71C1C">[Container:</text>
+<text x="70.0" y="290.1" font-size="9.0" text-anchor="middle" fill="#B71C1C">Duplicate tool]</text>
+<text x="70.0" y="301.4" font-size="9.0" text-anchor="middle" fill="#B71C1C">Retired</text>
+<rect x="282.0" y="31.1" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="334.0" y="47.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">New · Order</text>
+<text x="334.0" y="60.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">management</text>
+<text x="334.0" y="72.6" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="334.0" y="83.9" font-size="9.0" text-anchor="middle" fill="#1565C0">Kubernetes]</text>
+<text x="334.0" y="95.1" font-size="9.0" text-anchor="middle" fill="#1565C0">Multi-region</text>
+<rect x="282.0" y="129.2" width="104.0" height="82.5" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="334.0" y="145.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">New · Stock</text>
+<text x="334.0" y="159.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">APIs</text>
+<text x="334.0" y="170.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="334.0" y="182.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Integration</text>
+<text x="334.0" y="193.2" font-size="9.0" text-anchor="middle" fill="#1565C0">platform]</text>
+<text x="334.0" y="204.5" font-size="9.0" text-anchor="middle" fill="#1565C0">Encapsulate ERP</text>
+<rect x="282.0" y="237.4" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="334.0" y="253.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">New · Three</text>
+<text x="334.0" y="267.1" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">services</text>
+<text x="334.0" y="278.9" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="334.0" y="290.1" font-size="9.0" text-anchor="middle" fill="#1565C0">Virtual machines]</text>
+<text x="334.0" y="301.4" font-size="9.0" text-anchor="middle" fill="#1565C0">Multi-zone</text>
+<rect x="10.0" y="11.0" width="98.1" height="13.2" fill="#FFFFFF"/>
+<text x="12.0" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Primary data centre</text>
+<rect x="274.0" y="11.0" width="68.4" height="13.2" fill="#FFFFFF"/>
+<text x="276.0" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Primary cloud</text>
+<g class="diagram-legend">
+<rect x="406.0" y="6.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#B71C1C" stroke-width="1"/>
+<text x="437.0" y="16.0" font-size="8.0" text-anchor="start" fill="#444444">Retired container</text>
+<rect x="406.0" y="26.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="437.0" y="36.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<rect x="406.0" y="47.0" width="26.0" height="12.0" fill="none" stroke="#424242" stroke-width="1.25"/>
+<text x="437.0" y="56.0" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="406.0" y1="73.0" x2="432.0" y2="73.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="432.0,73.0 424.0,77.0 424.0,69.0" fill="#424242"/>
+<text x="437.0" y="76.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>
