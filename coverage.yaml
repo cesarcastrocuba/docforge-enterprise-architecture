@@ -5,6 +5,8 @@
 # The software-level types and diagrams below belong to a single system, not to the
 # enterprise. The software architecture examples
 # (cesarcastrocuba/docforge-software-architecture) cover them.
+# mindmap arrived with DocForge 0.10.0 for the learning pack's study pages; no case of
+# this repository draws one.
 pending:
   document_types: [api-guidelines, domain-model, quality-scenarios, tech-debt-register]
-  diagram_types: [class-diagram, context-map, er-diagram, module-dependencies, state-machine]
+  diagram_types: [class-diagram, context-map, er-diagram, module-dependencies, state-machine, mindmap]
