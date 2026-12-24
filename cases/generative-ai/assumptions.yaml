@@ -52,3 +52,8 @@ assumptions:
     used_in: [operating-model]
     why: "The handbook describes the hub-and-spoke organization and the AI governance board, not the canvas elements."
     status: proposed
+  - id: literacy-programme
+    value: "AI literacy course for the hub, the governance board, the assistant team and the agents of the copilot experiment in October 2025; for all other staff who use an AI system by June 2026"
+    used_in: [operating-model, arch-review, deck]
+    why: "The handbook asks for an AI literacy programme and gives no dates; the duty itself is Article 4 of the AI Act."
+    status: proposed

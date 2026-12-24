@@ -68,7 +68,7 @@ Kicker: What the law asks
 Source: [@gai-ai-omnibus]
 
 Note:
-The duty to tell people that they talk to an AI system is Article 50 of the AI Act, Regulation (EU) 2024/1689 [@gai-ai-omnibus]. The amending regulation of July 2026 moved the obligations for high-risk uses in employment to 2 December 2027 [@gai-ai-omnibus]. The two HR systems have more time, and their owners keep the original plan.
+The duty to tell people that they talk to an AI system is Article 50 of the AI Act, Regulation (EU) 2024/1689 [@gai-ai-omnibus]. The amending regulation of July 2026 moved the obligations for high-risk uses in employment to 2 December 2027 [@gai-ai-omnibus]. The two HR systems have more time, and their owners keep the original plan. The same regulation changed Article 4 on AI literacy: providers and deployers must now take measures that support their staff's literacy, and need not guarantee a level [@gai-ai-omnibus]. We keep our training programme as it is.
 
 ---
 

@@ -56,7 +56,7 @@ AI use cases in different domains serve different customers and processes, so th
 
 # Current Operating Model {#sec-current}
 
-Today there is no AI operating model: experiments start where someone is interested, call providers directly, copy their own data and have no evaluation or stop criteria. Vendors enable AI features in purchased suites without review [@gai-handbook-22-6].
+Today there is no AI operating model: experiments start where someone is interested, call providers directly, copy their own data and have no evaluation or stop criteria. Vendors enable AI features in purchased suites without review [@gai-handbook-22-6]. There is no AI literacy programme either, although Article 4 of the AI Act has required providers and deployers to act on it since 2 February 2025 [@gai-ai-act-4]. That gap is closed first where people will work with AI first.
 
 # Target Operating Model {#sec-target}
 
@@ -82,8 +82,10 @@ The inventory and the governance board come first, then the platform with custom
 | By | Step | Go on when |
 | :--- | :--- | :--- |
 | October 2025 | Board meets monthly; every one of the 47 systems has a tier and an owner | No system without an owner |
+| October 2025 | AI literacy course for the hub, the board and the agents of the copilot experiment | Nobody joins the experiment without it |
 | December 2025 | Gateway and evaluation service in use by the copilot experiment | All model calls of the experiment pass the gateway |
 | March 2026 | Customer assistant in front of customers | Readiness review signed |
+| June 2026 | AI literacy course for all other staff who use an AI system | Attendance recorded per role |
 | September 2026 | Six-month review; second domain chosen | Outcomes and cost per conversation reported |
 | December 2026 | Nine unapproved tools approved, replaced or stopped | None left in the inventory without a decision |
 

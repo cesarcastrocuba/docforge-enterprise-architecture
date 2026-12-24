@@ -122,7 +122,7 @@ One deployable with six modules, each with only the credentials it needs. The fa
 
 # Information {#sec-information}
 
-Each indexed passage carries the policy identifier, its owner, its effective date, its retirement date if any, and whether it is in the authoritative set [@gai-handbook-22-4]. The index pipeline sets that last field: until the automatic check of finding AR-05 exists, it marks every document in the customer policy folders as authoritative, and a person compares the folders with the policy register each month. Each answer stores the conversation identifier, the passages and facts used, the model, the cost and the outcome (answered, action proposed, handed over, off). A conversation that is handed over before the model is called is stored too, with those fields empty. Personal data is masked in stored answers. Each action stores the proposal, the text the customer confirmed, the time, the idempotency key and the result.
+Each indexed passage carries the policy identifier, its owner, its effective date, its retirement date if any, and whether it is in the authoritative set [@gai-handbook-22-4]. The index pipeline sets that last field: until the automatic check of finding AR-05 exists, it marks every document in the customer policy folders as authoritative, and a person compares the folders with the policy register each month. Each answer stores the conversation identifier, the passages and facts used, the model, the cost and the outcome (answered, action proposed, action done, confirmation rejected, handed over, off). A conversation that is handed over before the model is called is stored too, with those fields empty. Personal data is masked in stored answers. Each action stores the proposal, the text the customer confirmed, the time, the idempotency key and the result.
 
 # Interaction {#sec-interaction}
 
@@ -171,34 +171,38 @@ on message(conversation, text, identity):
   if not cites_only(draft, passages) or contradicts(draft, facts):
     return finish(handover(conversation, reason="ungrounded"), outcome="handed over")
   if draft.proposal:                                 # structured data, never free text
-    return finish(action_tools.propose(draft.proposal, facts, identity), outcome="action proposed")
+        reply, outcome = action_tools.propose(conversation, draft.proposal, facts, identity)
+    return finish(reply, outcome)
   return finish(draft with citations, outcome="answered")
 
-finish(reply, outcome):                              # the only way out of on message
+finish(reply, outcome):                              # the only way out of on message and on confirm
   log(conversation, passages, facts, model, cost, outcome)   # fields not yet known stay empty
   return reply
 
 handover for an agent:                               # an agent is already in the conversation
   show "no suggestion" with the reason in the copilot
 
-on propose(proposal, facts, identity):
+on propose(conversation, proposal, facts, identity):   # returns a reply and its outcome
   if actions_off or proposal.type not in {start_return, request_voucher}:
-    return handover(conversation, reason="action not allowed")
+    return handover(conversation, reason="action not allowed"), "handed over"
   if proposal.order not in facts.orders_of(identity):
-    return handover(conversation, reason="order not verified")
+    return handover(conversation, reason="order not verified"), "handed over"
   if proposal.type == request_voucher:
     proposal.amount = policy_engine.quote(proposal.order)   # never from the model
   save(proposal, key = hash(conversation, proposal.type, proposal.order, proposal.lines))
-  return confirmation_card(proposal)                 # text built from the parameters by code
+  return confirmation_card(proposal), "action proposed"   # text built from the parameters by code
 
 on confirm(key, identity):                           # a button in the channel, not a chat message
-  proposal = load(key); reject if expired or identity differs
+    proposal = load(key); conversation = proposal.conversation
+  if proposal.expired or proposal.identity != identity:
+    return finish(ask_again(), outcome="confirmation rejected")
   result = api_for(proposal.type).call(proposal, token=action_token(identity, proposal.order), key)
-  if result.refused: return handover(conversation, reason=result.reason)
-  return receipt(result)
+  if result.refused:
+    return finish(handover(conversation, reason=result.reason), outcome="handed over")
+  return finish(receipt(result), outcome="action done")
 ```
 
-The mode applies to customers and agents differently. In hand-over-all, a customer goes straight to a person, while an agent's request still runs through the pipeline and gets a suggestion. In off, the customer goes to a person and the copilot shows nothing. Every path leaves through `finish`, so handovers and proposed actions are logged like answers; without that, the daily sample would only see the conversations that went well.
+The mode applies to customers and agents differently. In hand-over-all, a customer goes straight to a person, while an agent's request still runs through the pipeline and gets a suggestion. In off, the customer goes to a person and the copilot shows nothing. Every path leaves through `finish`, so handovers, proposed actions and confirmed actions are logged like answers; without that, the daily sample would only see the conversations that went well.
 
 An answer that is not grounded in the retrieved passages or contradicts the facts is never sent: the conversation goes to a person [@gai-handbook-22-4]. The check compares the answer with the passages it was given. It cannot tell that a passage itself should not have been in the index; that depends on the pipeline.
 

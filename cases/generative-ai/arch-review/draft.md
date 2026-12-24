@@ -47,7 +47,8 @@ The design follows the decision to build both assistants once, on the shared AI 
 | Can a customer see someone else's order? | No, since AR-01 was mitigated |
 | Will answers follow current policy? | Yes for the authoritative set; the index check is manual until AR-05 closes |
 | Can we switch it off if it misbehaves? | Not yet: AR-02 |
-| Does it meet the AI Act? | Yes. Article 50(1) requires the provider of an AI system that interacts with people to make sure they are told so [@gai-ai-act]. Quillmere builds the assistant and is its provider. The duty applies from 2 August 2026; the design meets it from launch in March |
+| Does it meet Article 50 of the AI Act, on transparency? | Yes. Article 50(1) requires the provider of an AI system that interacts with people to make sure they are told so [@gai-ai-act]. Quillmere builds the assistant and is its provider. The duty applies from 2 August 2026; the design meets it from launch in March |
+| Does Quillmere meet Article 4, on AI literacy? | Partly. The duty to give staff who work with AI systems a sufficient level of AI literacy has applied since 2 February 2025 [@gai-ai-act-4]. The assistant team and the agents in the experiment took the course before it started in November; the programme reaches all other staff who use AI by June 2026 [@gai-assumptions] |
 | Is the route to a person a legal duty? | Not under Article 50. It is Quillmere's own control for elevated systems [@gai-handbook-22-3] |
 
 <!-- standards -->

@@ -4,7 +4,7 @@
 - {area: organisation, name: Central AI team (hub), current: None, target: "A small team for the AI platform, evaluation and governance support", owner: Chief architect}
 - {area: organisation, name: Domain AI specialists (spokes), current: Enthusiasts in some teams, target: AI engineers embedded in product teams of differentiating domains, owner: Domain leads}
 - {area: organisation, name: AI governance board, current: None, target: "Chaired by the chief risk officer with the chief architect, the head of data, legal and customer operations", owner: Chief risk officer}
-- {area: organisation, name: AI literacy, current: None, target: A programme for staff and leaders; a community of practice across domains, owner: Chief people officer}
+- {area: organisation, name: AI literacy, current: None, target: A programme for all staff who use AI and for leaders by June 2026; a community of practice across domains, owner: Chief people officer}
 - {area: locations, name: Model hosting, current: "Each experiment calls a provider directly, wherever it is", target: Models reached only through the gateway; customer data only to models approved for it, owner: Data protection officer}
 - {area: information, name: Knowledge for retrieval, current: Scattered policies and wikis, target: Curated sources with owners and currency rules; one authoritative customer policy set, owner: Head of customer operations}
 - {area: information, name: AI inventory, current: Unknown; 47 systems found in discovery, target: Every AI system in the repository with its tier, owner: Chief architect}
