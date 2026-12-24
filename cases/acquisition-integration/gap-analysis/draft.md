@@ -48,7 +48,7 @@ Three answers decide most of the gaps:
 
 - **Vantmoor's ERP has no single successor.** Its ledger and purchasing move to Quillmere's ERP, its products to the PIM, and its orders, stock and replenishment to the group's order, stock and supply chain applications. That is why one retirement (A-06) waits for five other blocks.
 - **Vantmoor's stores change once.** They move straight to the standard store profile. An interim link between the old tills and the group's systems was rejected, because it would have been a tenth bridge for a few months of use.
-- **The portal is moved, not rebuilt.** It keeps its code and its suppliers' accounts; only its hosting and its link to an ERP change.
+- **The portal is moved, not rebuilt.** It keeps its code and its suppliers' accounts; only its hosting and its link to an ERP change. B-03 shows no gap because this analysis covers Vantmoor's estate: the move of Quillmere's suppliers to the portal, and the end of Quillmere's own Supplier Portal, are planned in Quillmere's application portfolio.
 
 # Gap Matrices {#sec-gap_matrix}
 

@@ -98,7 +98,7 @@ Gap matrices per layer, written by the domain architects, produced 74 consolidat
 
 : Consolidated gaps by tranche {#tbl-gaps}
 
-The split by tranche is illustrative [@acq-assumptions]. Gaps include eliminations as well as additions: the Vantmoor webshop, ERP, directory forest, colocation hall and every temporary bridge are gaps to close. The order management segment alone held 22 gaps, of which 4 were deferred, in 5 work packages [@acq-handbook-16-7].
+The split by tranche is illustrative [@acq-assumptions]. Gaps include eliminations as well as additions: the Vantmoor webshop, ERP, directory forest, colocation hall and every temporary bridge are gaps to close.
 
 # Transition Plateaus {#sec-transition_plateaus}
 
@@ -198,7 +198,7 @@ Every bridge the plan builds between the two estates is recorded in the reposito
 | BR-5 Stock feed | Vantmoor ERP stock to the stock data product | June 2025 | October 2026, with the ERP | Supply chain domain |
 | BR-6 Supplier orders to Vantmoor | Portal to the Vantmoor ERP | October 2025, when the portal moves | October 2026, with the ERP | Supply chain domain |
 | BR-7 Supplier orders to Quillmere | Portal to Quillmere's ERP | October 2025, when the portal moves | With Quillmere's ERP replacement | Supply chain domain |
-| BR-8 Order bridge | Orchestration to the Vantmoor ERP for its stores' fulfilment | November 2025 | October 2026, with the ERP | Order team |
+| BR-8 Order bridge | Orchestration to the Vantmoor ERP for fulfilment from Vantmoor's warehouse | November 2025 | October 2026, with the ERP | Order team |
 | BR-9 Sign-in redirect | Old webshop links to the checkout | November 2025 | January 2026, with the webshop | Commerce domain |
 
 : Temporary bridges and their removal {#tbl-bridges}
