@@ -1,6 +1,6 @@
 entity,domain,owner,steward,classification,system_of_record,retention,quality_dimensions
 Available stock,Supply Chain,Supply chain director,Stock data product team,internal,Stock data product,Current state; daily snapshots 2 years,"Timeliness; Completeness; Accuracy"
-Stock movement,Supply Chain,Supply chain director,Stock data product team,internal,Store systems and ERP (source); stock event stream,30 days in the stream; 7 years in the stock ledger,"Validity; Uniqueness; Timeliness"
+Stock movement,Supply Chain,Supply chain director,Stock data product team,internal,Store systems and ERP (source); stock event stream,30 days in the stream; 10 years in the stock ledger,"Validity; Uniqueness; Timeliness"
 Stock ledger,Finance,Finance director,ERP team,confidential,ERP until its replacement,10 years,"Accuracy; Completeness"
 Reservation,Commerce,Head of e-commerce,Order orchestration team,internal,Order orchestration service,Until the order is fulfilled or cancelled; 2 years in history,"Timeliness; Consistency"
 Product,Merchandising,Merchandise director,Product data team,internal,PIM,Life of the product plus 7 years,"Completeness; Validity"

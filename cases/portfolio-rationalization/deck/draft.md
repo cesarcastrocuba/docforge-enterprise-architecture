@@ -5,7 +5,7 @@ author: "Enterprise architecture"
 doc_type: "presentation"
 language: "en"
 template: "modern"
-date: "2024-10-22"
+date: "2024-10-15"
 topic: "Portfolio rationalization"
 variants: [full, condensed]
 ---
@@ -32,10 +32,10 @@ Kicker: Two ways to cut
 
 | Effect | Uniform cut | Rationalization |
 | :--- | :--- | :--- |
-| Applications removed | None | 14 in year 1 [@port-handbook-11-7] |
+| Applications removed | None | 14 planned in year 1 [@port-handbook-11-7] |
 | Invest applications | Cut like the rest | Protected |
 | Savings | Return with the next budget | Kept, confirmed by finance |
-| Year 1 run cost {.highlight} | 10% on paper [@port-handbook-11-7] | 9% confirmed |
+| Year 1 run cost {.highlight} | 10% on paper [@port-handbook-11-7] | 9% target, counted only when finance confirms it |
 
 Source: [@port-handbook-11-7]
 
@@ -54,7 +54,7 @@ Kicker: What we found
 
 ## 9 applications
 - With fewer than 20 active users [@port-handbook-11-7]
-- Kept alive by habit
+- Twelve people on the old promotions tool
 
 ## 19 applications
 - On technology ending support in three years
@@ -84,7 +84,7 @@ Kicker: TIME across the whole portfolio
 
 ## Eliminate 28
 - Low value, poor fit
-- Marketplace connector, legacy promotions
+- Marketplace connector, call-centre order tool
 
 Source: [@port-handbook-11-7]
 
@@ -101,17 +101,17 @@ Kicker: The portfolio over three years
 ```diagram
 type: units
 id: fig-deck-portfolio
-title: "Applications removed since the start"
-alt: "None removed at the start; 14 after year 1, drawn as five units of three; 19 after year 2, six units; about 32 targeted after year 3, eleven units."
+title: "Applications the plan removes"
+alt: "None removed at the start; 14 planned after year 1, drawn as five units of three; about 32 planned after year 3, eleven units."
 unit: "three applications"
 note: "rounded to the nearest unit"
-steps: ["Start", "Year 1", "Year 2", "Year 3 target"]
+steps: ["Start", "After year 1", "After year 3"]
 series:
-  - {label: "Removed", counts: [0, 5, 6, 11]}
+  - {label: "Removed", counts: [0, 5, 11]}
 ```
 
 Note:
-Fourteen applications were decommissioned in year 1; 131 remained after two years [@port-handbook-11-7].
+The plan switches off 14 applications in year 1 and leaves about 118 of 150 after three years [@port-handbook-11-7]. The pilot, the legacy promotions tool, is already off; it also stopped a price file that nobody had registered, so every later switch-off starts with a harvest of file transfers.
 
 ---
 
@@ -137,7 +137,7 @@ Source: [@port-handbook-13-7]
 
 <!-- layout: section -->
 # What keeps the savings
-Two funding rules and eleven principles
+Three funding rules and eleven principles
 
 ---
 
@@ -162,5 +162,5 @@ Source: [@port-handbook-11-7]
 ---
 
 <!-- layout: closing -->
-# About half of the cost-per-order target comes from a smaller portfolio
-Next: the first switch-offs and the database migrations near end of support
+# Fewer applications, and savings that finance has confirmed
+Next: the first wave of switch-offs and the databases near end of support

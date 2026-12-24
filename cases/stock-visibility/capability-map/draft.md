@@ -52,13 +52,13 @@ The map covers the whole retailer, the marketplace business included. The region
 
 # Capability Map {#sec-capability_map}
 
-@fig-capability-map shows the twelve level-1 capabilities, coloured by the average maturity of their children; the definitions table lists all 64 level-2 capabilities. Five level-2 capabilities are differentiating, agreed with the executive team: Assortment Planning, Pricing and Promotion Planning, Order Orchestration, Customer Insight and Last-Mile Fulfilment [@stock-handbook-a1].
+@fig-capability-map shows the twelve level-1 capabilities, coloured by the average maturity of their level-2 children, rounded to the nearest level with halves rounded down; the definitions table lists all 64 level-2 capabilities. Five level-2 capabilities are differentiating, agreed with the executive team: Assortment Planning, Pricing and Promotion Planning, Order Orchestration, Customer Insight and Last-Mile Fulfilment [@stock-handbook-a1]. Stock Visibility is not on that list because customers never see it directly; they see the promise that Order Orchestration makes from it. The executive team treats the two as one investment, so stock visibility is also built rather than bought.
 
 ```diagram
 type: capability-map
 id: fig-capability-map
 title: "Level-1 capabilities by maturity"
-alt: "Twelve level-1 capabilities in three rows of four, coloured by maturity: Brand and Marketing and Finance and Accounting at level 3, the other ten at level 2."
+alt: "Twelve level-1 capabilities in three rows of four, coloured by maturity: Brand and Marketing, Order Management and Finance and Accounting at level 3, the other nine at level 2."
 heat_scale: maturity
 legend: auto
 wrap: 4
@@ -68,7 +68,7 @@ capabilities:
   - {id: customer-management, name: "Customer Management", level: 1, heat: 2}
   - {id: product-assortment, name: "Product and Assortment", level: 1, heat: 2}
   - {id: pricing-promotion, name: "Pricing and Promotion", level: 1, heat: 2}
-  - {id: order-management, name: "Order Management", level: 1, heat: 2}
+  - {id: order-management, name: "Order Management", level: 1, heat: 3}
   - {id: inventory-management, name: "Inventory Management", level: 1, heat: 2}
   - {id: fulfilment-logistics, name: "Fulfilment and Logistics", level: 1, heat: 2}
   - {id: finance-accounting, name: "Finance and Accounting", level: 1, heat: 3}
@@ -87,7 +87,7 @@ alt: "Three columns. Order Management: Order Capture at 2; Order Orchestration a
 heat_scale: maturity
 legend: auto
 capabilities:
-  - {id: order-management, name: "Order Management", level: 1, heat: 2}
+  - {id: order-management, name: "Order Management", level: 1, heat: 3}
   - {id: order-capture, name: "Order Capture", level: 2, parent: order-management, heat: 2}
   - {id: order-orchestration, name: "Order Orchestration", level: 2, parent: order-management, heat: 1}
   - {id: returns-management, name: "Returns Management", level: 2, parent: order-management, heat: 3}
@@ -116,13 +116,30 @@ Each capability has a stable identifier, a named business owner and a one-senten
 
 # Heat Map Analysis {#sec-heat_map_analysis}
 
-**Order Management decides the online goal.** Order Payment Handling is the most mature capability in the column, at level 4. The two capabilities the online goal depends on most are the weakest. Order Capture is at level 2 because four applications realize it, each with its own validation rules: the checkout, the store point of sale, a marketplace connector and a call-centre tool. 22% of Order Management application spend goes on those four [@stock-handbook-8-6]. Order Orchestration is at level 1, because its sourcing logic is embedded in the ERP and cannot be changed without the ERP's vendor.
+**Order Management decides the online goal, and its average hides it.** The five children average 2.6, which shows as level 3 on the first map and would suggest a healthy capability. Order Payment Handling is the most mature capability in the column, at level 4. The two capabilities the online goal depends on most are the weakest. Order Capture is at level 2 because four applications realize it, each with its own validation rules: the checkout, the store point of sale, a marketplace connector and a call-centre tool. 22% of Order Management application spend goes on those four [@stock-handbook-8-6]. Order Orchestration is at level 1, because its sourcing logic is embedded in the ERP and cannot be changed without the ERP's vendor.
 
 **Stock is not visible.** Stock Visibility is at level 1: the ERP holds distribution-centre stock, stores send movements once a day, and three channels compute available stock three ways [@stock-handbook-10-8]. Store Fulfilment is at level 1 for the same reason: a store cannot be trusted to ship an order whose stock the system does not know.
 
-**Classification found what workshops did not.** Classifying the first 50 applications found that marketplace orders were captured by a connector that no capability owned end to end, and that three applications were assigned to two capabilities each; that sharpened the boundary between Order Capture and Order Orchestration [@stock-handbook-8-6]. A walkthrough of the "Fulfil order" value stream confirmed that every stage is enabled by at least one capability.
+**Classification found what workshops did not.** Classifying the first 50 applications found that marketplace orders were captured by a connector that no capability owned end to end, and that three applications were assigned to two capabilities each; that sharpened the boundary between Order Capture and Order Orchestration [@stock-handbook-8-6].
 
-**What the map does not say.** Low maturity is not a reason to invest by itself. Supplier Collaboration and Operational Resilience are also at level 1; the first is a candidate for the acquired retailer's supplier portal, and the second is about to be made mandatory by regulation. Neither is on the online goal's path.
+**What the map does not say.** Low maturity is not a reason to invest by itself. Supplier Collaboration and Operational Resilience are also at level 1; the first waits for the supplier portal's future to be decided in the application portfolio, and the second is about to be made mandatory by regulation. Neither is on the online goal's path.
+
+**The weak capabilities meet in the middle of the order.** @fig-fulfil-order lays the capabilities under the stages of the "Fulfil Order" value stream; the number is today's maturity. Every stage is enabled by at least one capability [@stock-handbook-9-6]. The three at level 1 all sit in Promise and Source and in Pick and Pack. Payment at either end is mature, so improving the checkout or the payment step would not help an order that has been promised from stock the store no longer has.
+
+```diagram
+type: value-stream
+id: fig-fulfil-order
+title: "Fulfil Order, with the maturity of the capabilities that enable it"
+alt: "The Fulfil Order value stream starts with the online customer and ends with the order received as promised. Capture Order is enabled by Order Capture at 2 and Order Payment Handling at 4; Promise and Source by Order Orchestration at 1 and Stock Visibility at 1; Pick and Pack by Store Fulfilment at 1 and Stock Visibility at 1; Deliver or Hand Over by Last-Mile Fulfilment at 2; Confirm and Settle by Order Payment Handling at 4 and Customer Order Service at 3."
+trigger: Online customer
+value_item: Order received as promised
+stages:
+  - {id: capture, label: Capture Order, stakeholder: Customer, capabilities: ["Order Capture: 2", "Order Payment Handling: 4"]}
+  - {id: source, label: Promise and Source, stakeholder: E-commerce operations, capabilities: ["Order Orchestration: 1", "Stock Visibility: 1"]}
+  - {id: pick, label: Pick and Pack, stakeholder: Store associate, capabilities: ["Store Fulfilment: 1", "Stock Visibility: 1"]}
+  - {id: deliver, label: Deliver or Hand Over, stakeholder: Carrier, capabilities: ["Last-Mile Fulfilment: 2"]}
+  - {id: settle, label: Confirm and Settle, stakeholder: Customer service agent, capabilities: ["Order Payment Handling: 4", "Customer Order Service: 3"]}
+```
 
 ## Target maturity {#sec-target_maturity}
 
@@ -149,7 +166,7 @@ All 150 applications are classified against level-2 capabilities in the reposito
 1. **Make stock a data product first.** Stock Visibility is the precondition of every other increment: orchestration cannot promise from stock it cannot see. Fund the stock data product and its API in the first year.
 2. **Move orchestration out of the ERP.** Build Order Orchestration as a differentiating capability, with sourcing, promising and routing named at level 3, so they leave the ERP before it is retired.
 3. **Consolidate Order Capture after orchestration.** Reducing capture from four applications to two is easier once every channel hands orders to the same orchestration.
-4. **Raise Store Fulfilment with store operations, not only systems.** Store staff must trust system stock; cycle counting is part of the increment.
+4. **Raise Store Fulfilment with store operations, not only systems.** Store staff must trust system stock before they give up their own buffers.
 5. **Map the acquired retailer onto this structure after Day 1**, and review the choice of a generic model over a retail reference model then, when comparison between the two companies matters [@stock-handbook-8-6].
 
 The map changes only through a change request and is versioned; the assessment is repeated each year before the portfolio cycle.

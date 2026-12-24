@@ -10,9 +10,9 @@ domain:
 version: "1.2.0"
 status: approved
 owner: "Developer platform owner"
-review_date: "2025-03-14"
+review_date: "2025-09-12"
 language: en
-date: "2024-09-13"
+date: "2025-03-14"
 diagram_style: cloud
 data:
   building_blocks: "data/building_blocks.csv"
@@ -38,7 +38,7 @@ document_control:
     - version: "1.2.0"
       date: "2025-03-14"
       author: "Developer platform team"
-      changes: "Collation check in the data store migration path; adoption measures; review after six months"
+      changes: "Collation check in the data store migration path; adoption measures; next review in six months"
 ---
 
 # Purpose and Scope {#sec-purpose_and_scope}
@@ -96,8 +96,6 @@ relations:
   - {from: service, to: telemetry, label: "Traces, metrics", technology: "OTLP"}
 ```
 
-The handbook leaves cloud products open; @fig-road-azure places the road on Azure, Quillmere's primary provider in these examples [@port-assumptions].
-
 ```diagram
 type: deployment
 id: fig-road-azure
@@ -122,6 +120,8 @@ relations:
   - {from: aks, to: pg, label: "SQL", technology: "Private endpoint 5432"}
   - {from: aks, to: monitor, label: "Telemetry", technology: "OTLP"}
 ```
+
+@fig-road-azure places the same road on Azure, Quillmere's primary provider in these examples; the handbook leaves cloud products open [@port-assumptions].
 
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 

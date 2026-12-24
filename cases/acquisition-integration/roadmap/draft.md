@@ -6,19 +6,19 @@ baseline: "Two retailers with separate commerce, ERP, stores and identity, joine
 target: "One retailer on Quillmere's commerce, finance and store platforms, with Vantmoor's supplier portal kept"
 horizon: "2024-Q4 to 2026-Q4"
 language: "en"
-date: "2025-05-09"
+date: "2025-09-26"
 diagram_style: "outline"
 data:
   work_packages: "data/work_packages.csv"
 document_control:
-  version: "1.1.0"
+  version: "1.2.0"
   status: "Approved"
   owner: "Chief architect"
   reviewers:
     - "Integration programme director"
     - "Commerce domain architect"
     - "Supply chain domain architect"
-    - "Chief financial officer"
+    - "Finance director"
   approvers:
     - "Chief operating officer"
   history:
@@ -29,7 +29,11 @@ document_control:
     - version: "1.1.0"
       date: "2025-05-09"
       author: "Chief architect"
-      changes: "Tranche 1 accepted; temporary bridges with removal dates; customer account migration flow; peak freeze dates for 2025"
+      changes: "Tranche 1 accepted; temporary bridges with removal dates; peak freeze dates for 2025"
+    - version: "1.2.0"
+      date: "2025-09-26"
+      author: "Chief architect"
+      changes: "After the first rehearsal of the customer account migration: matching and consent flow added; customer cutover moved four weeks, to 3 November 2025, with a fallback in January; dependency on the first slice of Quillmere's ERP replacement"
 ---
 
 # Context and Drivers {#sec-context_and_drivers}
@@ -78,7 +82,9 @@ The target is Quillmere's own three-year target, extended to cover Vantmoor [@ac
 
 : Target per capability area {#tbl-target-answers}
 
-Most capabilities adopt Quillmere's solution; the supplier collaboration portal is kept because it is better [@acq-handbook-16-7]. No capability introduces a new solution: building a combined target from scratch would have delayed integration by a year [@acq-handbook-16-7].
+Most capabilities adopt Quillmere's solution; the supplier collaboration portal is kept because it is better [@acq-handbook-16-7]. One of these targets moves while the programme runs. The first slice of the replacement of Quillmere's own ERP, planned for September 2026, takes orders and stock out of that ERP. At the end of tranche 3 the checkout and the tills therefore send orders and sales to the group's order and stock platform, which posts both to the ERP. The ERP keeps finance and purchasing.
+
+No capability introduces a new solution: building a combined target from scratch would have delayed integration by a year [@acq-handbook-16-7].
 
 # Gap Analysis {#sec-gap_analysis}
 
@@ -92,7 +98,7 @@ Gap matrices per layer, written by the domain architects, produced 74 consolidat
 
 : Consolidated gaps by tranche {#tbl-gaps}
 
-The split by tranche is illustrative [@acq-assumptions]. Gaps include eliminations as well as additions: the Vantmoor webshop, ERP, directory forest, colocation hall and every temporary bridge are gaps to close. The order management segment alone held 22 gaps, of which 4 were deferred, in 5 work packages [@acq-handbook-16-7].
+The split by tranche is illustrative [@acq-assumptions]. Gaps include eliminations as well as additions: the Vantmoor webshop, ERP, directory forest, colocation hall and every temporary bridge are gaps to close.
 
 # Transition Plateaus {#sec-transition_plateaus}
 
@@ -106,7 +112,19 @@ Three transition architectures are mapped one-to-one to the programme's tranches
 
 : Transition plateaus {#tbl-plateaus}
 
-The tranches run from month 0 to 6, 6 to 15 and 15 to 24 [@acq-handbook-16-7]; the calendar dates are illustrative [@acq-assumptions].
+The tranches run from month 0 to 6, 6 to 15 and 15 to 24 [@acq-handbook-16-7]; the calendar dates are illustrative [@acq-assumptions]. The fixed budget of EUR 34 million is released tranche by tranche, on acceptance of the one before:
+
+| Item | EUR million | Largest cost |
+| :--- | ---: | :--- |
+| T1 Stable Day 1 | 6.5 | Network, identity, chart of accounts |
+| T2 Shared commerce | 13.0 | Product data, customer and payment migration, exit from the webshop partner |
+| T3 Consolidated operations | 11.5 | Tills and training for 40 stores, one ledger, ERP and hall exit |
+| Contingency, held by the programme board | 3.0 | — |
+| **Total** | **34.0** | |
+
+: Integration budget by tranche (illustrative) {#tbl-budget}
+
+About EUR 6 million of the EUR 15 million a year of synergies come from technology that is switched off [@acq-assumptions]. The webshop's hosting, the unsupported ERP and the hall make up most of it, so a retirement that slips costs the programme about EUR 0.5 million a month.
 
 ## T1 Stable Day 1 {#sec-plateau-t1}
 
@@ -116,7 +134,7 @@ Both businesses trade as before. They share a network with security controls, a 
 
 There is one product catalogue in the PIM, Vantmoor's customers order on Quillmere's checkout, and Vantmoor's webshop is retired [@acq-handbook-16-7]. Product data comes first: about 38,000 acquired items, about 11,000 of them duplicates, are consolidated into the PIM before any commerce migration [@acq-handbook-a4].
 
-Customer accounts move through a matching and consent process, shown in @fig-account-migration. An account whose email address is already used by a Quillmere account is never merged on the email alone.
+Customer accounts move through the matching and consent process of @fig-account-migration. It was added after the first rehearsal, in September 2025, found that 11% of Vantmoor's accounts share an email address with a Quillmere account [@acq-handbook-16-7]. An account whose email address is already used by a Quillmere account is never merged on the email alone.
 
 ```diagram
 type: swimlane
@@ -165,7 +183,7 @@ The names, owners and quarters are illustrative [@acq-assumptions].
 
 ## Critical path {#sec-critical-path}
 
-Dependency analysis put identity and finance consolidation on the critical path, because almost every other package needs a single directory and a common chart of accounts [@acq-handbook-16-7]. Product data consolidation precedes the commerce migration, which precedes the retirement of the acquired webshop [@acq-handbook-16-7]. In the plan, the path runs WP-02 and WP-03, then WP-07, then WP-08 and WP-09, then WP-12; in tranche 3 it runs through the store waves (WP-13) to the ERP's retirement (WP-17).
+Dependency analysis put identity and finance consolidation on the critical path, because almost every other package needs a single directory and a common chart of accounts [@acq-handbook-16-7]. Product data consolidation precedes the commerce migration, which precedes the retirement of the acquired webshop [@acq-handbook-16-7]. In the plan, the path runs WP-02 and WP-03, then WP-07, then WP-08 and WP-09, then WP-12. Customer accounts wait for the product data because their order history and wish lists refer to products in the PIM. In tranche 3 the path runs through the store waves (WP-13) to the ERP's retirement (WP-17). WP-16 starts with HR in the first quarter of 2026; its last step, the removal of the directory forest, waits for the last store wave, because the old tills sign in to it.
 
 # Temporary Architecture {#sec-temporary_architecture}
 
@@ -173,34 +191,36 @@ Every bridge the plan builds between the two estates is recorded in the reposito
 
 | Bridge | Purpose | Built | Removed | Owner |
 | :--- | :--- | :--- | :--- | :--- |
-| BR-1 Identity federation | Vantmoor staff reach group applications | Day 1 | June 2026, with the directory forest | Identity team |
-| BR-2 Reporting feed | Vantmoor ledger into the consolidated report | Day 1 | September 2026, with one ledger | Finance systems |
+| BR-1 Identity federation | Vantmoor staff reach group applications | Day 1 | September 2026, with the directory forest, after the last store wave | Identity team |
+| BR-2 Reporting feed | Vantmoor ledger into the consolidated report; from 1 September 2026, nightly, the sales of the last eight stores into the one ledger | Day 1 | 21 September 2026, after the last store wave | Finance systems |
 | BR-3 Network interconnect | Colocation hall to group network | Day 1 | October 2026, with the hall | Infrastructure architect |
 | BR-4 Product feed | PIM items to the Vantmoor ERP | June 2025 | October 2026, with the ERP | Merchandising data owner |
 | BR-5 Stock feed | Vantmoor ERP stock to the stock data product | June 2025 | October 2026, with the ERP | Supply chain domain |
-| BR-6 Supplier orders to Vantmoor | Portal to the Vantmoor ERP | June 2025 | October 2026, with the ERP | Supply chain domain |
-| BR-7 Supplier orders to Quillmere | Portal to Quillmere's ERP | June 2025 | With Quillmere's ERP replacement | Supply chain domain |
-| BR-8 Order bridge | Orchestration to the Vantmoor ERP for its stores' fulfilment | November 2025 | October 2026, with the ERP | Order team |
+| BR-6 Supplier orders to Vantmoor | Portal to the Vantmoor ERP | October 2025, when the portal moves | October 2026, with the ERP | Supply chain domain |
+| BR-7 Supplier orders to Quillmere | Portal to Quillmere's ERP | October 2025, when the portal moves | With Quillmere's ERP replacement | Supply chain domain |
+| BR-8 Order bridge | Orchestration to the Vantmoor ERP for fulfilment from Vantmoor's warehouse | November 2025 | October 2026, with the ERP | Order team |
 | BR-9 Sign-in redirect | Old webshop links to the checkout | November 2025 | January 2026, with the webshop | Commerce domain |
 
 : Temporary bridges and their removal {#tbl-bridges}
 
-The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one bridge left: the portal's link to Quillmere's ERP is removed when that ERP is replaced, and it is reported on the exception register until then.
+The list and the dates are illustrative [@acq-assumptions]. On Day 1 the portal and the Vantmoor ERP are both in Vantmoor's estate, so their link is not a bridge. It becomes one, BR-6, on 11 October 2025, when the portal moves to Quillmere's landing zone. The bridges to the Vantmoor ERP carry nothing after 25 September 2026, four weeks before it is switched off, and are taken down with it. BR-7 is the one bridge left: the portal's link to Quillmere's ERP is removed when that ERP is replaced, and it is reported on the exception register until then.
 
 # Dependencies and Risks {#sec-dependencies_and_risks}
 
 | Dependency | Needed by | Owner | If late |
 | :--- | :--- | :--- | :--- |
-| Common chart of accounts | WP-07, WP-10, WP-14 | Chief financial officer | Product and payment work waits; tranche 2 moves |
+| Common chart of accounts | WP-07, WP-10, WP-14 | Finance director | Product and payment work waits; tranche 2 moves |
 | Group identity for every employee | WP-07, WP-08, WP-11, WP-16 | Identity team | Almost all of tranche 2 waits |
-| Clean product data in the PIM | WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
+| Clean product data in the PIM | WP-08, WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
+| Order and stock slice of the ERP programme, 26 and 27 September 2026 | Follows WP-13 and WP-14 | Finance director | It goes last in September, after the ledger (1 September) and the fifth store wave (7 to 20 September). If either is late it moves to January 2027, which frees the rest of September for the late step |
 | Peak freeze calendar | WP-08, WP-12, WP-13 | Programme director | A cutover moves past the freeze, never into it |
 
 : Dependencies between work packages {#tbl-dependencies}
 
 | Risk | Effect | Response |
 | :--- | :--- | :--- |
-| Customer accounts collide | One customer sees another's order history | Rehearse the migration twice; matching and consent; rollback re-tested before each rehearsal |
+| Customer accounts collide | One customer sees another's order history | Found in the first rehearsal; matching and consent added; no cutover until the second rehearsal, planned for 14 October 2025, links no account without consent. If it fails, the cutover moves to 12 January 2026, on a one-month option in the partner's and the payment provider's contracts |
+| Two programmes change Quillmere's ERP in September 2026 | The first joint month-end close cannot be explained | One calendar and one freeze list for both programmes; separate reconciliations for the Vantmoor ledger and the new order postings |
 | A store wave fails | A store cannot sell | Offline point-of-sale on the old profile kept for the wave's two weeks |
 | Bridges outlive the plan | Cost and fragility after the programme | Removal date per bridge, reviewed at every tranche end |
 | Vantmoor staff leave | Baseline knowledge lost | Acquired architects join the domain councils from month 3 |
@@ -213,6 +233,8 @@ One roadmap with three views (executive, portfolio, delivery) is published from 
 
 A tranche whose measure is not met stays open: the roadmap moves its dates instead of starting the next tranche early. The 41 exceptions opened for Vantmoor systems are each tied to the tranche in which the system is retired, and are reported with the roadmap [@acq-handbook-6-6].
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Appendix A.4 [@acq-handbook-a4] and Sections 6.6 [@acq-handbook-6-6] and 16.7 [@acq-handbook-16-7].
+- *Statement of Architecture Work*: the acceptance criteria of each tranche end.
+- *Gap Analysis*: the building blocks each work package closes.
+- *Migration Plan*: strategy, cutover and rollback per workload.

@@ -3,10 +3,10 @@ title: "Build order and stock, buy finance and merchandise planning"
 doc_type: "adr"
 adr_id: 3
 status: "accepted"
-date: "2025-09-19"
+date: "2025-06-30"
 decision_makers:
   - "Enterprise architecture board"
-  - "Chief financial officer"
+  - "Finance director"
 consulted:
   - "Programme design authority"
   - "Commerce and supply chain domain architects"
@@ -58,7 +58,7 @@ Chosen option: "Decide per slice: build order and stock, buy finance, procuremen
 - Good, because order and stock evolve at Quillmere's pace, and consumers are unaffected when the ERP goes.
 - Good, because each slice has its own cutover, rehearsals and rollback.
 - Bad, because Quillmere builds and runs two more products, with teams that must exist before the slice goes live.
-- Bad, because three products must reconcile with each other; the finance postings from orders become an interface that did not exist inside one ERP.
+- Bad, because three products must reconcile with each other; the finance postings from orders and store sales become an interface that did not exist inside one ERP.
 - Neutral, because the ERP runs until the last slice is migrated, so its cost falls slice by slice, not at once.
 
 ## Confirmation {#sec-confirmation}
@@ -67,7 +67,7 @@ Chosen option: "Decide per slice: build order and stock, buy finance, procuremen
 | :--- | :--- | :--- |
 | Direct interfaces to the ERP | Monthly, on the programme dashboard | 11 before the first slice migrates; 0 at switch-off |
 | Rehearsals per slice | Before each cutover | At least three, each with a signed reconciliation |
-| Finance configuration changes beyond the SaaS standard | Every design authority review | Each one justified and recorded |
+| Extensions beyond the finance SaaS standard | Every design authority review | None without a dispensation |
 
 : Confirmation of the decision {#tbl-confirmation}
 

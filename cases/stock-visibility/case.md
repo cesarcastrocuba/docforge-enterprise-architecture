@@ -43,7 +43,7 @@ merchandising and supply chain *(handbook 2.6)*.
   ways; the sourcing stage of the "Fulfil order" value stream receives correct stock
   data only 72% of the time *(handbook 10.8)*.
 - **Customers feel it.** 6.5% of online orders are cancelled for lack of stock, and a
-  ship-from-store order takes about 52 hours to leave the store *(handbook 9.6, 17.6)*.
+  ship-from-store order takes about 52 hours from placement to delivery *(handbook 9.6, 17.6)*.
 - **The ERP is running out of time.** It reaches end of support within four years, so
   anything built on its internal structures will have to be rebuilt *(handbook 10.8,
   17.6)*.
@@ -80,7 +80,7 @@ the ERP we are about to retire even more central?*
 | Promise from one view | Share of online orders promised from the single stock view | 0% | 80% by the end of year 2 *(handbook 7.6)* |
 | Fresh stock | Age of a store sale in the stock view | About 24 hours | 60 seconds *(handbook 10.8)* |
 | Fewer broken promises | Online orders cancelled for lack of stock | 6.5% | Below 3% *(assumed target; handbook 9.6 reports 2.1%)* |
-| Faster ship from store | Order to hand-over to carrier | About 52 hours | 24 hours *(handbook 9.6)* |
+| Faster ship from store | Order placement to delivery | About 52 hours | 24 hours *(handbook 9.6)* |
 | One capture rule set | Applications realizing Order Capture | 4 | 2 *(handbook 11.7)* |
 | Less ERP lock-in | New consumers that read stock from the ERP directly | All | None *(handbook 12.7)* |
 
@@ -100,7 +100,8 @@ storefront, which the vision moves to a later transition *(handbook 7.6)*.
 | Role | Interest | Decision rights |
 | --- | --- | --- |
 | Chief operating officer (sponsor) | Delivery reliability, stock availability, a funded first year | Approves the vision (A) |
-| Chief information officer | Technology cost per order, the ERP exit | Approves the ADR and the investment proposal (A) |
+| Chief information officer | Technology cost per order, the ERP exit | Approves the ADR with the design authority (A) |
+| Investment committee | Return on the epic, evidence before the full rollout | Approves the business case and releases the rollout (A) |
 | Supply chain director | Owns stock; store replenishment | Owns the stock data product (A) |
 | Head of e-commerce | Online sales, conversion | Consulted on the vision and the API (C) |
 | Store operations director | Store staff trust in stock figures | Consulted on the rollout (C) |
@@ -121,7 +122,7 @@ forecasting team; an API product with an owner, a contract and service levels.
 
 | Rank | Quality | Requirement |
 | --- | --- | --- |
-| 1 | Correctness | An online order is never promised from a location whose data is stale |
+| 1 | Correctness | An online order is promised only from stock data that is known to be current |
 | 2 | Freshness | A store sale reaches the stock view within 60 seconds |
 | 3 | Completeness | At least 99.5% of active product-location pairs are present |
 | 4 | Independence | The stock view survives the ERP's replacement without redesign |
@@ -147,7 +148,7 @@ Every assumption is listed in `assumptions.yaml`. Three shape the design most:
 - About 3.2 million active product-location pairs across 180 stores and three
   distribution centres.
 - Store sales and movements reach about 250 events a second at the Saturday peak.
-- The storefront and app read stock at up to 1,500 requests a second at peak.
+- The storefront and app read stock at up to 1,500 requests a second at peak; with order orchestration, the store systems and the partners, the API is tested at 2,500.
 
 Open questions:
 
@@ -208,16 +209,18 @@ Open questions:
 The handbook follows the case through its first two years:
 
 - **The first busy weekend.** A store's event publisher stalled for 40 minutes after a
-  network fault, and online orders were promised from stock already sold. A freshness
-  monitor per location was added, and the orchestration service now excludes a
-  location whose data is older than five minutes *(handbook 10.8)*.
+  network fault, and online orders were promised from stock already sold. The
+  monitor of the time watched the newest event of the whole product, which other
+  stores kept fresh *(assumed)*. A freshness monitor per location was added, and the
+  orchestration service now excludes a location whose data is older than five
+  minutes *(handbook 10.8)*. The age is measured on a heartbeat that every location
+  sends each minute, so a quiet or closed store does not look stale *(assumed)*.
 - **The minimum viable product.** In one region of 30 stores the single view reached
   70%, but cancellations fell less than expected because store staff kept their own
-  buffers. Cycle counting and store dashboards were added before full rollout
+  buffers. The benefits map had underestimated that change. Cycle counting and store
+  dashboards were added, paid from the epic's contingency, before full rollout
   *(handbook 17.6)*.
-- **The outcome.** Six months after full rollout, 84% of online orders were promised
-  from the single view; cancellations fell from 6.5% to 2.1%; ship from store fell
-  from about 52 to 24 hours *(handbook 10.8, 17.6)*.
+- **The outcome.** Six months after full rollout, 84% of online orders were promised from the single view; cancellations fell from 6.5% to 2.1% of all online orders; ship from store fell from about 52 to 24 hours *(handbook 10.8, 17.6)*. Ship-from-store orders alone had reached 2.1% and 24 hours by June 2025, three months after the rollout *(handbook 9.6; dates assumed)*.
 
 ## Principles the design is reviewed against
 
@@ -232,9 +235,9 @@ consumers depend on published products, not on another system's internals.
 | Context | Unified commerce and the systems and partners around it | Architecture vision |
 | Capability map | 12 level-1 capabilities and their children, coloured by maturity | Capability map, deck |
 | Data flow | Store events and ERP change data into the stock data product and out to its consumers | Data architecture |
-| Sequence | A storefront reading availability and the orchestration service reserving stock | Interface specification |
-| Value stream | Fulfil Order: five stages, stakeholders and enabling capabilities | Value stream, deck |
-| Units | Online orders promised from the single view, by quarter | Stakeholder deck |
+| Sequence | The orchestration service promising a basket while one store's data is stale | Interface specification |
+| Value stream | Fulfil Order: five stages, stakeholders and enabling capabilities | Value stream; with maturity in the capability map |
+| Units | Stores that promise from the single view, at three dates of the rollout | Stakeholder deck |
 
 This is an enterprise-level case: it works from strategy to capabilities, data
 ownership and API products, and hands the design of the services to the solution

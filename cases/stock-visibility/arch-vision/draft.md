@@ -35,11 +35,11 @@ document_control:
 
 Quillmere's board approved a three-year strategy that competes on delivery reliability and stock availability and builds only where the retailer differentiates [@stock-handbook-7-6]. Its first goal is to double online sales. The company cannot yet keep the promise that goal depends on: stock is mastered in the ERP and updated from stores once a day, three channels calculate available stock in three ways, and the sourcing stage of order fulfilment receives correct stock data only 72% of the time [@stock-handbook-10-8].
 
-The cost is visible to customers. 6.5% of online orders are cancelled because the stock promised was not there, and a ship-from-store order takes about 52 hours to leave the store [@stock-handbook-17-6]. Four applications capture orders, each with its own validation rules, and the sourcing logic that decides where an order is fulfilled sits inside an ERP that reaches end of support within four years [@stock-handbook-8-6].
+The cost is visible to customers. 6.5% of online orders are cancelled because the stock promised was not there, and a ship-from-store order takes about 52 hours from placement to delivery [@stock-handbook-17-6]. Four applications capture orders, each with its own validation rules, and the sourcing logic that decides where an order is fulfilled sits inside an ERP that reaches end of support within four years [@stock-handbook-8-6].
 
 Why now: the budget for the strategy's first year is decided in week 8, and whatever is funded now either reduces the company's dependence on the ERP or deepens it [@stock-handbook-7-6].
 
-**What "unified commerce" means in this vision.** One view of stock that every channel promises from; one orchestration of all orders, whatever channel captures them; and customer journeys that behave the same across store, web, app, call centre and marketplace. It does **not** mean one e-commerce platform for Quillmere and the company it is acquiring, a storefront replacement or a new ERP. The definition was added after the first review, in which "unified commerce" was read as a single platform with a much larger budget [@stock-handbook-7-6].
+**What "unified commerce" means in this vision.** One view of stock that every channel promises from; one orchestration of all orders, whatever channel captures them; and customer journeys that behave the same across store, web, app, call centre and marketplace. It does **not** mean one e-commerce platform for Quillmere and the company it is negotiating to buy, a storefront replacement or a new ERP. The definition was added after the first review, in which "unified commerce" was read as a single platform with a much larger budget [@stock-handbook-7-6].
 
 <!-- standards -->
 
@@ -66,7 +66,7 @@ The drivers behind them:
 
 **In scope:** order capture and order orchestration for every channel; the definition, ownership and publication of available stock; the APIs through which channels, marketplaces and partners read orders and stock; and the changes to store processes that ship from store and click and collect require.
 
-**Out of scope:** a storefront replacement, which moves to a later transition and is reconsidered against the checkout's evolution [@stock-handbook-7-6]; the replacement of the ERP, which has its own programme; the integration of the acquired retailer, which follows the acquisition roadmap; and pricing, assortment and loyalty, which are differentiating but not part of this programme.
+**Out of scope:** a storefront replacement, which moves to a later transition and is reconsidered against the checkout's evolution [@stock-handbook-7-6]; the replacement of the ERP, which has its own programme; the integration of the regional competitor whose acquisition is being negotiated, which gets its own roadmap if the deal is signed; and pricing, assortment and loyalty, which are differentiating but not part of this programme.
 
 # Stakeholders and Concerns {#sec-stakeholders_and_concerns}
 
@@ -96,7 +96,7 @@ Three of the ten enterprise principles shape this vision [@stock-handbook-a2]:
 
 # Baseline Architecture Summary {#sec-baseline_architecture}
 
-Four applications capture orders: the checkout, the store point of sale, a marketplace connector and a call-centre tool [@stock-handbook-8-6]. The checkout and the call-centre tool pass orders to the ERP, which decides sourcing and sends picking instructions to the warehouse management system or to stores; the marketplace connector bypasses that path. Stores send their stock movements to the ERP in a nightly file. The web shop, the store systems and the marketplace connector each compute available stock from a different copy, with their own buffers. Last-mile carriers receive orders by EDI, a nightly file or an API [@stock-handbook-12-7]. The baseline is simplified for the vision.
+Four applications capture orders: the checkout, the store point of sale, a marketplace connector and a call-centre tool [@stock-handbook-8-6]. The checkout and the call-centre tool pass orders to the ERP, which decides sourcing and sends picking instructions to the warehouse management system or to stores; the marketplace connector bypasses that path. Stores send their stock movements to the ERP in a nightly file. The web shop, the store systems and the marketplace connector each compute available stock from a different copy, with their own buffers. Last-mile carriers receive orders by EDI, a nightly file or an API [@stock-handbook-12-7].
 
 # Target Architecture Vision {#sec-target_vision}
 
@@ -133,8 +133,8 @@ The target runs on the retailer's primary cloud, Azure, in a West Europe region 
 | Step | When | What changes | Exit measure |
 | :--- | :--- | :--- | :--- |
 | 1 One view of stock | 2024 | Stock data product and Stock Availability API; the orchestration service promises from it in one region of 30 stores | 70% of the region's online orders promised from the single view |
-| 2 One orchestration | 2025 | Orchestration outside the ERP for every channel; rollout to all stores; marketplace orders through the Orders API | 80% of online orders promised from the single view; marketplace connector retired |
-| 3 One capture rule set | 2026 | Order capture consolidated from four applications to two; ship from store at every store | Two capture applications; ship from store in 24 hours |
+| 2 One orchestration | 2025 | Orchestration outside the ERP for every channel; rollout to all stores, with ship from store at every store; marketplace orders through the Orders API | 80% of online orders promised from the single view; ship from store in 24 hours; marketplace connector retired |
+| 3 One capture rule set | 2026 | Order capture consolidated from four applications to two | Two capture applications |
 
 : Transition steps {#tbl-vision-steps}
 
@@ -149,18 +149,18 @@ The target runs on the retailer's primary cloud, Azure, in a West Europe region 
 | Applications capturing orders | 4 | 2 | Application portfolio |
 | Technology cost per order | 2023 baseline | 20% lower by 2026 | Cost allocation per order, quarterly |
 
-The cancellation, lead-time and freshness baselines come from the value stream and data work [@stock-handbook-9-6] [@stock-handbook-10-8].
+The cancellation, lead-time and freshness baselines are the first measurements of the value stream and data work, taken from system timestamps in January 2024 [@stock-handbook-9-6] [@stock-handbook-10-8]. Lead time always runs from placement to delivery, so the figure includes the carrier's part.
 
 # Risks and Mitigations {#sec-risks}
 
 | Risk | Mitigation |
 | :--- | :--- |
 | "Unified commerce" is read as a single platform with a larger budget | Definition and out-of-scope list in the vision; the finance director reviews them before the budget meeting |
-| Store staff do not trust system stock and keep their own buffers | Store operations in the minimum viable product; cycle counting and store dashboards in the epic's scope |
-| A store's events stop and orders are promised from sold stock | Freshness monitored per location; a location with stale data is excluded from promising |
-| The ERP team is asked to extend the ERP for new consumers | The ADR forbids new direct consumers; change data capture is the only new read path |
+| Store staff do not trust system stock and keep their own buffers | Store operations take part in the minimum viable product, which shows whether staff give up their buffers |
+| Stock events arrive late and orders are promised from sold stock | A 60-second freshness objective in the data contract, monitored from the first day of the minimum viable product; the region runs for eight weeks before the rollout is released |
+| The ERP team is asked to extend the ERP for new consumers | A decision record, due in April 2024, forbids new direct consumers; change data capture is the only new read path |
 | The head of e-commerce wants the storefront replaced first | The storefront is in a later transition; the outcome analysis shows the constraint is orchestration and stock |
-| The acquisition draws the same teams away | The acquisition roadmap is planned with this one; identity and finance, not commerce, are on its critical path |
+| The acquisition under negotiation draws the same teams away | If the deal is signed, the executive team decides again which of the first year's three items keeps its people before anyone moves |
 
 # Transition and Investment {#sec-transition}
 

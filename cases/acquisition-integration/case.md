@@ -78,11 +78,11 @@ businesses, what is stable at each step, and how do we know a step is done?*
 
 **In scope:** the 46 Vantmoor applications and their hosting, its 40 stores, its
 customers, products and suppliers, and every Quillmere change needed to absorb them;
-the Statement of Architecture Work, the roadmap, the migration plan and the executive
-deck.
+the Statement of Architecture Work, the operating model, the gap analysis, the roadmap,
+the migration plan and the executive deck.
 
 **Out of scope:** the carve-out of the wholesale unit a year later; the replacement
-of Quillmere's own ERP and the exit of its data centre, which have their own case.
+of Quillmere's own ERP and the exit of its data centre, which have their own case. The two programmes share one calendar for September 2026.
 
 ## 7. Stakeholders
 
@@ -91,7 +91,7 @@ of Quillmere's own ERP and the exit of its data centre, which have their own cas
 | Chief operating officer (senior responsible owner) | Synergies on time; trading uninterrupted | Approves the plan and each tranche end (A) |
 | Integration programme director | A plan that can be delivered | Runs the programme; owns the tranches (R) |
 | Chief architect | A target that follows the strategy | Leads the architecture work; chairs the integration design authority (R) |
-| Chief financial officer | Consolidated reporting; the deal's budget | Approves finance consolidation (A) |
+| Finance director | Consolidated reporting; the deal's budget | Approves finance consolidation (A) |
 | Chief risk officer | Resilience from Day 1 | Accepts the acquired services on the resilience map (A) |
 | Vantmoor managing director | Stores and staff through the change | Consulted on every store wave (C) |
 | Domain architects and councils | Their domain's target | Write the gap matrices (R) |
@@ -120,13 +120,15 @@ system-of-record rules, rehearsed rollback and a decommissioning plan *(handbook
 
 ## 9. Constraints
 
-- The integration budget is fixed: EUR 34 million over 24 months *(assumed)*.
+- The integration budget is fixed: EUR 34 million over 24 months, split by tranche in
+  the roadmap *(assumed)*.
 - No customer-facing change in the peak freeze, from mid-November to early January
   *(handbook 16.7; dates assumed)*.
 - Store migrations go in waves of 8, none in the peak freeze *(handbook 16.7)*.
 - Vantmoor's supplier portal stays *(handbook A.4)*.
-- Quillmere's ERP stays until its own replacement; the acquired ERP's functions move
-  onto it *(handbook 19.3)*.
+- Quillmere's ERP stays in use until its own replacement ends. The acquired ERP's ledger
+  and purchasing move onto it; its orders and stock go to the group's order and stock
+  services, which leave that ERP in September 2026 *(assumed)*.
 
 ## 10. Assumptions and open questions
 
@@ -190,13 +192,18 @@ Open questions:
 - **Shared email addresses.** The first rehearsal of the customer account migration
   found that 11% of Vantmoor's accounts shared an email address with a Quillmere
   account. Merging them automatically would have shown one customer's order history
-  to another. The cutover moved four weeks, a matching and consent process was added
+  to another. The cutover moved four weeks, to 3 November 2025 *(date assumed)*, a matching and consent process was added
   and the rollback was re-tested before the second rehearsal succeeded *(handbook
   16.7)*.
 - **The outcome.** All three tranches finished in 24 months, tranche 2 four weeks
-  late. The acquired webshop and ERP were switched off, 37 of the 41 acquisition
+  late: the webshop was switched off on 30 January 2026, and the tranche was accepted
+  on 27 February, when the partner's infrastructure had been removed *(dates
+  assumed)*. The acquired webshop and ERP were switched off, 37 of the 41 acquisition
   exceptions were closed and the other four re-dated with owners, and the bridges
   fell from nine to one *(handbook A.4)*.
+- **The documents.** Of Vantmoor's 412 legacy documents, 96 became model elements in
+  the repository, 140 were attached as references and 176 were archived *(handbook
+  3.7)*.
 - **A year later.** The wholesale unit was sold under a nine-month transition service
   agreement covering order processing and finance *(handbook 19.3)*.
 
@@ -225,7 +232,7 @@ exceptions were opened for Vantmoor systems *(handbook 6.6)*.
 | Product data | Quillmere's PIM | Migration plan |
 | Customer identity | Quillmere's customer identity service, with matching and consent | Migration plan |
 | Supplier collaboration | Vantmoor's portal, relocated into Quillmere's Azure landing zone | Migration plan |
-| Finance | Quillmere's ERP and its chart of accounts | Roadmap |
+| Finance and purchasing | Quillmere's ERP and its chart of accounts | Roadmap |
 | Workforce identity | One directory, Vantmoor's forest federated then retired | Migration plan |
 
 ## Provenance

@@ -29,7 +29,7 @@ document_control:
     - version: "1.1.0"
       date: "2024-10-18"
       author: "Enterprise architecture team"
-      changes: "Waves with decommissioning owners; funding rules approved by the executive team; lesson from the promotions tool switch-off"
+      changes: "Waves with decommissioning owners; funding rules approved by the executive team; lesson from the pilot switch-off of the promotions tool"
 ---
 
 # Purpose and Scope {#sec-purpose_and_scope}
@@ -55,9 +55,11 @@ The method follows the Gartner TIME model. Each application is scored from 1 to 
 
 **Business value** is judged against the capability the application realizes in the capability map: how important the capability is to the strategy, how many users depend on it, and whether another application already does the same. **Technical fit** is judged against the target: supported technology for the next three years, ability to move out of the data centre, integration through published APIs and events, and security posture [@port-handbook-11-7].
 
-Owners scored their applications; architects calibrated the scores in one session per domain, then across domains, so that a 4 in commerce means what a 4 in finance means. Annual cost is full cost: hosting, licences, support contracts and the engineering time spent keeping the application running, allocated by the cost model [@port-handbook-11-7]. Dispositions were then adjusted for contract dates and strategic importance; where an adjustment was made, the reason is recorded below.
+Owners scored their applications; architects calibrated the scores in one session per domain, then across domains, so that a 4 in commerce means what a 4 in finance means. Annual cost is full cost: hosting, licences, support contracts and the engineering time spent keeping the application running, allocated by the cost model [@port-handbook-11-7]. Each disposition was then checked against contract dates and strategic importance. In this estate the check changed dates and no decision: all 37 follow the rule, and the contract dates that matter are in the rationale below.
 
 # Application Catalog {#sec-catalog}
+
+Scores, users and costs are those of the June 2024 assessment; the lifecycle column is the state in October 2024.
 
 <!-- portfolio-catalog -->
 
@@ -69,24 +71,35 @@ Owners scored their applications; architects calibrated the scores in one sessio
 
 <!-- portfolio-cost -->
 
-Invest applications take about half of the estate's EUR 13.0 million run cost; migrate applications take about 37%, which is where most of the change effort of the next three years goes. Eliminate applications cost about EUR 1.0 million a year, the saving the first two waves can confirm [@port-assumptions].
+Invest applications take about half of the estate's EUR 13.0 million run cost; migrate applications take about 37%, which is where most of the change effort of the next three years goes. Eliminate applications cost about EUR 1.02 million a year, 8% of the estate; that is the most the pilot and the first two waves can save here before the cost of their replacements [@port-assumptions].
 
 # Score Rationale {#sec-score_rationale}
 
-The scores behind every decision other than Invest, with the reason the portfolio forum accepted:
+The scores behind the 21 decisions other than Invest, with the reason the portfolio forum accepted. Each migrate application has a target quarter, so that "migrate" cannot turn into "tolerate" by delay [@port-assumptions]:
 
 | Application | Value | Fit | Why | Decision |
 | :--- | ---: | ---: | :--- | :--- |
-| Marketplace Connector | 2 | 1 | Captures orders outside orchestration; replaced by the Orders and Stock Availability APIs | Eliminate |
-| Call-Centre Order Tool | 2 | 2 | Its own validation rules; agents will place orders through the checkout's APIs | Eliminate |
-| Legacy Promotions Tool | 2 | 1 | Superseded by the promotion engine; kept alive by habit | Eliminate |
-| File Transfer Hub | 2 | 1 | Unsupported operating system; carries files that APIs and events replace | Eliminate |
-| Web Shop | 4 | 2 | High value, but an end-of-life platform; its replacement waits for a later transition | Migrate |
-| Store Stock System | 4 | 2 | Reports stock once a day; must publish events to the stock data product | Migrate |
-| Merchandise Planning Suite | 4 | 2 | On-premises, version near end of support; moves to its SaaS edition with the ERP | Migrate |
-| Data Warehouse | 3 | 2 | Replaced by the cloud lakehouse over two years | Migrate |
+| Marketplace Connector | 2 | 1 | Captures orders outside orchestration; replaced by the Orders and Stock Availability APIs | Eliminate, wave 2 |
+| Call-Centre Order Tool | 2 | 2 | Its own validation rules; agents will place orders through the checkout's APIs | Eliminate, wave 2 |
+| Legacy Promotions Tool | 2 | 1 | Superseded by the promotion engine; 12 users had not moved | Eliminate, pilot |
+| Order Status Notifier | 2 | 2 | Sends the same messages as the customer message service, from its own templates | Eliminate, wave 1 |
+| Reporting Tool B | 2 | 2 | Same reports as Reporting Tool A for a third of the users; licence renewal in June 2025 | Eliminate, wave 1 |
+| Legacy Store Dashboard | 2 | 2 | 19 users; its figures are in Reporting Tool A | Eliminate, wave 1 |
+| File Transfer Hub | 2 | 1 | Unsupported operating system; carries files that APIs and events replace | Eliminate, wave 2 |
+| Web Shop | 4 | 2 | High value on an end-of-life platform; the storefront replacement waits for a later transition | Migrate, 2027 Q2 |
+| Store Stock System | 4 | 2 | Reports stock once a day; publishes events to the stock data product in the first region since September 2024 and in every store by 2025 Q1, then moves to the store edge platform | Migrate, 2026 Q4 |
+| Merchandise Planning Suite | 4 | 2 | On-premises, version near end of support; moves to a SaaS product with the ERP's planning slice | Migrate, 2027 Q2 |
+| Data Warehouse | 3 | 2 | Appliance in the data centre, near capacity; replaced by the cloud lakehouse over two years | Migrate, 2026 Q4 |
+| Forecasting Tool | 4 | 2 | Reads a nightly ERP extract; moves to daily snapshots of the stock data product on the data platform | Migrate, 2025 Q4 |
+| CRM | 3 | 2 | Two major versions behind, with customizations that block the upgrade; moves to the vendor's SaaS edition | Migrate, 2026 Q2 |
+| Loyalty Platform | 3 | 2 | Holds a second customer record; its accounts move to the customer identity service first | Migrate, 2026 Q3 |
+| Delivery Slot Booking | 3 | 2 | One instance in the data centre and files to carriers; rebuilt on the paved road with the Shipments API | Migrate, 2025 Q4 |
+| Supplier Portal | 3 | 2 | Suppliers still send invoices by e-mail; the portal of the company being acquired is better and becomes the group's | Migrate, 2025 Q4 |
+| Gift Card System | 2 | 3 | Stable and cheap to run; the payment service could absorb it when its contract ends in 2027 | Tolerate |
+| Click-and-Collect Lockers | 2 | 3 | Few stores use it; hosted by its supplier | Tolerate |
+| Space Planning Tool | 2 | 3 | 25 users, stable, cheap; no reason to spend on it either way | Tolerate |
+| Reporting Tool A | 2 | 3 | Takes over the users of two other tools; reviewed again when the lakehouse is live | Tolerate |
 | Enterprise Service Bus | 2 | 3 | Works, but no new integrations; contained while the integration platforms take over | Tolerate |
-| Space Planning Tool | 2 | 3 | Few users, stable, cheap; no reason to spend on it either way | Tolerate |
 
 : Rationale for decisions other than Invest {#tbl-score-rationale}
 
@@ -125,22 +138,23 @@ In the target the retiring box is gone and every channel captures orders through
 
 # Recommendations {#sec-recommendations}
 
-Remove whole applications in waves, protect the invest applications, and keep the savings with two funding rules. The recommendations follow from three analyses, the waves below and the rules the executive team approved.
+Remove whole applications in waves, protect the invest applications, and keep the savings with three funding rules. The recommendations follow from three analyses, the waves below and the rules the executive team approved.
 
 ## Opportunities {#sec-opportunities}
 
 Three analyses turned scores into changes [@port-handbook-11-7]:
 
-- **Redundancy.** Across the portfolio, 11 capabilities are supported by three or more applications. In this estate: Order Capture (four applications), Performance Management (three reporting tools) and Customer Communication (the message service, the order status notifier and the campaign platform).
+- **Redundancy.** Across the portfolio, 11 capabilities are supported by three or more applications. In this estate: Order Capture (four applications), Performance Management (three reporting tools) and Customer Communication (the message service, the order status notifier and the campaign platform, which belongs to the marketing estate and is assessed there).
 - **Low use.** Nine applications in the portfolio have fewer than 20 active users; here the legacy promotions tool and the legacy store dashboard.
 - **Technology risk.** 19 applications run on technology that reaches end of support within three years; here the web shop, the merchandise planning suite and the file transfer hub.
 
 ## Funding rules {#sec-funding_rules}
 
-The executive team approved two rules with this plan [@port-handbook-11-7]:
+The executive team approved three rules on 15 October 2024. The first two come with the plan [@port-handbook-11-7]; the third closes the way back in, because an estate that only removes applications fills up again with new ones [@port-assumptions]:
 
 1. **Eliminate applications receive no new features**, only safety and compliance fixes.
 2. **Each wave's run savings are confirmed by finance** before they are reported.
+3. **Retire before you add.** A proposal for a new application names the applications it replaces, or explains why none can be.
 
 Finance's proposal of a uniform 10% cut in every application's budget was rejected: it would have degraded invest applications as much as eliminate ones, removed no application, and the cost would have returned. A single replacement programme for all order applications was rejected too, as too risky alongside the ERP replacement [@port-handbook-11-7].
 
@@ -150,10 +164,11 @@ Finance's proposal of a uniform 10% cut in every application's budget was reject
 | :--- | :--- |
 | An unregistered interface breaks when an application is switched off | Interfaces harvested from servers and file transfers before every switch-off; a listening period with the old interface logged |
 | Owners keep requesting features for eliminate applications | Funding rule 1; the portfolio forum rejects such requests by default |
+| New applications grow faster than old ones leave | Funding rule 3, checked when a business case is submitted; the number of applications is reported every quarter |
 | Savings are claimed before infrastructure is removed | A wave closes only with infrastructure removed and finance's confirmation |
 | Migrate applications become tolerate by delay | Each migrate application has a target date in the roadmap and is reviewed quarterly |
 
-When the legacy promotions tool was switched off in wave 1, a weekly price file to the marketplace connector stopped, and marketplace prices were not updated for a week. The interface had never been registered, because it was a file transfer set up years earlier. The file was restored from the pricing application, and file transfers were added to interface harvesting [@port-handbook-11-7].
+The first risk has already happened once. The legacy promotions tool was switched off in September 2024 as the pilot of wave 1. A weekly price file to the marketplace connector stopped, and marketplace prices were not updated for a week. The interface had never been registered, because it was a file transfer set up years earlier. The file was restored from the pricing application, and file transfers were added to interface harvesting [@port-handbook-11-7].
 
 # Roadmap Link {#sec-roadmap_link}
 
@@ -161,11 +176,14 @@ Changes are grouped into three waves aligned with the transition architectures o
 
 | Wave | When | Applications removed or replaced | Depends on | Decommissioning owner |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | 2024 Q4 to 2025 Q2 | Legacy promotions tool, order status notifier, legacy store dashboard, Reporting Tool B | Message service and Reporting Tool A take over their users | Each application's owner |
+| Pilot | September 2024, done | Legacy promotions tool | Promotion engine | Commercial domain owner |
+| 1 | 2024 Q4 to 2025 Q2 | Order status notifier, legacy store dashboard, Reporting Tool B | Message service and Reporting Tool A take over their users | Each application's owner |
 | 2 | 2025 Q2 to 2025 Q4 | Marketplace connector, call-centre order tool, file transfer hub | Orders API and order orchestration live for every channel | Head of e-commerce |
-| 3 | 2026 | Data warehouse, merchandise planning suite on-premises, store stock system in its current form | Lakehouse; ERP slice 2; stock events from stores | Chief information officer |
+| 3 | 2026 to 2027 Q2 | Data warehouse, store stock system in its current form, merchandise planning suite on-premises, web shop | Lakehouse; store edge platform; the planning slice of the ERP replacement; the storefront decision of the vision's later transition | Chief information officer |
 
 : Waves of the order-to-delivery estate {#tbl-waves}
+
+The other five migrate applications (CRM, loyalty, forecasting, delivery slots, supplier portal) move in their own quarter with their domain, outside the waves, because each depends on one product team only.
 
 A wave closes when the application is switched off **with its infrastructure removed**, and finance confirms the run saving; a switched-off application whose servers still run does not count.
 

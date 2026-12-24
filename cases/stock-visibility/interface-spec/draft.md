@@ -3,7 +3,7 @@ title: "STOCK-AVAILABILITY-v1: Stock Availability API Product"
 subtitle: "Interface control document for reading available stock by product, location and channel"
 doc_type: "interface-spec"
 interface_id: "STOCK-AVAILABILITY-v1"
-version: "1.2.0"
+version: "1.3.0"
 provider: "Stock data product team (Supply Chain domain)"
 consumers:
   - "Order orchestration service"
@@ -15,11 +15,11 @@ contract: "contracts/stock-availability.yaml"
 sla:
   availability: "99.9% per month (illustrative)"
   latency_p95_ms: 150
-  throughput: "1,500 requests per second at peak"
+  throughput: "2,500 requests per second at peak, all consumers"
 language: "en"
-date: "2025-01-24"
+date: "2025-03-28"
 document_control:
-  version: "1.2.0"
+  version: "1.3.0"
   status: "Approved"
   owner: "Stock data product owner"
   reviewers:
@@ -40,7 +40,11 @@ document_control:
     - version: "1.2.0"
       date: "2025-01-24"
       author: "Stock data product team"
-      changes: "STALE status and data age per location; rule version in every response"
+      changes: "STALE status and data age per location, measured on heartbeats; rule version in every response"
+    - version: "1.3.0"
+      date: "2025-03-28"
+      author: "Stock data product team"
+      changes: "Optional closing time per store, after orders were sourced to stores that had just closed"
 ---
 
 # Overview and Parties {#sec-overview}
@@ -52,19 +56,19 @@ This document is the interface control document between the provider and its con
 - **Provider:** the stock data product team; the product owner is accountable for the contract, the supply chain director for the data.
 - **Consumers:** registered by name in the API catalogue. Order orchestration is the critical consumer; its availability objective sets this product's.
 - **Contract:** the OpenAPI specification at `contracts/stock-availability.yaml`.
-- **Version:** 1.2.0, following Semantic Versioning 2.0.0.
+- **Version:** 1.3.0, following Semantic Versioning 2.0.0.
 
 <!-- standards -->
 
 ## Scope and purpose {#sec-scope}
 
-The interface answers one question: how many units of a product can be promised now at a location, for a given channel. It does not reserve stock: reservations belong to order orchestration in the Commerce domain. It does not expose movements, the stock ledger or the quantities hidden by a channel rule.
+The interface answers one question: how many units of a product can be promised now at a location, for a given channel. It does not reserve stock: order orchestration in the Commerce domain owns reservations, and the figures returned here already have them subtracted. It does not expose movements, the stock ledger or the quantities hidden by a channel rule.
 
 The API is designed in the language of the information model, not of the systems behind it. Product and location identifiers are the enterprise identifiers; no ERP code, warehouse bin or store system key appears in it, so that consumers are untouched when the ERP is replaced [@stock-handbook-12-3].
 
 # Interaction Diagram {#sec-interaction}
 
-@fig-promise shows the order orchestration service promising a ship-from-store basket. One store's data is older than five minutes, so the API returns it as STALE and orchestration sources from another location [@stock-assumptions].
+@fig-promise shows the order orchestration service promising a ship-from-store basket. Its sourcing rules first choose the candidate stores near the customer, 20 at most, and only those are queried. One store's data is older than five minutes, so the API returns it as STALE and orchestration sources from another location [@stock-assumptions].
 
 ```diagram
 type: sequence
@@ -94,14 +98,19 @@ The table is generated from the OpenAPI contract named in the front matter.
 `GET /products/{product_id}/availability?channel=click-and-collect` returns, for each location of the channel or for up to 20 named ones, the units available under the channel's rule, a status and the age of the location's data. The storefront calls it on product pages; store systems call it for click and collect.
 
 ```json
-{ "product_id": "P-104233", "channel": "click-and-collect", "rule_version": "cc-7",
-  "locations": [ { "location_id": "S-0412", "available": 6, "status": "AVAILABLE", "data_age_seconds": 21 },
-                 { "location_id": "S-0102", "available": 3, "status": "STALE", "data_age_seconds": 412 } ] }
+{ "product_id": "P-104233", "channel": "click-and-collect",
+  "rule_version": "cc-7",
+  "locations": [
+    { "location_id": "S-0412", "available": 6,
+      "status": "AVAILABLE", "data_age_seconds": 21,
+      "closes_at": "2025-03-28T20:00:00+01:00" },
+    { "location_id": "S-0102", "available": 3,
+      "status": "STALE", "data_age_seconds": 412 } ] }
 ```
 
 ## Query availability for a basket {#sec-op-query}
 
-`POST /availability-queries` returns availability for up to 50 products at up to 20 locations in one call. Order orchestration uses it to promise and source a whole basket; marketplaces use it to refresh their listings.
+`POST /availability-queries` returns availability for up to 50 products at up to 20 locations in one call. Order orchestration uses it to promise and source a whole basket; marketplaces use it to refresh their listings. The caller must name the locations: a query over all 180 stores is refused with 422, because no basket is sourced from 180 stores and the answer would miss the latency objective. Both operations only read, so they are idempotent and a consumer may repeat them after a timeout; `POST` is used here because the query does not fit a URL.
 
 # Data Model {#sec-data_model}
 
@@ -112,12 +121,13 @@ The table is generated from the OpenAPI contract named in the front matter.
 | `channel` | string | `web-delivery`, `click-and-collect`, `ship-from-store`, `marketplace` or `store` |
 | `available` | integer | Units that can be promised now under the channel's rule; never negative |
 | `status` | string | `AVAILABLE`, `OUT_OF_STOCK` or `STALE` |
-| `data_age_seconds` | integer | Age of the newest event from the location |
+| `data_age_seconds` | integer | Age of the newest complete heartbeat from the location |
+| `closes_at` | string or null | Optional. The store's next closing time; null while it is closed, absent for a distribution centre |
 | `rule_version` | string | Version of the channel stock rule applied |
 
 : Response fields {#tbl-stock-fields}
 
-A consumer must treat `STALE` as not promisable, whatever `available` says; the figure is returned for diagnosis only. A consumer must ignore fields it does not know, and treat an unknown `status` as `STALE`.
+A consumer must treat `STALE` as not promisable, whatever `available` says; the figure is returned for diagnosis only. Every location sends a heartbeat each 60 seconds with the sequence number of its last movement, so a closed store reports a low age and a stalled publisher becomes `STALE` after 300 seconds; a fresh answer is therefore no proof that the store is open. For that the consumer reads `closes_at`. The opening hours stay mastered in the store system and the data product publishes them; what to do with a store about to close is the consumer's rule, and order orchestration leaves out a store within an hour of closing [@stock-handbook-9-6] [@stock-assumptions]. A consumer must ignore fields it does not know, and treat an unknown `status` as `STALE`.
 
 # Errors {#sec-errors}
 
@@ -125,8 +135,10 @@ Errors are returned as RFC 9457 problem details (`application/problem+json`).
 
 | Status | Meaning | Consumer action |
 | :--- | :--- | :--- |
+| 401 | No valid access token | Obtain a new token; alert when it repeats |
+| 403 | The client lacks the scope or is not registered for the channel | Do not retry; ask the product owner for access |
 | 404 | The product is not in the PIM or not sold in the channel | Do not show availability; do not retry |
-| 422 | The request failed validation, for example more than 50 products | Fix the request |
+| 422 | The request failed validation, for example more than 50 products or no location in a basket query | Fix the request |
 | 429 | The client's rate limit is reached | Wait for `Retry-After` |
 | 503 or timeout | The product cannot answer now | Orchestration: hold the order for retry, never promise from a cache older than five minutes; storefront: show "check availability in store" |
 
@@ -147,9 +159,9 @@ The handbook requires availability matching the orchestration service, and fresh
 | :--- | :--- | :--- |
 | Availability | 99.9% per month | Gateway success rate, per consumer |
 | Latency | p95 150 ms for a product, 400 ms for a 50-product query | Gateway histogram per operation |
-| Throughput | 1,500 requests per second at peak | Load test before each peak season |
+| Throughput | 2,500 requests per second at peak, the sum of all quotas; the storefront and app are expected to need 1,500 | Load test before each peak season |
 | Freshness | A store sale changes `available` within 60 seconds | Data product freshness monitor |
-| Rate limit | Storefront 1,000/s; orchestration 400/s; each partner 20/s | Gateway quota reports |
+| Rate limit | Storefront and app 1,800/s; orchestration 400/s; store systems 100/s; each partner 20/s, for up to ten partners | Gateway quota reports |
 
 : Service levels {#tbl-stock-sla}
 
@@ -171,4 +183,5 @@ The major version is in the path (`/stock/v1`). Adding an optional field, a chan
 | :--- | :--- | :--- |
 | 1.0.0 | 2024-06-14 | Product availability by location for the minimum viable product region |
 | 1.1.0 | 2024-10-04 | Batch query for basket promising; marketplace channel |
-| 1.2.0 | 2025-01-24 | STALE status and data age per location, after the first busy weekend; rule version in every response |
+| 1.2.0 | 2025-01-24 | STALE status and data age per location, measured on heartbeats, after the first busy weekend; rule version in every response |
+| 1.3.0 | 2025-03-28 | Optional field `closes_at` per store, after the first week of ship from store in every store |

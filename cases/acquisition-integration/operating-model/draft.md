@@ -20,7 +20,7 @@ document_control:
   reviewers:
     - "Chief architect"
     - "Managing director, Vantmoor Stores"
-    - "Head of stores"
+    - "Store operations director"
   approvers:
     - "Integration programme board"
   history:
@@ -39,6 +39,8 @@ Quillmere Retail Group competes on delivery reliability and stock availability [
 # Operating Model Type {#sec-type}
 
 Vantmoor's customers should be able to order from the group's stock and collect or return in either brand's stores, so its data must be integrated with the group's. Its stores keep local opening hours and a local assortment, which the eleventh enterprise principle protects, so its store processes need not be standardized. High integration with low standardization is coordination.
+
+Two other models were considered. **Unification**, one set of processes for both brands, would save the most in store operations, but Vantmoor's local range is the reason its customers stay, and it would end. **Replication**, group processes in every store with separate customers and stock, would leave the order promise of the strategy out of reach for Vantmoor's customers.
 
 <!-- operating-model-type -->
 
@@ -60,6 +62,26 @@ By the end of tranche 3, Vantmoor customers have one identity and order on the g
 
 The changes follow the tranches: identity, finance and reporting first, then customers and products, then stores, HR and the ERP [@acq-handbook-16-7]. Information comes before organisation, because the teams cannot be merged until they share the same data.
 
+| Tranche end | What Vantmoor's people do differently | Shown by |
+| :--- | :--- | :--- |
+| 1, April 2025 | Sign in with a group identity; report on the group chart of accounts | One consolidated monthly report |
+| 2, January 2026 | Buyers maintain products in the group catalogue; customer service answers online orders from the group's order screen | One webshop; Vantmoor's buyers approve their own local range |
+| 3, October 2026 | Stores use the group tills and pick online orders; finance and IT staff work in group teams | 40 stores on the standard profile; no Vantmoor-only system left in stores or finance |
+
+: What changes for Vantmoor's people {#tbl-people-changes}
+
 # Governance {#sec-governance}
 
 The chief operating officer owns the operating model; the integration programme board reviews it at each tranche end, and the enterprise architecture board reviews Vantmoor's exceptions against it.
+
+| Decision | Decided by | Vantmoor's say |
+| :--- | :--- | :--- |
+| Local range within the group catalogue | Vantmoor's buyers | Decides |
+| Opening hours and store staffing | Vantmoor's regional store manager | Decides |
+| Prices and promotions | Commercial director | Consulted; a regional price list is possible |
+| Tills, returns rules, stock counting | Store operations director | Consulted |
+| Customer data and consent | Data protection officer | Informed |
+
+: Decision rights after integration {#tbl-decision-rights}
+
+The model is under strain when local exceptions grow. If more than one in ten of the group's standard store processes has a Vantmoor exception at a tranche end, the board decides whether to change the standard or end the exceptions [@acq-assumptions].

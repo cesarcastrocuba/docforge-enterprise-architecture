@@ -39,13 +39,36 @@ Kicker: What discovery found
 - 21 elevated, 24 minimal [@gai-handbook, Section 22.6]
 
 ## Governance
-- Board chaired by the chief risk officer
+- Chaired by the chief risk officer
 - Management system aligned with ISO/IEC 42001 [@gai-handbook, Section 22.6]
 
 Source: [@gai-handbook, Section 22.6]
 
 Note:
 The two high-risk systems are HR features in purchased suites, where we are the deployer. The customer assistant is elevated: customer-facing with transparency obligations, but it does not decide on access to services.
+
+---
+
+<!-- layout: cards -->
+Kicker: What the law asks
+# We meet the AI Act's duty for the assistant; the HR systems have until 2027
+
+## The assistant
+- Must say that it is an AI system
+- In force since August 2026; done since launch [@gai-ai-omnibus]
+
+## Two HR systems
+- High-risk; we are the deployer
+- Rules moved to 2 December 2027 [@gai-ai-omnibus]
+
+## What we do
+- HR owners keep the original plan
+- New actions of the assistant are tiered again first
+
+Source: [@gai-ai-omnibus]
+
+Note:
+The duty to tell people that they talk to an AI system is Article 50 of the AI Act, Regulation (EU) 2024/1689 [@gai-ai-omnibus]. The amending regulation of July 2026 moved the obligations for high-risk uses in employment to 2 December 2027 [@gai-ai-omnibus]. The two HR systems have more time, and their owners keep the original plan. The same regulation changed Article 4 on AI literacy: providers and deployers must now take measures that support their staff's literacy, and need not guarantee a level [@gai-ai-omnibus]. We keep our training programme as it is.
 
 ---
 
@@ -109,17 +132,18 @@ Kicker: What went wrong
 - Quoted to some customers
 
 ## Why
-- Its documents were still indexed
 - Not retired with its webshop
+- The index trusted the folder it sat in
 
 ## What changed
 - Index takes only the policy set
-- Customers honoured the longer period
+- A weekly test plants a wrong document
+- The longer period was honoured
 
 Source: [@gai-handbook, Section 22.6]
 
 Note:
-Monitoring caught it two weeks after launch. The lesson goes beyond AI: a retired system's knowledge content is part of its retirement.
+Monitoring caught it two weeks after launch, later than we expected: earlier samples had passed because reviewers compared answers with the document cited, not with the current policy. The lesson goes beyond AI: a retired system's knowledge content is part of its retirement.
 
 ---
 
@@ -131,24 +155,24 @@ The next domain on the same platform
 
 <!-- layout: cards -->
 Kicker: Decisions for today
-# Reuse the platform for the next domain
+# Fund the next domain and keep refunds with agents
 
 ## Next domain
-- Product content
-- Same gateway and evaluation
+- Fund the product content experiment
+- Same gateway, evaluation and stop criteria
 
 ## Refunds
-- Autonomous approval stays deferred
-- Until evaluation shows accuracy
+- Approval stays with agents
+- Reviewed when evaluation shows reliable accuracy
 
 ## Funding
-- Platform as a product
-- Model cost per conversation
+- Keep the platform on the central budget
+- Domains pay for their model use
 
 Source: [@gai-handbook, Section 22.6]
 
 ---
 
 <!-- layout: closing -->
-# Governed once, built once, measured
-Next: product content on the AI platform
+# Three decisions: next domain, refunds and funding
+If approved, the product content experiment starts on the same platform

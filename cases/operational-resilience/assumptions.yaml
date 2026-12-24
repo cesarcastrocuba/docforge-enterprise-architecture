@@ -8,7 +8,7 @@ assumptions:
     why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
     status: proposed
   - id: regulation-calendar
-    value: "the operational resilience regulation applies from 1 January 2026; services and tolerances agreed by the board in June 2024; tabletop exercises from November 2024 to March 2025, the ransomware tabletop on 20 February 2025; vulnerabilities to be remediated by June 2026"
+    value: "the operational resilience regulation applies from 1 January 2026; services and tolerances agreed by the board in June 2024; tabletop exercises from November 2024 to March 2025, the ransomware tabletop on 20 February 2025; last vulnerabilities to be remediated by 30 September 2026 (offline replenishment) and 31 December 2026 (loss of the main distribution centre)"
     used_in: [case, bcdr, risk-register, deck]
     why: "The handbook says the regulation applied within two years and gives eighteen months for seven remediations, without dates."
     status: proposed
@@ -22,8 +22,28 @@ assumptions:
     used_in: [case, bcdr, risk-register, deck]
     why: "The handbook names three of the nine (single data centre dependency of seven applications, no second payment provider, store systems without offline replenishment) and the backup administration finding; the others are typical of the scenarios it lists."
     status: proposed
+  - id: click-and-collect-gap
+    value: "click and collect also needs the store systems (recovery objective 12 hours against its tolerance of 8 hours); found in the register review of January 2026; store servers are backed up each night, so their data can be a day old; workaround of printed collection lists for parcels already in the store; closed when stores read collections from the order services, by 30 June 2026"
+    used_in: [case, bcdr, risk-register, deck]
+    why: "Follows from the handbook's scenario of ransomware on store systems and the tolerances assumed here; the handbook does not report it."
+    status: proposed
+  - id: erp-dependency
+    value: "the legacy ERP as a shared dependency: recovery objectives 10 hours and 1 hour, a standby copy at the colocated secondary site fed by database logs every 15 minutes, brought into service in 8 h 30 min on 17 September 2025; a stock feed from the warehouse management system by 29 May 2026; the recovery point of store replenishment relaxed from 1 to 24 hours in January 2026"
+    used_in: [case, bcdr, risk-register, deck]
+    why: "The handbook keeps the ERP in the data centre until its last slice and does not discuss its recovery; the stock data product receives its stock changes through the stock interface."
+    status: proposed
+  - id: malware-scan
+    value: "malware scan of restore points at 70% of store servers in June 2025 and at all 180 Quillmere stores on 24 October 2025"
+    used_in: [threat-model, risk-register]
+    why: "The handbook does not describe the scan."
+    status: proposed
+  - id: ship-from-store-capacity
+    value: "stores can pick about 30% of the main distribution centre's peak online volume"
+    used_in: [bcdr, risk-register]
+    why: "The handbook leaves the loss of the main distribution centre open although ship from store is live; limited capacity explains both."
+    status: proposed
   - id: test-results
-    value: "test dates and measured results: store systems restore from isolated backups on 18 June 2025 in 9 h 40 min against a 12-hour objective; online ordering failover on 12 November 2025 in 2 h 50 min against the 4-hour tolerance; earlier online ordering test on 23 April 2025 failed at about 7 hours"
+    value: "test dates and measured results: store systems restore from isolated backups on 18 June 2025 in 10 h 00 min against a 12-hour objective, with the servers of all 180 stores restored in nine batches of 20 and 40 stores reconnected; 20 stores selling offline for a full trading day of 12 hours on 8 October 2025; order services failover in 50 minutes and online ordering failover on 12 November 2025 in 2 h 50 min against the 4-hour tolerance; earlier online ordering test on 23 April 2025 failed at about 7 hours"
     used_in: [bcdr, risk-register, deck]
     why: "The handbook reports that the restore test succeeded within tolerance and that the repeated online ordering test recovered within four hours, without times."
     status: proposed
@@ -33,7 +53,7 @@ assumptions:
     why: "The handbook says a separate identity domain with immutable storage; products and retention are illustrative and left vendor-neutral."
     status: proposed
   - id: risk-scores
-    value: "likelihood and impact scores, owners and due dates in the risk register; the twelve technology risks shown out of 61"
+    value: "likelihood and impact scores, owners and due dates in the risk register; the fourteen technology risks shown out of 61"
     used_in: [risk-register]
     why: "The handbook gives the count of risks linked to the repository, not the risks."
     status: proposed

@@ -21,7 +21,12 @@ about 180 stores, a web shop, an app, a call centre and a marketplace channel, a
 applies to it within two years of the start of its strategy *(handbook 1.6)*, from
 1 January 2026 *(assumed)*. The regulation requires the retailer to identify its
 important business services, set impact tolerances, map dependencies, test against
-severe but plausible scenarios and remediate vulnerabilities *(handbook 15.7)*.
+severe but plausible scenarios and remediate vulnerabilities *(handbook 15.7)*. The
+regulation is fictional. It is modelled on the rules that apply to financial firms, such
+as the UK Financial Conduct Authority's
+[PS21/3](https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience);
+the EU's Digital Operational Resilience Act also covers financial entities and does not
+apply to a retailer.
 
 The chief architect, the chief information security officer and the head of risk
 lead the work jointly *(handbook 15.7)*. It covers Vantmoor Stores, acquired on
@@ -146,7 +151,7 @@ Open questions:
 | Threat model of the recovery path | Chief information security officer | Which threats to backups and recovery must be treated |
 | Decision record on recovery administration | Design authority | Where backup administration lives |
 | Technology risk register | Chief risk officer, design authority | Which risks exceed tolerance and how they are treated |
-| Board deck | Board | Accept the self-assessment and the two open vulnerabilities |
+| Board deck | Board | Accept the self-assessment, the open items with their dates, and two risks retained by name |
 
 ## How the documents answer the brief
 
@@ -186,6 +191,12 @@ Open questions:
   "recovery administration is isolated from production identity"; it was funded as a
   mandatory item; and the standard joined the architecture and security checklist
   and the landing zone policies *(handbook A.5)*.
+- **A dependency the tests missed.** The review of the risk register in January 2026
+  found that click and collect, with a tolerance of 8 hours, also needs the store
+  systems, whose recovery objective is 12 hours. The failover test had covered only its
+  order services. The same comparison found the legacy ERP: it stays in the data centre
+  until 2028, and online ordering takes its distribution centre stock from it. The board
+  was told of both in February *(assumed)*.
 - **The outcome.** The change was in place before the technical restore test, which
   succeeded within tolerance. Within eighteen months seven of the nine
   vulnerabilities were remediated, mainly through the first data centre exit wave
@@ -217,7 +228,8 @@ services, as the principles of the portfolio rationalization case record *(handb
 | Recovery identity | Separate identity domain, phishing-resistant sign-in, privileged access workstations | Decision record |
 | Payments | Second payment provider for stores and online | Risk register |
 | Order services | Warm standby on the primary cloud after the first data centre exit wave | Continuity plan |
-| Store sales | Offline point-of-sale for at least two hours | Continuity plan |
+| Store sales | Offline point-of-sale for a full trading day | Continuity plan |
+| Legacy ERP until 2028 | Standby copy at the colocated secondary site; a warehouse feed for stock from May 2026 | Continuity plan |
 
 ## Provenance
 

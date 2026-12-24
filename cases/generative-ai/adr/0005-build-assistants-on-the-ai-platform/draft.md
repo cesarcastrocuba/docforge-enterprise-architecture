@@ -44,6 +44,8 @@ Customer service is the first domain of the retailer's AI strategy: an assistant
 
 Chosen option: "Build one answer service on the shared AI platform", because it is the only option that answers from the Orders API and the stock data product while building knowledge, evaluation and controls once [@gai-handbook-22-6]. The embedded SaaS assistant stays disabled and is recorded in the AI inventory as such.
 
+The embedded assistant would have been in front of customers about two months earlier. That was judged worth less than answers about the customer's own order, which most contacts ask for. The decision is reviewed if the platform's gateway or evaluation service is not ready for the agents' experiment in November 2025.
+
 ## Consequences {#sec-consequences}
 
 - Good, because the next domain reuses the gateway, retrieval and evaluation.

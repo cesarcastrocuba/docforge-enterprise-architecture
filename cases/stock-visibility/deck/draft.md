@@ -5,7 +5,7 @@ author: "Enterprise architecture"
 doc_type: "presentation"
 language: "en"
 template: "modern"
-date: "2024-02-27"
+date: "2024-03-05"
 topic: "Unified commerce"
 variants: [full, condensed]
 ---
@@ -28,7 +28,7 @@ Not in the storefront: in stock and orchestration
 
 <!-- layout: cards -->
 Kicker: The problem in numbers
-# One in sixteen online orders is cancelled for stock we did not have
+# One in fifteen online orders is cancelled for stock we did not have
 
 ## 6.5%
 - Online orders cancelled for lack of stock
@@ -39,7 +39,7 @@ Kicker: The problem in numbers
 - Three channels, three calculations
 
 ## 52 hours
-- For a ship-from-store order to leave the store
+- From a ship-from-store order to its delivery
 - Stores do not trust system stock
 
 Source: [@stock-handbook-9-6]
@@ -49,29 +49,23 @@ Stock is mastered in the ERP and stores report once a day. The ERP reaches end o
 
 ---
 
-<!-- layout: content -->
+<!-- layout: comparison -->
 <!-- condensed: omit -->
 Kicker: Value stream
-# Ship from store takes 52 hours across five stages and eleven handoffs
+# Ship from store takes 52 hours, and picking is twelve minutes of it
 
-```diagram
-type: value-stream
-id: fig-deck-fulfil-order
-title: "Fulfil Order value stream"
-alt: "Five stages left to right from the customer to the order closed as promised: Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle, each with the main capability that enables it."
-trigger: Customer
-value_item: Order closed as promised
-min_text: 9
-stages:
-  - {id: capture, label: Capture Order, stakeholder: Customer, capabilities: [Order Capture]}
-  - {id: source, label: Promise and Source, stakeholder: Operations, capabilities: [Order Orchestration]}
-  - {id: pick, label: Pick and Pack, stakeholder: Store associate, capabilities: [Store Fulfilment]}
-  - {id: deliver, label: Deliver or Hand Over, stakeholder: Carrier, capabilities: [Last-Mile Fulfilment]}
-  - {id: settle, label: Confirm and Settle, stakeholder: Customer service, capabilities: [Customer Order Service]}
-```
+| Stage | Main capability | Where the time goes |
+| :--- | :--- | :--- |
+| Capture Order | Order Capture | Four applications, four sets of rules |
+| Promise and Source {.highlight} | Order Orchestration | Waits for the nightly batch to the ERP |
+| Pick and Pack | Store Fulfilment | Twelve minutes of picking; stock already sold |
+| Deliver or Hand Over | Last-Mile Fulfilment | Carrier booked only after packing |
+| Confirm and Settle | Customer Order Service | Questions about late and cancelled orders |
+
+Source: [@stock-handbook-9-6]
 
 Note:
-Promise and Source is where stale stock turns into cancellations; the target is 24 hours and six handoffs [@stock-handbook-9-6].
+The order crosses eleven handoffs. Promise and Source is where stale stock turns into cancellations; the target is 24 hours and six handoffs [@stock-handbook-9-6].
 
 ---
 
@@ -84,12 +78,12 @@ Kicker: Capabilities
 type: capability-map
 id: fig-deck-capabilities
 title: "Order and inventory capabilities by maturity"
-alt: "Two columns. Order Management: Order Capture at 2, Order Orchestration at 1, Order Payment Handling at 4. Inventory Management: Stock Visibility at 1, Replenishment at 3, Stock Counting at 2."
+alt: "Two columns. Order Management, average level 3: Order Capture at 2, Order Orchestration at 1, Order Payment Handling at 4. Inventory Management, average level 2: Stock Visibility at 1, Replenishment at 3, Stock Counting at 2."
 heat_scale: maturity
 legend: auto
 min_text: 9
 capabilities:
-  - {id: order-management, name: Order Management, level: 1, heat: 2}
+  - {id: order-management, name: Order Management, level: 1, heat: 3}
   - {id: order-capture, name: Order Capture, level: 2, parent: order-management, heat: 2}
   - {id: order-orchestration, name: Order Orchestration, level: 2, parent: order-management, heat: 1}
   - {id: order-payment, name: Order Payment Handling, level: 2, parent: order-management, heat: 4}
@@ -140,9 +134,9 @@ Kicker: The design in three rules
 - Store events and change data capture
 - Survives the ERP's replacement
 
-## Never promise stale stock
-- Freshness measured per location
-- Older than five minutes: excluded
+## Fresh within a minute
+- A store sale shows in 60 seconds
+- Freshness monitored from day one
 
 Source: [@stock-handbook-10-8]
 

@@ -50,14 +50,15 @@ runs in it, and the ERP's retirement is what lets the final wave complete *(hand
 | Hosting | Owned primary data centre, colocated secondary site, Azure as primary cloud; 35% of workloads in the cloud *(handbook 14.6; provider assumed)* |
 | Important services | 7 of 23 applications only in the primary data centre *(handbook 14.6)* |
 | Finance | Month-end close in eight working days *(handbook 19.6)* |
+| Order management | One system on virtual machines in the data centre, extended by the stock visibility programme with sourcing across stores; it writes every order to the ERP *(assumed)* |
 | History | A failed ERP upgrade six years earlier, which the finance team remembers *(handbook 19.6)* |
 
 ## 4. The problem
 
 Replacing the ERP in one go would put differentiating functions in a product
 configured for parity and concentrate all risk in one cutover; keeping it would keep
-the data centre open and the cost rising *(handbook 19.6)*. The chief financial
-officer's question: *how do we retire the ERP within its end of support, without a
+the data centre open and the cost rising *(handbook 19.6)*. The finance
+director's question: *how do we retire the ERP within its end of support, without a
 failed cutover, and leave the data centre as we go?*
 
 ## 5. Objectives and success measures
@@ -85,7 +86,7 @@ planning; the later data centre waves in detail.
 
 | Role | Interest | Decision rights |
 | --- | --- | --- |
-| Chief financial officer (sponsor) | A safe finance cutover; the business case | Approves each slice cutover (A) |
+| Finance director (sponsor) | A safe finance cutover; the business case | Approves each slice cutover (A) |
 | Chief architect | Modernization architecture | Responsible for the architecture; chairs the programme design authority (R) |
 | Enterprise architecture board | Escalated decisions | Decided three of the 23 programme decisions (A) |
 | Head of cloud platform | Landing zone and wave 1 | Delivers the migration waves (R) |
@@ -114,12 +115,18 @@ unit measures and buy commitments only after three months of stable use *(handbo
 - Peak season, when no major change is allowed, is seven months after wave 1 starts
   *(handbook 14.6)*.
 - The ERP stays until its last slice is migrated *(handbook 14.6)*.
+- The acquired retailer's ledger moves onto this ERP on 1 September 2026, and its last
+  stores change tills from 7 September. The order and stock slice cuts over after both,
+  on 26 and 27 September *(assumed)*.
 
 ## 10. Assumptions and open questions
 
 Every assumption is listed in `assumptions.yaml`. Three shape the plan most:
 
 - The ERP programme starts in July 2025 and the vendor's end of support is June 2028.
+  The three years for leaving the data centre are counted from July 2025, when the
+  ERP programme started, because the ERP decides when the final wave can finish: it
+  ends by 30 June 2028.
 - The order and stock services run on Azure Kubernetes Service with managed
   PostgreSQL, and AWS is the exit target named in their exit plan.
 - The ERP's total cost is about EUR 21.4 million a year.
@@ -138,18 +145,19 @@ Open questions:
 | Software architecture document for the order and stock slice | Domain teams, design authority | How order and stock are built to replace the ERP's functions |
 | Decision records 0003 and 0004 | Enterprise architecture board | Build or buy per slice; retiring unused reports |
 | Migration plan for wave 1 of the data centre exit | Head of cloud platform, risk | Strategy per application, resilience and exit |
-| Total cost of ownership | Chief financial officer | Retain, replace in one go, or retire in slices |
+| Total cost of ownership | Finance director | Retain, replace in one go, or retire in slices |
 | Architecture contract | Integration partner, design authority | What the partner commits to for the finance slice |
 | Gap analysis of the three slices | Design authority, programme board | Which ERP functions each slice replaces, keeps or retires |
-| Business case for the ERP retirement | Chief financial officer, investment committee | Fund the three slices over the alternatives |
+| Business case for the ERP retirement | Finance director, investment committee | Fund the three slices over the alternatives |
 | Executive deck | Executive team | Approve the slices and their order |
 
 ## How the documents answer the brief
 
 1. **Slice the ERP by capability.** Order and stock (build), finance and procurement
-   (SaaS ERP), merchandise planning (SaaS) *(handbook 19.6)*.
-2. **Decouple before migrating.** Orders, Stock Availability and finance APIs in
-   front of the ERP take direct interfaces from 96 to 11 *(handbook 19.6)*.
+   (SaaS ERP), merchandise planning (SaaS) *(handbook 19.6)*. The built slice also takes
+   over the finance postings of store sales *(assumed)*.
+2. **Decouple before migrating.** Orders, Stock Availability and finance APIs in front of the ERP take direct interfaces from 96 to 11 *(handbook 19.6)*. The
+   Orders and Stock Availability APIs already exist; the finance APIs are new.
 3. **Start where the APIs exist.** Order and stock first, merchandise planning next,
    finance last after two parallel closes *(handbook 19.6)*.
 4. **Move the riskiest applications out of the data centre first.** Wave 1 takes the
@@ -174,9 +182,15 @@ Open questions:
   ERP interface that had not been encapsulated added latency that made nightly
   calculations overrun by three hours; the extract moved to stock events and the
   remaining interface was encapsulated *(handbook 14.6)*.
-- **A tax location.** The first parallel close found that click-and-collect tax
+- **Slice 1 on its date.** The acquired retailer's ledger and last stores moved in time,
+  so order and stock cut over on 26 and 27 September 2026 and went through that year's
+  peak before the finance build was released. The January fallback was not used
+  *(assumed)*.
+- **A tax location.** Finance was planned to cut over on 1 April 2028 *(assumed)*. The first parallel close found that click-and-collect tax
   postings differed: the old ERP derived the tax location from the store, the new
-  mapping from the customer's address. The cutover moved one month *(handbook 19.6)*.
+  mapping from the customer's address. The cutover moved one month, to 1 May, so April was
+  still closed in the old ERP *(handbook 19.6; dates assumed)*. The month came out of
+  the two planned between the cutover and the switch-off.
 - **The outcome.** Wave 1 moved its six important-service applications and retired one
   before peak, alongside 25 other applications, and cloud workloads rose from 35% to 48%. The ERP was switched off in month 34, within
   end of support; the data centre exit completed on schedule and month-end close fell

@@ -8,7 +8,7 @@ assumptions:
     why: "The handbook describes a mid-size omnichannel retailer without a name, revenue or headcount; the figures are typical of a retailer with 180 stores and 380 technology staff."
     status: proposed
   - id: strategy-calendar
-    value: "three-year strategy 2024-2026; architecture vision approved in week 6 (23 February 2024); minimum viable product in one region from September 2024; about 100 stores by December 2024; full rollout of 180 stores completed in March 2025"
+    value: "three-year strategy 2024-2026; architecture vision approved in week 6 (23 February 2024); budget meeting in week 8 (5 March 2024); minimum viable product in one region from September 2024; rollout released in early November 2024 after eight weeks; about 100 stores by December 2024; full rollout of 180 stores completed in March 2025"
     used_in: [case, arch-vision, capability-map, data-architecture, interface-spec, adr, deck]
     why: "The handbook gives durations (six weeks, MVP then rollout, six months to 84%) but no calendar."
     status: proposed
@@ -23,17 +23,17 @@ assumptions:
     why: "Derived from the store count and a typical number of sales lines per store and day."
     status: proposed
   - id: api-load
-    value: "Stock Availability API: up to 1,500 requests a second at peak from the storefront and app; availability 99.9% a month; p95 latency 150 ms"
+    value: "Stock Availability API: up to 1,500 requests a second at peak from the storefront and app; quotas of 1,800 a second for them, 400 for orchestration, 100 for store systems and 20 for each of up to ten partners, so 2,500 in all, which is the tested throughput; availability 99.9% a month; p95 latency 150 ms"
     used_in: [case, interface-spec]
     why: "The handbook requires availability matching the orchestration service and gives no figures; the latency fits a product page that waits for stock."
     status: proposed
   - id: stale-location
-    value: "a location whose data is older than five minutes is excluded from promising"
+    value: "a location whose data is older than five minutes is excluded from promising; the age is that of the newest complete heartbeat, which every store publisher and the change data capture connector send every 60 seconds with the sequence number of their last movement; before January 2025 only the newest event of the whole product was monitored"
     used_in: [data-architecture, interface-spec]
-    why: "Given by the handbook (10.8) after the first busy weekend; listed because the documents apply it per location."
-    status: approved
+    why: "The handbook (10.8) gives the five minutes and the monitor per location; the heartbeat is the example's design, because the age of the newest movement would mark every closed or quiet store as stale."
+    status: proposed
   - id: cancellation-target
-    value: "target for online orders cancelled for lack of stock: below 3% (baseline 6.5%; reached 2.1%)"
+    value: "target for online orders cancelled for lack of stock: below 3% (baseline 6.5%; reached 2.1% for ship-from-store orders in June 2025 and for all online orders in September 2025)"
     used_in: [case, arch-vision]
     why: "The handbook gives the baseline and the result, not the target set at the start."
     status: proposed
@@ -63,12 +63,17 @@ assumptions:
     why: "The handbook gives no dates; the documents are dated in the strategy calendar above."
     status: proposed
   - id: business-case-figures
-    value: "Outline business case for the epic dated 19 April 2024: six options in EUR thousand over five years at a 3.5% discount rate; options 3, 4 and 6 not shortlisted; optimism bias 10% (do minimum) and 20% (stock data product); net present social value of the stock data product about EUR 6.0 million"
+    value: "Outline business case for the epic dated 19 April 2024: six options in EUR thousand over five years at a 3.5% discount rate; options 3, 4 and 6 not shortlisted; optimism bias 10% (do minimum) and 20% (stock data product); net present social value of the stock data product about EUR 6.0 million; EUR 2.4 million first-year request, being EUR 2.2 million of cost in year 0 and EUR 0.2 million of contingency; yearly benefits of EUR 3.6 million built from EUR 364 million of online revenue, 40% of cancelled value lost for good, a 30% contribution margin, EUR 10.5 million less safety stock at a 9% carrying cost, 0.5% more online orders and 2.5 hours a week of stock correction per store at EUR 25"
     used_in: [business-case]
     why: "The handbook gives four options, a five-year TCO and a lean business case but no cash flows; the figures are consistent with the EUR 7.4 million first-year request in the deck and the TCO of a data product of this size."
     status: proposed
   - id: value-stream-stages
-    value: "Fulfil Order modelled in five stages (Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle) with their stakeholders, entrance and exit criteria; value stream document dated 13 June 2025"
+    value: "Fulfil Order modelled in five stages (Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle) with their stakeholders, entrance and exit criteria; first baseline from system timestamps in January 2024, with lead time, picking time, handoffs, sourcing accuracy and cancellations; walked study in September 2024, value stream document dated 13 June 2025"
     used_in: [value-stream, deck]
     why: "The handbook gives the measures of the ship-from-store flow (52 to 24 hours, 11 to 6 handoffs) but not the stage breakdown."
+    status: proposed
+  - id: closing-time-field
+    value: "version 1.3.0 of the Stock Availability API, 28 March 2025: optional field closes_at per store; opening hours stay mastered in the store system"
+    used_in: [interface-spec, value-stream]
+    why: "The handbook (9.6) says the hours were added to the stock data product, not how or when consumers read them."
     status: proposed

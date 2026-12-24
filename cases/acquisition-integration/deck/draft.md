@@ -120,6 +120,23 @@ Acceptance at each tranche end
 
 ---
 
+<!-- layout: comparison -->
+Kicker: What it costs and brings, illustrative amounts
+# EUR 34 million over 24 months, released tranche by tranche
+
+| Item | EUR million | When |
+| :--- | ---: | :--- |
+| Stable Day 1 {.highlight} | 6.5 | On Day 1 |
+| Shared commerce | 13.0 | When tranche 1 is accepted |
+| Consolidated operations | 11.5 | When tranche 2 is accepted |
+| Contingency | 3.0 | By the programme board |
+| Synergies | 15.0 a year | From month 24 |
+
+Note:
+The budget was fixed at the deal and the synergy targets were agreed with the board. The amounts are illustrative [@acq-assumptions]. About EUR 6 million of the synergies come from technology that is switched off, so a retirement that slips costs about EUR 0.5 million a month.
+
+---
+
 <!-- layout: cards -->
 Kicker: What we ask you to approve
 # A tranche ends when its state is reached, not when its date arrives

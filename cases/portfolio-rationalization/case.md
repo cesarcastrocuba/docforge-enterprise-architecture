@@ -68,7 +68,7 @@ growing back?*
 | Fewer applications | Applications in the portfolio | 150 | About 118 after three years *(handbook 11.7)* |
 | Lower run cost | Application run cost | Year 0 | 9% lower after year 1 *(handbook 11.7)* |
 | One way per capability | Capabilities with three or more applications | 11 | 4 or fewer *(assumed)* |
-| Current technology | Database products / versions | 9 / 23 | 6 / 11 *(handbook 13.7)* |
+| Current technology | Database products / versions | 9 / 23 | 6 / 11 after 18 months *(handbook 13.7)* |
 | Nothing unsupported | Instances on unsupported versions | 41 nearing end of support | None *(handbook 13.7)* |
 | Designs on paved roads | New services started on a paved road | Not measured | 70% *(handbook 6.6)* |
 
@@ -166,7 +166,7 @@ Open questions:
    and one cache, as managed services where possible; the rest in hold *(handbook
    13.7)*.
 4. **Write principles that say no.** Ten principles, each with a reasonable
-   opposite, derived with the executive team; an eleventh added after the
+   opposite, derived with the executive team; an eleventh added for the
    acquisition *(handbook 6.2, 6.6)*.
 5. **Make the right way the easy way.** Three paved roads, for a web service,
    event-driven integration and a data product, on the developer platform, so that
@@ -185,7 +185,8 @@ Open questions:
 
 ## What happened
 
-- **A file nobody knew about.** When the old promotions tool was switched off, a
+- **A file nobody knew about.** When the old promotions tool was switched off as the
+  pilot of wave 1, in September 2024 *(date assumed)*, a
   weekly price file to the marketplace connector stopped and marketplace prices were
   not updated for a week. File transfers were added to interface harvesting
   *(handbook 11.7)*.
@@ -193,11 +194,15 @@ Open questions:
   the default collation, and product searches in a store application returned items
   in a different order. The migration checklist gained collation and character-set
   checks *(handbook 13.7)*.
+- **A principle nobody used.** In the first year's 41 logged decisions one original
+  principle was never cited and was merged into another *(handbook 6.2)*. "Retire
+  before you add", approved in October 2024 as the plan's third funding rule, took its place
+  *(assumed)*.
 - **The outcome.** Fourteen applications were decommissioned in the first year and
-  application run cost fell by 9%; after 18 months the database estate used six
-  products in 11 versions, with no instance unsupported and database incidents down
-  by about 40%; 70% of new services started on a paved road *(handbook 6.6, 11.7,
-  13.7)*.
+  application run cost fell by 9%; 131 applications remained after two years, on the
+  way to about 118. After 18 months the database estate used six products in 11
+  versions, with no instance unsupported and database incidents down by about 40%;
+  70% of new services started on a paved road *(handbook 6.6, 11.7, 13.7, 21.6)*.
 
 ## Principles the design is reviewed against
 
@@ -213,7 +218,7 @@ by default *(handbook 6.2)*.
 | Containers | The web service paved road: what a team gets from the four platforms | Reference architecture |
 | Deployment | The paved road on Azure, with Kubernetes and Azure icons | Reference architecture |
 | Layered view | Order capture from capabilities through applications to platforms (ArchiMate) | Application portfolio |
-| Units | Applications in the portfolio after each year | Executive deck |
+| Units | Applications the plan removes, by year | Executive deck |
 
 ## Tech stack of the design
 
@@ -228,7 +233,7 @@ by default *(handbook 6.2)*.
 
 ## Provenance
 
-Derived from Sections 6.2, 6.6, 11.7, 13.7 and 14.4 of the *Enterprise Architecture
+Derived from Sections 6.2, 6.6, 11.7, 13.7, 14.4 and 21.6 of the *Enterprise Architecture
 Handbook* by Franz César Castro Cuba, release v1.0.0, under CC BY-SA 4.0. Quillmere
 Retail Group, its people and every figure marked *(assumed)* are fictitious and
 listed in `assumptions.yaml`.

@@ -3,7 +3,7 @@ title: "Retire custom ERP reports opened by fewer than five people a year"
 doc_type: "adr"
 adr_id: 4
 status: "accepted"
-date: "2026-02-13"
+date: "2025-10-17"
 decision_makers:
   - "Enterprise architecture board"
 consulted:
@@ -21,7 +21,7 @@ language: "en"
 
 # Context and Problem Statement {#sec-context}
 
-The ERP carries hundreds of custom reports built over the years. Each one rebuilt on a new system costs design, build and test effort, and many are believed to be unused. Which custom reports should be rebuilt on the new systems or the data platform, and which retired?
+The ERP carries hundreds of custom reports built over the years. Each one rebuilt on a new system costs design, build and test effort, and many are believed to be unused. A first analysis of twelve months of usage logs shows that fewer than five people opened about 40% of them [@erp-handbook-19-6]. Which custom reports should be rebuilt on the new systems or the data platform, and which retired?
 
 The decision was escalated to the enterprise architecture board because retiring reports without replacement removes something business units may believe they need [@erp-handbook-19-6].
 
@@ -43,6 +43,8 @@ The decision was escalated to the enterprise architecture board because retiring
 
 Chosen option: "Retire reports opened by fewer than five people in a year, from usage analysis", because it rests on evidence of use and removes about 40% of the custom reports from the migration [@erp-handbook-19-6]. A retired report's definition and last output are archived; a report owner can ask for it to be rebuilt on the data platform, with the request handled as new demand.
 
+The threshold is five people rather than none, because a report opened by one or two people is usually an extract that the data platform's self-service already offers. Reports that a law, an auditor or the year-end calendar requires are kept whatever their use.
+
 ## Consequences {#sec-consequences}
 
 - Good, because about 40% fewer reports to rebuild, test and run.
@@ -51,7 +53,7 @@ Chosen option: "Retire reports opened by fewer than five people in a year, from 
 
 ## Confirmation {#sec-confirmation}
 
-Usage logs of twelve months are analysed per report; the list of retired reports is published to all ERP users four weeks before each slice cutover. Requests to rebuild a retired report are counted; more than ten would trigger a review of the rule.
+Usage logs of twelve months are analysed per report; the list of retired reports is published to all ERP users four weeks before each slice cutover. Requests to rebuild a retired report are counted; more than ten would trigger a review of the rule. The finance systems lead reports the count to the design authority each quarter until the ERP is switched off.
 
 # Pros and Cons of the Options {#sec-pros_and_cons}
 

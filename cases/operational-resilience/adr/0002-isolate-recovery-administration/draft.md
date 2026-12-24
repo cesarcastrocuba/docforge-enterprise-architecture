@@ -56,7 +56,7 @@ In order of weight:
 
 Chosen option: "Move backup administration to a separate identity domain with immutable storage", because it is the only option in which no production identity, however privileged, can reach the copies. Backup administrators sign in to a separate recovery domain with hardware security keys from privileged access workstations; the backup service is administered only from there; copies are written to an immutable vault with a time-based retention lock that nobody can shorten [@res-handbook-a5].
 
-The decision becomes a standard for all important services: **recovery administration is isolated from production identity** [@res-handbook-a5]. Because it remediates a regulatory vulnerability, the work is a mandatory item outside the portfolio ranking, funded from the resilience budget, about EUR 0.6 million [@res-handbook-17-2].
+The decision becomes a standard for all important services: **recovery administration is isolated from production identity** [@res-handbook-a5]. Because it remediates a regulatory vulnerability, the work is a mandatory item outside the portfolio ranking, funded from the resilience budget [@res-handbook-17-2]. It costs about EUR 0.6 million [@res-assumptions].
 
 ## Consequences {#sec-consequences}
 
@@ -68,7 +68,7 @@ The decision becomes a standard for all important services: **recovery administr
 
 ## Confirmation {#sec-confirmation}
 
-The standard was added to the combined architecture and security checklist and, where possible, to policies in the landing zone [@res-handbook-18-4]. Evidence:
+The standard goes into the combined architecture and security checklist by the end of March 2025 and, where possible, into policies in the landing zone by the end of May [@res-handbook-18-4]. The decision is confirmed by this evidence:
 
 | Evidence | When | Expected |
 | :--- | :--- | :--- |
@@ -80,9 +80,9 @@ The standard was added to the combined architecture and security checklist and, 
 
 : Confirmation of the decision {#tbl-confirmation}
 
-The change was in place before the technical restore test, which then succeeded within tolerance; the resilience self-assessment recorded the vulnerability as remediated with evidence [@res-handbook-a5].
+The change must be in place by 30 May 2025, before the technical restore test. If the test needs any production identity, the vulnerability stays open in the risk register and this record is reviewed. When the test passes, the resilience self-assessment records the vulnerability as remediated, with the test report as evidence [@res-handbook-a5].
 
-Review trigger: a new important business service with its own backup technology, or a change of backup provider.
+Other review triggers: a new important business service with its own backup technology, or a change of backup provider.
 
 # Pros and Cons of the Options {#sec-pros_and_cons}
 

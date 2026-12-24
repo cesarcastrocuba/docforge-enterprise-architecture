@@ -49,18 +49,18 @@ In scope: the seven wave 1 applications, their resilience design, the encapsulat
 
 # Baseline {#sec-baseline}
 
-@fig-today shows the wave 1 applications in the primary data centre. The order management system, the stock ledger interfaces and the three rehosted services (store replenishment, payment reconciliation and customer refunds, drawn as one box) all read or write the ERP directly. Click-and-collect messages are sent by an in-house tool that polls the order management system, and a duplicate store reporting tool has no consumer that the data platform's dashboards do not already serve [@erp-handbook-14-6].
+@fig-today shows the wave 1 applications in the primary data centre. The order management system, the stock ledger interfaces and the three rehosted services (store replenishment, payment reconciliation and customer refunds, drawn as one box) all read or write the ERP directly. Order management already takes available stock from the stock data product, which runs on the primary cloud and reached all 180 stores in March 2025; the stock ledger interfaces supply that product with the distribution centres' movements. Click-and-collect messages are sent by an in-house tool that polls the order management system, and a duplicate store reporting tool has no consumer that the data platform's dashboards do not already serve [@erp-handbook-14-6].
 
 ```diagram
 type: deployment
 id: fig-today
 title: "Wave 1 applications in the primary data centre"
-alt: "In the primary data centre, the order management system writes orders to the legacy ERP over a database link, the stock interfaces read the stock ledger with direct SQL, and three services read the ERP with direct SQL. An in-house messaging tool polls the order management system for click-and-collect order status. A duplicate store reporting tool sits beside them."
+alt: "In the primary data centre, the order management system writes orders to the legacy ERP over a database link and reads available stock from the stock data product in the primary cloud. The stock interfaces read the stock ledger with direct SQL and pass the distribution centres' movements to the stock data product, and three services read and write the ERP with direct SQL. An in-house messaging tool polls the order management system for click-and-collect order status. A duplicate store reporting tool sits beside them."
 orientation: landscape
 key: right
 relation_labels: technology
 model: ../model/wave1.yaml
-view: {as_of: today, at: {msg-dc: [0, 0], oms-dc: [0, 1], stockif-dc: [1, 0], erp: [1, 1], rpt-dc: [2, 0], svc-dc: [2, 1]}}
+view: {as_of: today, at: {msg-dc: [0, 0], oms-dc: [0, 1], sdp: [0, 2], erp: [1, 0], stockif-dc: [1, 1], svc-dc: [2, 0], rpt-dc: [2, 1]}}
 ```
 
 | Area | Baseline | Constraint |
@@ -75,18 +75,23 @@ view: {as_of: today, at: {msg-dc: [0, 0], oms-dc: [0, 1], stockif-dc: [1, 0], er
 
 # Target {#sec-target}
 
-@fig-target shows the target at the end of wave 1. The order management system runs on Kubernetes with managed PostgreSQL in the multi-region tier; the three rehosted services run in the multi-zone tier [@erp-handbook-14-6]. Nothing in the cloud reads the ERP directly: the stock APIs on the integration platform encapsulate it over a private link, so latency to the data centre stays acceptable [@erp-handbook-12-3]. Click-and-collect messages go through a SaaS service.
+@fig-target shows the target at the end of wave 1. The order management system runs on Kubernetes with managed PostgreSQL in the multi-region tier; the three rehosted services run in the multi-zone tier [@erp-handbook-14-6]. Nothing in the cloud reads or writes the ERP directly. Two interfaces on the integration platform encapsulate it over a private link, so latency to the data centre stays acceptable [@erp-handbook-12-3]:
+
+- The **stock interface** reads the ERP's stock ledger. It publishes the distribution centres' movements to the stock data product and serves store replenishment. No sales channel reads it: order management asks the stock data product for available stock, through the Stock Availability API.
+- The **ERP adapter** carries what the applications write to the ERP: orders, purchase orders and refunds. It also answers the ledger reads of payment reconciliation. Writes go through a queue, so a customer's order does not wait for the ERP. If the link or the ERP is down, the writes stay in the queue and are applied in order afterwards. Each carries its document number as idempotency key, so a repeated write does not create a second order [@erp-assumptions].
+
+Click-and-collect messages go through a SaaS service.
 
 ```diagram
 type: deployment
 id: fig-target
 title: "Wave 1 applications in the primary cloud"
-alt: "In the target, the order management system in the primary cloud reads stock through the stock APIs, which reach the legacy ERP in the data centre over a private link; the three rehosted services also use the stock APIs; and the order management system sends click-and-collect messages to a SaaS messaging service."
+alt: "In the target, the order management system in the primary cloud reads available stock from the stock data product, and writes orders through the ERP adapter. The stock interface reads the stock ledger and passes warehouse stock to the stock data product. The adapter and the stock interface reach the legacy ERP in the data centre over a private link. The three rehosted services use the stock interface, and send refunds and purchase orders and read the ledger through the ERP adapter; the order management system sends click-and-collect messages to a SaaS messaging service."
 orientation: landscape
 key: right
 relation_labels: technology
 model: ../model/wave1.yaml
-view: {at: {oms: [0, 2], saas: [0, 3], erp: [1, 0], stockif: [1, 2], svc: [2, 2]}}
+view: {at: {sdp: [0, 2], oms: [1, 2], saas: [1, 3], erp: [1, 0], stockif: [0, 1], erpad: [2, 1], svc: [1, 1]}}
 ```
 
 Acceptance for the wave means: every application serves production from the cloud, is onboarded to central observability and the cloud incident process, has passed a failover test, and the system it replaces is switched off with its infrastructure removed [@erp-handbook-14-6].
@@ -107,19 +112,19 @@ Wave 1 runs from April to October 2025 in three cutover groups, ordered by depen
 type: deployment
 id: fig-transition
 title: "Wave 1 transition"
-alt: "The transition view marks the order management system, the stock interfaces and the three services in the data centre as retired, with their new instances in the primary cloud, and marks the in-house messaging tool and the duplicate reporting tool as retired."
+alt: "The transition view marks the order management system, the stock interfaces and the three services in the data centre as retired, with their new instances and a new ERP adapter in the primary cloud, and marks the in-house messaging tool and the duplicate reporting tool as retired."
 orientation: landscape
 key: right
 relation_labels: hidden
 model: ../model/wave1.yaml
-view: {transition: true, exclude: [erp, saas], at: {msg-dc: [0, 0], oms-dc: [0, 1], oms: [0, 2], stockif-dc: [1, 1], stockif: [1, 2], rpt-dc: [2, 0], svc-dc: [2, 1], svc: [2, 2]}}
+view: {transition: true, exclude: [erp, saas, sdp], at: {msg-dc: [0, 0], oms-dc: [0, 1], oms: [0, 2], stockif-dc: [1, 1], stockif: [1, 2], erpad: [1, 3], rpt-dc: [2, 0], svc-dc: [2, 1], svc: [2, 2]}}
 ```
 
 <!-- migration-waves -->
 
 | Group | Workloads | Cutover | Why in this order |
 | :--- | :--- | :--- | :--- |
-| A | WL-02 stock APIs; WL-07 reporting tool retired | June 2025 | Every later cutover reads stock through the APIs |
+| A | WL-02 stock interface and ERP adapter; WL-07 reporting tool retired | June 2025 | Every later cutover reads and writes the ERP through them |
 | B | WL-03 replenishment, WL-04 payment reconciliation, WL-05 refunds | July 2025 | Rehosts with minor changes; they rehearse the cloud incident process |
 | C | WL-01 order management, WL-06 click-and-collect messaging | September 2025 | Multi-region design tested first; leaves six weeks before the freeze |
 
@@ -137,7 +142,8 @@ view: {transition: true, exclude: [erp, saas], at: {msg-dc: [0, 0], oms-dc: [0, 
 
 # Dependencies {#sec-dependencies}
 
-- The stock APIs come first: no wave 1 application reads the ERP from the cloud except through them [@erp-handbook-12-3].
+- The stock interface and the ERP adapter come first: no wave 1 application reads or writes the ERP from the cloud except through them [@erp-handbook-12-3].
+- The ERP itself stays a shared dependency of the moved applications. Its recovery objectives and the effect of its loss on each service are handed to the operational resilience plan.
 - Dependency views from the repository show each application's interfaces to the ERP and to the stores [@erp-handbook-14-6]. An interface missing from the repository is the main risk to the sequence.
 - Click-and-collect messaging moves with the order management system, because it reads order status from it.
 - The legacy ERP cannot leave until the ERP programme has moved order and stock, merchandise planning and finance off it [@erp-handbook-19-6].
@@ -149,8 +155,10 @@ Each replatformed application runs in parallel for two weeks: the cloud instance
 | Check | How | When | Pass condition |
 | :--- | :--- | :--- | :--- |
 | Orders | Order counts and states, cloud against data centre copy | Every hour | No order missing or in a different state |
-| Stock reads | API responses against direct ERP reads | Sample every 15 minutes | Same quantity within the stock data product's freshness |
-| Latency | Stock API response time from the cloud | Continuous | Within the service level at the Saturday peak |
+| Writes to the ERP | Orders, purchase orders and refunds sent, against those created in the ERP | Every 15 minutes and at the end of each day | None missing or duplicated; no write older than 15 minutes in the queue |
+| Ledger reads | Payment totals read through the adapter, against the ERP's ledger | Every night | Same total per payment provider |
+| Stock reads | Stock interface against direct ERP reads | Sample every 15 minutes | Same quantity within the stock data product's freshness |
+| Latency | Response time of the stock interface and the adapter from the cloud | Continuous | Within the service level at the Saturday peak |
 | Batch windows | Nightly jobs' finish times | Every night | Finished before stores open |
 
 : Parallel-period checks {#tbl-parallel}
@@ -163,7 +171,7 @@ During the cutover of the store replenishment service in July 2025, one ERP inte
 | :--- | :--- | :--- | :--- |
 | Day −7 | Go/no-go: failover test, runbook rehearsal, open findings | Head of cloud platform | Failover within the service's recovery objective |
 | Day 0, 21:00 | Order capture paused; final data copy to managed PostgreSQL | Order orchestration team | Row counts and checksums match |
-| 23:00 | Traffic routed to the cloud; channels resumed | Order orchestration team | Test orders from each channel complete |
+| 23:00 | Traffic routed to the cloud; channels resumed | Order orchestration team | A test order from each channel completes and is confirmed in the ERP |
 | Day 1, 06:00 | Stores open on cloud order management | Store systems | Click-and-collect orders visible in stores |
 | Day 1–14 | Parallel period checks | Order orchestration team | All checks pass for 14 days |
 
@@ -175,8 +183,8 @@ Until the data centre instance is switched off, every cutover can be reversed by
 
 | Workload | What is rolled back | How | Data effect |
 | :--- | :--- | :--- | :--- |
-| WL-01 | Order management | Route channels back; replay orders from the cloud database | Orders replayed, not re-keyed |
-| WL-02 | Stock APIs | Consumers fall back to direct reads during the parallel period | None |
+| WL-01 | Order management | Empty the write queue, route channels back; replay orders from the cloud database | Orders replayed, not re-keyed; those already in the ERP are skipped by order number |
+| WL-02 | Stock interface and ERP adapter | Consumers in the data centre fall back to their direct links during the parallel period | None; the queue is emptied first |
 | WL-03 to WL-05 | Rehosted services | Restart the data centre virtual machines | Jobs re-run from the last checkpoint |
 | WL-06 | Messaging | Re-enable the in-house tool's polling | Messages may be sent twice; templates say so |
 
@@ -196,7 +204,7 @@ Until the data centre instance is switched off, every cutover can be reversed by
 
 # Decommissioning {#sec-decommissioning}
 
-A system counts as retired only when it is switched off and its infrastructure is removed. The data centre instances are switched off after their two-week parallel period, and their servers are removed in the next monthly rack change. Cloud commitments for the new instances are bought only after three months of stable use [@erp-handbook-14-6]. The legacy ERP is not decommissioned in this wave: when it is switched off in May 2028, its data goes to a read-only archive for legal retention, its licences end and its servers are removed in the data centre exit's final wave [@erp-handbook-19-6].
+A system counts as retired only when it is switched off and its infrastructure is removed. The data centre instances are switched off after their two-week parallel period, and their servers are removed in the next monthly rack change. Cloud commitments for the new instances are bought only after three months of stable use [@erp-handbook-14-6]. The legacy ERP is not decommissioned in this wave: when it is switched off in May 2028, its data goes to a read-only archive for legal retention, its licences end and its servers are removed in the data centre exit's final wave, by 30 June 2028 [@erp-handbook-19-6].
 
 # Risks {#sec-risks}
 
@@ -204,6 +212,7 @@ A system counts as retired only when it is switched off and its infrastructure i
 | :--- | :--- | :--- |
 | An ERP interface is missing from the dependency view | High | Network flow capture for two weeks before each cutover; encapsulate what it finds |
 | Latency to the data centre slows batch jobs | High | Batch extracts from stock events instead of ERP reads |
+| Orders are lost or created twice between the cloud and the ERP | High | One queue in order; order number as idempotency key; reconciliation every 15 minutes in the parallel period and every day after it |
 | A cutover slips into the peak freeze | High | Group C six weeks before the freeze; a slip moves it to January |
 | Concentration on one cloud provider | Medium | Exit plans and daily exports for the order and stock services [@erp-handbook-14-3] |
 | Cloud cost above forecast | Medium | Cost forecast per application with unit measures; commitments after three months |
@@ -231,14 +240,14 @@ id: fig-exit-aws
 style: cloud
 title: "Exit target for the order management system on AWS"
 orientation: landscape
-alt: "Channels reach an Elastic Load Balancing load balancer in front of the order management system on Amazon EKS. The service keeps orders in Amazon RDS for PostgreSQL, restored from the daily export in Amazon S3, and publishes order events to Amazon MSK. It calls the stock APIs of the legacy ERP in the data centre over an AWS Direct Connect link."
+alt: "Channels reach an Elastic Load Balancing load balancer in front of the order management system on Amazon EKS. The service keeps orders in Amazon RDS for PostgreSQL, together with stock positions, both restored from the daily export in Amazon S3, and publishes order events to Amazon MSK. Over an AWS Direct Connect link to the legacy ERP in the data centre it reads back the orders and stock changes made since the export, and writes new orders."
 relation_labels: technology
 icon_theme: aws
 elements:
   - {id: channels, kind: person, label: "Channels", description: "Web, app, stores", at: [0, 0]}
   - {id: lb, kind: container, label: "Load balancer", technology: "Elastic Load Balancing", description: "Public entry", icon: aws/elastic-load-balancing, at: [0, 1]}
-  - {id: oms, kind: container, label: "Order management", technology: "Amazon EKS", description: "Same container images", icon: aws/eks, at: [0, 2]}
-  - {id: db, kind: database, label: "Orders", technology: "Amazon RDS for PostgreSQL", icon: aws/rds, at: [0, 3]}
+  - {id: oms, kind: container, label: "Order management", technology: "Amazon EKS", description: "With the stock service", icon: aws/eks, at: [0, 2]}
+  - {id: db, kind: database, label: "Orders, stock positions", technology: "Amazon RDS for PostgreSQL", icon: aws/rds, at: [0, 3]}
   - {id: events, kind: container, label: "Order events", technology: "Amazon MSK", description: "Kafka topics", icon: aws/msk, at: [1, 1]}
   - {id: export, kind: database, label: "Daily export", technology: "Amazon S3", icon: aws/s3, at: [1, 3]}
   - {id: dx, kind: container, label: "Site link", technology: "AWS Direct Connect", description: "To the data centre", icon: aws/direct-connect, at: [1, 2]}
@@ -248,11 +257,11 @@ nodes:
 relations:
   - {from: channels, to: lb, label: "Orders", technology: "HTTPS"}
   - {from: lb, to: oms, label: "Routes", technology: "HTTPS"}
-  - {from: oms, to: db, label: "Orders", technology: "SQL"}
+  - {from: oms, to: db, label: "Orders, stock", technology: "SQL"}
   - {from: export, to: db, label: "Restore", technology: "pg_restore"}
   - {from: oms, to: events, label: "Publishes", technology: "Kafka"}
-  - {from: oms, to: dx, label: "Stock calls", technology: "API"}
-  - {from: dx, to: erp, label: "Ledger", technology: "Private link"}
+  - {from: oms, to: dx, label: "Orders, changes", technology: "API"}
+  - {from: dx, to: erp, label: "Orders, changes", technology: "Private link"}
 ```
 
 | Element | Primary provider | Exit target | Portability measure |
@@ -260,12 +269,19 @@ relations:
 | Compute | Managed Kubernetes | Amazon EKS | Same images and deployment manifests |
 | Database | Managed PostgreSQL | Amazon RDS for PostgreSQL | Standard PostgreSQL; daily logical export |
 | Events | Primary provider's Kafka-compatible service | Amazon MSK | Kafka protocol only |
-| Exercise | — | Once a year | Restore and start within the exit plan's time |
+| Recovery point | 5 minutes, by replication to the second region | 24 hours from the export; once the ERP's orders are read back, 15 minutes while the ERP and its link are up, otherwise the length of that outage | Every order written to the ERP |
+| Exercise | — | Once a year | Restore and start within the exit plan's time; from 2026 also the missing orders |
 
 : Exit plan for the order management system {#tbl-exit}
 
 The first exercise, in October 2025, restored the daily export and started the service on the exit target in 26 hours against a 72-hour objective; the gap found was the private link to the ERP, which was ordered in advance from then on [@erp-assumptions].
 
-# References {#sec-references}
+**What an exit can lose.** The export is made once a day, so by itself it can miss up to 24 hours of orders. The ERP closes most of that gap, because the adapter writes every order to it. Before channels resume, the orders created since the export are read back over the private link, and the stock positions are brought up to date from the ERP's stock ledger. The recovery point is then 15 minutes while the ERP and its link are up, because an order that waits longer in the adapter's queue raises an alert; otherwise, it is the length of that outage. Orders lost in that queue are found by comparing the ERP with the payment providers' authorizations and the marketplaces' order lists.
 
-- Enterprise Architecture Handbook, Sections 12.3 [@erp-handbook-12-3], 14.3 [@erp-handbook-14-3], 14.6 [@erp-handbook-14-6] and 19.6 [@erp-handbook-19-6].
+The October exercise did not prove this step, because the link was missing. The next one, in October 2026, has to. By then the first ERP slice will have ended the ERP's copy of the orders, so the order and stock platform must name another record outside the primary provider before it cuts over [@erp-assumptions].
+
+# Related Documents {#sec-references}
+
+- *Order and Stock Platform Architecture Document*: what the order management system becomes in the first ERP slice.
+- *Operational Resilience Plan* (operational resilience case): tolerances, recovery objectives and the online ordering test.
+- *Business Case: Retiring the Legacy ERP*: the programme that ends with the final wave.

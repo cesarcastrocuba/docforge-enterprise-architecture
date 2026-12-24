@@ -50,19 +50,19 @@ Counting the cost outside the IT budget is what moved the replacement forward. T
 ---
 
 <!-- layout: comparison -->
-Kicker: Three options
+Kicker: Three options, illustrative amounts
 # Only the slices keep differentiating functions ours and spread the risk
 
 | Option | Five-year cost | Risk |
 | :--- | :--- | :--- |
-| Retain on extended support | Lowest within five years, then rising | Data centre stays open |
-| Single full-scope ERP | Highest | All risk in one cutover; order and stock configured for parity |
-| Three slices {.highlight} | Close to retaining, then lowest | Three smaller cutovers |
+| Retain on extended support | EUR 110.5 million, then rising | Data centre stays open |
+| Single full-scope ERP | EUR 130.0 million | All risk in one cutover; order and stock configured for parity |
+| Three slices {.highlight} | EUR 111.8 million, then lowest | Three smaller cutovers |
 
 Source: [@erp-handbook, Section 19.6]
 
 Note:
-In the illustrative TCO the slices cost about the same as retaining over five years and are the cheapest option from the sixth year; the TCO document gives the amounts.
+The amounts are the five-year totals of the TCO of 20 June 2025, from July 2025, undiscounted; they are illustrative and listed in the case's assumptions. The slices cost EUR 1.3 million more than retaining over five years, and from the sixth year they save about EUR 13 million a year.
 
 ---
 
