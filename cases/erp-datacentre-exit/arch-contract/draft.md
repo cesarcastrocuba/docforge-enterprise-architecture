@@ -11,7 +11,7 @@ parties:
 version: "1.0.0"
 status: "signed"
 signatories:
-  - name: "Chief financial officer"
+  - name: "Finance director"
     role: "Business sponsor"
     date: "2026-10-16"
   - name: "Chief architect"
@@ -61,7 +61,7 @@ A system integrator implements the slice under a fixed-scope contract [@erp-assu
 | Party | Represented by | Commits to |
 | :--- | :--- | :--- |
 | Enterprise architecture board | Chief architect | Reviews at the agreed points within five working days; decides dispensations within two |
-| Business sponsor | Chief financial officer | Business decisions on standard processes; data owners sign reconciliations |
+| Business sponsor | Finance director | Business decisions on standard processes; data owners sign reconciliations |
 | Implementation partner | Engagement director | Delivers in conformance with this contract; reports conformance at each review point |
 
 : Parties and their commitments {#tbl-parties}

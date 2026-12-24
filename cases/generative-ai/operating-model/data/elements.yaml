@@ -10,5 +10,5 @@
 - {area: information, name: AI inventory, current: Unknown; 47 systems found in discovery, target: Every AI system in the repository with its tier, owner: Chief architect}
 - {area: suppliers, name: Model providers, current: Whatever each team signed up for, target: Three approved models behind the gateway with exit plans, owner: Chief information officer}
 - {area: suppliers, name: AI features of purchased products, current: Enabled by vendors without review, target: Accepted for parity capabilities after tiering, owner: AI governance board}
-- {area: management-system, name: AI value and cost, current: Not measured, target: Outcomes per use case and cost per conversation or transaction, owner: Chief financial officer}
+- {area: management-system, name: AI value and cost, current: Not measured, target: Outcomes per use case and cost per conversation or transaction, owner: Finance director}
 - {area: management-system, name: AI management system, current: ISO/IEC 27001 processes only, target: AI management system aligned with ISO/IEC 42001 on the 27001 processes, owner: Chief risk officer}

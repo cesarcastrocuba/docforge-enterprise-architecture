@@ -21,7 +21,7 @@ document_control:
     - "Head of finance operations"
     - "Supply chain domain architect"
   approvers:
-    - "Chief financial officer"
+    - "Finance director"
   history:
     - version: "1.0.0"
       date: "2025-05-16"

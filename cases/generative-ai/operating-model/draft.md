@@ -22,7 +22,7 @@ document_control:
     - "Head of data"
     - "Chief people officer"
   approvers:
-    - "Executive committee"
+    - "Executive team"
   history:
     - version: "1.0.0"
       date: "2025-09-26"

@@ -1,7 +1,7 @@
 id,name,strategy,wave,depends_on,complexity,owner,target
 WL-01,Store network circuits,retain,1,,low,Infrastructure architect,Kept; joined to the group network behind its security controls
 WL-02,Vantmoor management reporting,retire,1,,low,Finance systems,Replaced by the group's consolidated report from a monthly ledger feed
-WL-03,Product data in the ERP and spreadsheets,replatform,2,,high,Merchandising data owner,About 38000 items in the PIM; about 11000 duplicates merged
+WL-03,Product data in the ERP and spreadsheets,replatform,2,,high,Merchandising data owner,"About 38,000 items in the PIM; about 11,000 duplicates merged"
 WL-04,Customer accounts,replatform,2,,high,Commerce domain,Customer identity service with matching and consent
 WL-05,Payment service,repurchase,2,,medium,Payments team,Group payment provider; card tokens moved between providers
 WL-06,Supplier collaboration portal,relocate,2,,medium,Supply chain domain,Quillmere's Azure landing zone; serves both businesses

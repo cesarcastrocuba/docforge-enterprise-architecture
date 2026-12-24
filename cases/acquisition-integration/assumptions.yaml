@@ -18,8 +18,8 @@ assumptions:
     why: "The handbook gives months 0-6, 6-15 and 15-24 without a calendar; the dates fall inside the strategy calendar of the stock visibility case."
     status: proposed
   - id: integration-budget
-    value: "integration budget EUR 34 million over 24 months, fixed at the deal; architecture work about EUR 1.9 million of it; run-rate synergies of EUR 15 million a year from month 24, of which technology EUR 6 million"
-    used_in: [case, statement-of-work, deck]
+    value: "integration budget EUR 34 million over 24 months, fixed at the deal: EUR 6.5 million in tranche 1, EUR 13.0 million in tranche 2, EUR 11.5 million in tranche 3 and EUR 3.0 million of contingency; architecture work about EUR 1.9 million of it; run-rate synergies of EUR 15 million a year from month 24, of which technology EUR 6 million"
+    used_in: [case, statement-of-work, roadmap, deck]
     why: "The handbook says the budget was fixed at the deal and that synergy targets were agreed with the board, without figures."
     status: proposed
   - id: target-estate
@@ -38,14 +38,19 @@ assumptions:
     why: "The handbook gives a peak of nine bridges and one remaining, not what they were."
     status: proposed
   - id: customer-migration
-    value: "account matching rules (exact email, then name and postcode); consent message with 30 days to answer; unanswered accounts kept separate with a new sign-in; first rehearsal on 2 September 2025; cutover planned 6 October 2025, moved to 3 November 2025"
+    value: "account matching rules (exact email, then name and postcode); consent message with 30 days to answer; unanswered accounts kept separate with a new sign-in; first rehearsal on 2 September 2025; cutover planned 6 October 2025, moved to 3 November 2025; second rehearsal planned for 14 October 2025; rollback thresholds of the first day (3% failed sign-ins, 1% failed payments); webshop switched off on 30 January 2026 and tranche 2 accepted on 27 February 2026, four weeks after the planned date"
     used_in: [case, roadmap, migration-plan]
     why: "The handbook reports 11% shared emails, a four-week delay and a matching and consent process, not the rules or dates."
     status: proposed
   - id: store-waves
-    value: "five waves of 8 stores from March to September 2026, each over two weeks, none between mid-November and early January"
+    value: "five waves of 8 stores starting on 2 March, 13 April, 18 May, 22 June and 7 September 2026, each over two weeks, none between mid-November and early January"
     used_in: [roadmap, migration-plan]
     why: "The handbook gives waves of 8 and no store in the peak freeze; 40 stores gives five waves."
+    status: proposed
+  - id: other-cutovers
+    value: "supplier portal relocated on 11 October 2025; card tokens and payment provider on 3 November 2025; payroll from the May 2026 run after two parallel runs; one ledger from 1 September 2026; Vantmoor ERP switched off on 23 October 2026; their owners, checks and points of no return"
+    used_in: [migration-plan]
+    why: "The handbook gives the tranche of each move, not its date or cutover."
     status: proposed
   - id: architecture-team
     value: "architecture team for the integration: chief architect (lead, 50%), three domain architects (commerce, merchandising, supply chain, 50% each), one data architect and one infrastructure architect full time, two acquired architects from month 3"
@@ -58,7 +63,7 @@ assumptions:
     why: "The handbook gives no dates; the documents are dated in the deal calendar above."
     status: proposed
   - id: gap-analysis-blocks
-    value: "Consolidated gap analysis dated 14 February 2025: 25 building blocks mapped to roadmap work packages WP-01 to WP-19; the 74 detailed gaps stay in the architecture repository"
+    value: "Consolidated gap analysis dated 14 February 2025: 32 building blocks, 24 of them with a gap, mapped to roadmap work packages WP-01 to WP-19; the 74 detailed gaps stay in the architecture repository"
     used_in: [gap-analysis]
     why: "The handbook gives 74 gaps and 19 work packages but not the gaps themselves."
     status: proposed

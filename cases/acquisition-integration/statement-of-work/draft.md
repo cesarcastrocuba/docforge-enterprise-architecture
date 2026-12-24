@@ -31,7 +31,7 @@ document_control:
   owner: "Chief architect"
   reviewers:
     - "Integration programme director"
-    - "Chief financial officer"
+    - "Finance director"
     - "Chief risk officer"
   approvers:
     - "Chief operating officer"
@@ -142,7 +142,7 @@ The integration design authority meets weekly and decides on gaps, exceptions an
 | DEL-01 Day 1 architecture | Network, identity federation, reporting feed, resilience map | 1 November 2024 | Chief risk officer, programme director |
 | DEL-02 Baseline in the repository | 46 applications, their interfaces and hosting; business owners named | 13 December 2024 | Domain councils |
 | DEL-03 Documentation triage | 412 documents converted, referenced or archived | 10 January 2025 | Chief architect |
-| DEL-04 Target and gap analysis | Answer per capability; consolidated gaps with owners | 31 January 2025 | Integration design authority |
+| DEL-04 Target and gap analysis | Answer per capability; consolidated gaps with owners | 14 February 2025 | Integration design authority |
 | DEL-05 Architecture roadmap | Work packages, dependencies, three transition architectures | 28 February 2025 | Programme board |
 | DEL-06 Migration plan | Strategy per workload, waves, cutovers, rollbacks | 28 March 2025, then per tranche | Programme director |
 | DEL-07 Exception register | Vantmoor exceptions, each tied to a tranche | 28 February 2025, then monthly | Integration design authority |
@@ -172,7 +172,7 @@ The tranches and their contents follow the handbook [@acq-handbook-16-7]. A tran
 | :--- | :--- | :--- |
 | Identity or finance consolidation late | Almost every other package waits | Both on the critical path; weekly review by the design authority [@acq-handbook-16-7] |
 | Duplicate product items | Wrong prices and stock on the shared catalogue | Product data consolidated in the PIM before any commerce migration [@acq-handbook-10-8] |
-| Customer accounts that collide | One customer sees another's data | Rehearsed migration with matching rules and a rollback; privacy as the first quality |
+| Customer accounts that collide | One customer sees another's data | Rehearsal on a full copy that counts collisions before a cutover date is confirmed; rehearsed rollback |
 | Migration in the peak freeze | Lost peak sales | No customer-facing change from mid-November to early January |
 | Temporary bridges become permanent | Cost and fragility that outlive the programme | Every bridge in the repository with an owner and a removal date |
 | Vantmoor staff leave | Baseline knowledge lost | Acquired architects join the domain councils from month 3 |
@@ -186,6 +186,7 @@ This statement was signed at the first programme board after Day 1. Changes to t
 
 <!-- contract-signatures -->
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Appendix A.4 [@acq-handbook-a4] and Sections 16.6 [@acq-handbook-16-6], 16.7 [@acq-handbook-16-7] and 19.3 [@acq-handbook-19-3].
+- *Architecture Vision: Unified Commerce*, in the stock visibility case: the target this work extends to Vantmoor.
+- Due diligence report on Vantmoor's technology, June 2024: held by the integration programme director [@acq-assumptions].

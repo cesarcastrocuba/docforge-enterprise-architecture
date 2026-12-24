@@ -137,20 +137,7 @@ Most workloads are retired or moved onto a Quillmere system: the integration str
 
 # Waves and Schedule {#sec-waves_and_schedule}
 
-The three waves are the three tranches: wave 1 stabilizes Day 1, wave 2 moves commerce, wave 3 moves operations [@acq-handbook-16-7]. @fig-transition marks every item that is new, moved or retired.
-
-```diagram
-type: deployment
-id: fig-transition
-title: "The transition, all three waves"
-alt: "The transition view marks the webshop, the Vantmoor ERP and the Vantmoor tills as retired, with the partner hosting, the colocation hall and Vantmoor's landing zone; the supplier portal as moving from Vantmoor's landing zone to Quillmere's; and the standard store profile as new in the Vantmoor stores."
-orientation: landscape
-spacing: auto
-key: right
-relation_labels: hidden
-model: ../model/vantmoor.yaml
-view: {transition: true, level: 3, at: {webshop: [0, 0], customers: [0, 1], commerce: [0, 2], portal: [0, 3], vm-erp: [1, 1], q-erp: [1, 2], vm-portal: [2, 0], vm-pos: [2, 1], std-pos: [2, 2]}}
-```
+The three waves are the three tranches: wave 1 stabilizes Day 1, wave 2 moves commerce, wave 3 moves operations [@acq-handbook-16-7].
 
 <!-- migration-waves -->
 
@@ -165,6 +152,21 @@ Dates are the plan; criteria decide. A wave that does not meet its exit criteria
 | 3 Consolidated operations | Wave 2 accepted; peak freeze over | 40 stores on the standard profile; HR on the group system; Vantmoor ERP and directory switched off; colocation hall empty | 2026-10-30 |
 
 : Entry and exit criteria per wave {#tbl-wave-criteria}
+
+@fig-transition marks every item that is new, moved or retired.
+
+```diagram
+type: deployment
+id: fig-transition
+title: "The transition, all three waves"
+alt: "The transition view marks the webshop, the Vantmoor ERP and the Vantmoor tills as retired, with the partner hosting, the colocation hall and Vantmoor's landing zone; the supplier portal as moving from Vantmoor's landing zone to Quillmere's; and the standard store profile as new in the Vantmoor stores."
+orientation: landscape
+spacing: auto
+key: right
+relation_labels: hidden
+model: ../model/vantmoor.yaml
+view: {transition: true, level: 3, at: {webshop: [0, 0], customers: [0, 1], commerce: [0, 2], portal: [0, 3], vm-erp: [1, 1], q-erp: [1, 2], vm-portal: [2, 0], vm-pos: [2, 1], std-pos: [2, 2]}}
+```
 
 # Dependencies {#sec-dependencies}
 
@@ -197,10 +199,25 @@ The customer cutover was planned for 6 October 2025. The first rehearsal, on 2 S
 | Day 0, 22:00 | Webshop to read-only; final account and order extract | Commerce domain | Extract counts match the source |
 | Day 1, 02:00 | Accounts loaded; matching applied; consent requests queued | Commerce domain | Every account in exactly one outcome |
 | 06:00 | Webshop addresses redirect to the checkout | Commerce domain | Sign-in and order tests pass for each outcome |
-| 08:00–20:00 | Watch sign-ins, orders and contact reasons hourly | Commerce domain, customer service | Failed sign-ins within threshold |
+| 08:00–20:00 | Watch sign-ins, orders and contact reasons hourly | Commerce domain, customer service | Failed sign-ins under 3%, failed payments under 1% |
 | Day 30 | Unanswered consent requests closed: accounts stay separate | Data protection officer | — |
 
 : Customer cutover runbook {#tbl-cutover}
+
+The rollback decision on the first day belongs to the programme director. It is taken when more than 3% of sign-ins or 1% of payments fail in two consecutive hours, or at once when any customer sees another customer's data. Rehearsal 2 is planned for 14 October 2025 on a full copy taken that week; if it fails, the cutover moves to January, after the peak freeze.
+
+The other cutovers follow the same pattern, each with its own point of no return [@acq-assumptions]:
+
+| Cutover | Planned | Owner | Go/no-go check | Point of no return |
+| :--- | :--- | :--- | :--- | :--- |
+| Supplier portal to the group landing zone | 11 October 2025, a Saturday | Supply chain domain | Purchase orders reach both ERPs in rehearsal | Old landing zone closed, 30 days later |
+| Card tokens and payment provider | 3 November 2025, with the customer cutover | Payments team | Token counts match at both providers; test payments and refunds pass | Vantmoor's token vault deleted at the end of its contract, January 2026 |
+| Stores, waves of 8 | 2 March, 13 April, 18 May, 22 June and 7 September 2026 | Store systems | Dress rehearsal passed; staff trained; old tills on site | Old tills removed after two weeks |
+| HR and payroll | May 2026 payroll | People systems | March and April payrolls run in parallel with no unexplained difference | First payroll filed from the group system |
+| One ledger | 1 September 2026, with a new month | Finance director | June and July closed in parallel; opening balances signed off | First month-end close on the group ledger |
+| Vantmoor ERP switch-off | 23 October 2026 | Programme director | No read or write for four weeks; archive restored in a test | Servers erased and the hall handed back |
+
+: Other cutovers {#tbl-other-cutovers}
 
 # Rollback {#sec-rollback}
 
@@ -211,7 +228,9 @@ Until the webshop is switched off in January 2026, every commerce cutover can be
 | 1 | Reporting feed | Monthly report from the Vantmoor ledger, as before Day 1 | None |
 | 2, before redirect | Account load | Discard the loaded accounts; webshop back to read-write | None |
 | 2, after redirect | Customer cutover | Turn off the redirect; replay new orders into the webshop | Orders placed since the redirect are replayed, not re-keyed |
+| 2 | Supplier portal | Address switched back to the old landing zone, kept for 30 days | Orders since the move copied back |
 | 3 | A store wave | The wave's 8 stores return to the old tills for its two weeks | Sales posted to the Vantmoor ERP as before |
+| 3 | Payroll and ledger | The next run or close is made on the old system | Entries since the cutover re-imported from the group system |
 
 : Rollback per wave {#tbl-rollback}
 
@@ -231,7 +250,7 @@ Once the Vantmoor ERP is switched off there is no rollback to it: the fix is for
 
 # Decommissioning {#sec-decommissioning}
 
-A system counts as retired only when it is switched off and its infrastructure is removed [@acq-handbook-16-7]. The webshop's partner contract ends in January 2026, and its data is archived under the legal hold rules. The Vantmoor ERP is switched off in October 2026 after the last store wave and the last Vantmoor payroll; its ledgers are archived read-only for the statutory period. The directory forest is removed when the last device has joined the group directory, and the colocation hall is handed back.
+A system counts as retired only when it is switched off and its infrastructure is removed [@acq-handbook-16-7]. Notice to the webshop's partner was given in July 2025, so the contract ends on 31 January 2026, and its data is archived under the legal hold rules. The Vantmoor ERP is switched off in October 2026 after the last store wave and the last Vantmoor payroll; its ledgers are archived read-only for the statutory period. The directory forest is removed when the last device has joined the group directory, and the colocation hall is handed back.
 
 # Risks {#sec-risks}
 
@@ -258,6 +277,7 @@ A system counts as retired only when it is switched off and its infrastructure i
 
 : Communication plan {#tbl-communication}
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Appendix A.4 [@acq-handbook-a4] and Sections 16.6 [@acq-handbook-16-6] and 16.7 [@acq-handbook-16-7].
+- *Architecture Roadmap*: the work packages, the bridges and the budget behind these waves.
+- *Gap Analysis*: the building blocks each workload closes.

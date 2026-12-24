@@ -85,7 +85,7 @@ planning; the later data centre waves in detail.
 
 | Role | Interest | Decision rights |
 | --- | --- | --- |
-| Chief financial officer (sponsor) | A safe finance cutover; the business case | Approves each slice cutover (A) |
+| Finance director (sponsor) | A safe finance cutover; the business case | Approves each slice cutover (A) |
 | Chief architect | Modernization architecture | Responsible for the architecture; chairs the programme design authority (R) |
 | Enterprise architecture board | Escalated decisions | Decided three of the 23 programme decisions (A) |
 | Head of cloud platform | Landing zone and wave 1 | Delivers the migration waves (R) |
@@ -138,10 +138,10 @@ Open questions:
 | Software architecture document for the order and stock slice | Domain teams, design authority | How order and stock are built to replace the ERP's functions |
 | Decision records 0003 and 0004 | Enterprise architecture board | Build or buy per slice; retiring unused reports |
 | Migration plan for wave 1 of the data centre exit | Head of cloud platform, risk | Strategy per application, resilience and exit |
-| Total cost of ownership | Chief financial officer | Retain, replace in one go, or retire in slices |
+| Total cost of ownership | Finance director | Retain, replace in one go, or retire in slices |
 | Architecture contract | Integration partner, design authority | What the partner commits to for the finance slice |
 | Gap analysis of the three slices | Design authority, programme board | Which ERP functions each slice replaces, keeps or retires |
-| Business case for the ERP retirement | Chief financial officer, investment committee | Fund the three slices over the alternatives |
+| Business case for the ERP retirement | Finance director, investment committee | Fund the three slices over the alternatives |
 | Executive deck | Executive team | Approve the slices and their order |
 
 ## How the documents answer the brief

@@ -4,7 +4,7 @@ doc_type: "business-case"
 subtitle: "Five Case Model, outline business case"
 proposal: "Retire the legacy ERP in three slices and switch it off within its end of support"
 stage: "obc"
-sponsor: "Chief financial officer"
+sponsor: "Finance director"
 currency: "EUR thousand"
 discount_rate: 3.5
 version: "1.0.0"
@@ -62,7 +62,7 @@ Over the five-year horizon of the TCO the three slices cost about the same as re
 | :--- | :--- | :--- | :--- |
 | APIs in front of the ERP | Consumers use Orders, Stock Availability and finance APIs | Slices can move without breaking consumers | Chief architect |
 | Order and stock slice | Orders and stock leave the ERP | Store workarounds and stock spreadsheets stop | Head of customer operations |
-| Finance SaaS ERP | New close process designed with finance | Close from 8 to 5 working days | Chief financial officer |
+| Finance SaaS ERP | New close process designed with finance | Close from 8 to 5 working days | Finance director |
 | ERP switch-off | Licences end; servers removed in the final data centre wave | Licence, support and data centre costs stop | Chief information officer |
 
 : Benefits map {#tbl-benefits-map}
@@ -77,4 +77,4 @@ Spend peaks at about EUR 10.7 million in year 3, below the transformation budget
 
 # Management Case {#sec-management_case}
 
-The chief financial officer sponsors the programme; the chief architect chairs its design authority. Benefits are tracked by the finance sponsor against the benefits map. The architecture team reports the bridge register and the interface count every month, because they are the leading indicators that the switch-off, and the benefits that depend on it, will happen [@erp-handbook-19-6]. Each slice is rehearsed at least three times with a reconciliation signed by the business data owner [@erp-handbook-19-6].
+The finance director sponsors the programme; the chief architect chairs its design authority. Benefits are tracked by the finance sponsor against the benefits map. The architecture team reports the bridge register and the interface count every month, because they are the leading indicators that the switch-off, and the benefits that depend on it, will happen [@erp-handbook-19-6]. Each slice is rehearsed at least three times with a reconciliation signed by the business data owner [@erp-handbook-19-6].

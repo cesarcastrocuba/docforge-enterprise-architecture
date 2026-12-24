@@ -6,19 +6,19 @@ baseline: "Two retailers with separate commerce, ERP, stores and identity, joine
 target: "One retailer on Quillmere's commerce, finance and store platforms, with Vantmoor's supplier portal kept"
 horizon: "2024-Q4 to 2026-Q4"
 language: "en"
-date: "2025-05-09"
+date: "2025-09-26"
 diagram_style: "outline"
 data:
   work_packages: "data/work_packages.csv"
 document_control:
-  version: "1.1.0"
+  version: "1.2.0"
   status: "Approved"
   owner: "Chief architect"
   reviewers:
     - "Integration programme director"
     - "Commerce domain architect"
     - "Supply chain domain architect"
-    - "Chief financial officer"
+    - "Finance director"
   approvers:
     - "Chief operating officer"
   history:
@@ -29,7 +29,11 @@ document_control:
     - version: "1.1.0"
       date: "2025-05-09"
       author: "Chief architect"
-      changes: "Tranche 1 accepted; temporary bridges with removal dates; customer account migration flow; peak freeze dates for 2025"
+      changes: "Tranche 1 accepted; temporary bridges with removal dates; peak freeze dates for 2025"
+    - version: "1.2.0"
+      date: "2025-09-26"
+      author: "Chief architect"
+      changes: "After the first rehearsal of the customer account migration: matching and consent flow added; customer cutover moved four weeks, to 3 November 2025"
 ---
 
 # Context and Drivers {#sec-context_and_drivers}
@@ -106,7 +110,19 @@ Three transition architectures are mapped one-to-one to the programme's tranches
 
 : Transition plateaus {#tbl-plateaus}
 
-The tranches run from month 0 to 6, 6 to 15 and 15 to 24 [@acq-handbook-16-7]; the calendar dates are illustrative [@acq-assumptions].
+The tranches run from month 0 to 6, 6 to 15 and 15 to 24 [@acq-handbook-16-7]; the calendar dates are illustrative [@acq-assumptions]. The fixed budget of EUR 34 million is released tranche by tranche, on acceptance of the one before:
+
+| Item | EUR million | Largest cost |
+| :--- | ---: | :--- |
+| T1 Stable Day 1 | 6.5 | Network, identity, chart of accounts |
+| T2 Shared commerce | 13.0 | Product data, customer and payment migration, exit from the webshop partner |
+| T3 Consolidated operations | 11.5 | Tills and training for 40 stores, one ledger, ERP and hall exit |
+| Contingency, held by the programme board | 3.0 | — |
+| **Total** | **34.0** | |
+
+: Integration budget by tranche (illustrative) {#tbl-budget}
+
+About EUR 6 million of the EUR 15 million a year of synergies come from technology that is switched off [@acq-assumptions]. The webshop's hosting, the unsupported ERP and the hall make up most of it, so a retirement that slips costs the programme about EUR 0.5 million a month.
 
 ## T1 Stable Day 1 {#sec-plateau-t1}
 
@@ -116,7 +132,7 @@ Both businesses trade as before. They share a network with security controls, a 
 
 There is one product catalogue in the PIM, Vantmoor's customers order on Quillmere's checkout, and Vantmoor's webshop is retired [@acq-handbook-16-7]. Product data comes first: about 38,000 acquired items, about 11,000 of them duplicates, are consolidated into the PIM before any commerce migration [@acq-handbook-a4].
 
-Customer accounts move through a matching and consent process, shown in @fig-account-migration. An account whose email address is already used by a Quillmere account is never merged on the email alone.
+Customer accounts move through the matching and consent process of @fig-account-migration. It was added after the first rehearsal, in September 2025, found that 11% of Vantmoor's accounts share an email address with a Quillmere account [@acq-handbook-16-7]. An account whose email address is already used by a Quillmere account is never merged on the email alone.
 
 ```diagram
 type: swimlane
@@ -191,7 +207,7 @@ The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one brid
 
 | Dependency | Needed by | Owner | If late |
 | :--- | :--- | :--- | :--- |
-| Common chart of accounts | WP-07, WP-10, WP-14 | Chief financial officer | Product and payment work waits; tranche 2 moves |
+| Common chart of accounts | WP-07, WP-10, WP-14 | Finance director | Product and payment work waits; tranche 2 moves |
 | Group identity for every employee | WP-07, WP-08, WP-11, WP-16 | Identity team | Almost all of tranche 2 waits |
 | Clean product data in the PIM | WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
 | Peak freeze calendar | WP-08, WP-12, WP-13 | Programme director | A cutover moves past the freeze, never into it |
@@ -200,7 +216,7 @@ The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one brid
 
 | Risk | Effect | Response |
 | :--- | :--- | :--- |
-| Customer accounts collide | One customer sees another's order history | Rehearse the migration twice; matching and consent; rollback re-tested before each rehearsal |
+| Customer accounts collide | One customer sees another's order history | Found in the first rehearsal; matching and consent added; no cutover until the second rehearsal, planned for 14 October 2025, links no account without consent |
 | A store wave fails | A store cannot sell | Offline point-of-sale on the old profile kept for the wave's two weeks |
 | Bridges outlive the plan | Cost and fragility after the programme | Removal date per bridge, reviewed at every tranche end |
 | Vantmoor staff leave | Baseline knowledge lost | Acquired architects join the domain councils from month 3 |
@@ -213,6 +229,8 @@ One roadmap with three views (executive, portfolio, delivery) is published from 
 
 A tranche whose measure is not met stays open: the roadmap moves its dates instead of starting the next tranche early. The 41 exceptions opened for Vantmoor systems are each tied to the tranche in which the system is retired, and are reported with the roadmap [@acq-handbook-6-6].
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Appendix A.4 [@acq-handbook-a4] and Sections 6.6 [@acq-handbook-6-6] and 16.7 [@acq-handbook-16-7].
+- *Statement of Architecture Work*: the acceptance criteria of each tranche end.
+- *Gap Analysis*: the building blocks each work package closes.
+- *Migration Plan*: strategy, cutover and rollback per workload.

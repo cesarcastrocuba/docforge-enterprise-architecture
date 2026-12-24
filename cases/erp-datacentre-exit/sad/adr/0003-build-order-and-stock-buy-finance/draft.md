@@ -6,7 +6,7 @@ status: "accepted"
 date: "2025-09-19"
 decision_makers:
   - "Enterprise architecture board"
-  - "Chief financial officer"
+  - "Finance director"
 consulted:
   - "Programme design authority"
   - "Commerce and supply chain domain architects"
