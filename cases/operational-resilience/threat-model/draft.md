@@ -66,20 +66,20 @@ id: fig-dfd
 title: "Backup and recovery data flow"
 alt: "The backup administrator signs in with a hardware key to the recovery identity, which opens an administrative session on the backup service. In production, the production directory authenticates the store servers, which send their backup stream to the backup service. Inside the recovery domain the backup service writes locked copies to the immutable vault, reads them back for a restore, and records restore points and audit events in the catalogue and audit log."
 elements:
-  - {id: admin, kind: external, label: "Backup admin", at: [0, 0]}
-  - {id: recid, kind: process, label: "1. Recovery identity", at: [0, 1]}
-  - {id: storesrv, kind: process, label: "3. Store servers", at: [1, 0]}
-  - {id: backup, kind: process, label: "2. Backup service", at: [1, 1]}
-  - {id: vault, kind: store, label: "D1 Immutable vault", at: [1, 2]}
-  - {id: dir, kind: external, label: "Directory", at: [2, 0]}
-  - {id: catalog, kind: store, label: "D2 Catalogue, audit log", at: [2, 1]}
+  - {id: admin, kind: external, label: "Backup admin", at: [1, 1]}
+  - {id: recid, kind: process, label: "1. Recovery identity", at: [1, 2]}
+  - {id: storesrv, kind: process, label: "3. Store servers", at: [0, 1]}
+  - {id: backup, kind: process, label: "2. Backup service", at: [0, 2]}
+  - {id: vault, kind: store, label: "D1 Immutable vault", at: [0, 3]}
+  - {id: dir, kind: external, label: "Directory", at: [0, 0]}
+  - {id: catalog, kind: store, label: "D2 Catalogue, audit log", at: [1, 3]}
 boundaries:
   - {id: recovery, label: "Recovery domain", contains: [recid, backup, vault, catalog]}
   - {id: production, label: "Production", contains: [storesrv, dir]}
 relations:
   - {from: admin, to: recid, label: "sign-in"}
   - {from: recid, to: backup, label: "session"}
-  - {from: dir, to: storesrv, label: "authentication"}
+  - {from: dir, to: storesrv, label: "log-on"}
   - {from: storesrv, to: backup, label: "backups"}
   - {from: backup, to: vault, label: "copies"}
   - {from: vault, to: backup, label: "restore"}
@@ -162,6 +162,8 @@ The dates are illustrative [@res-assumptions].
 
 Security architecture reviewed the diagram and the threat list with the infrastructure team and the chief architect. The store systems restore test of 18 June 2025, run from the recovery domain with production identity treated as compromised, is the evidence for T-03, T-13, T-15 and T-29 [@res-handbook-a5]. The model is reviewed after every restore test, when the vault or the recovery domain changes, and after any security incident that touches backups.
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Appendix A.5 [@res-handbook-a5] and Section 15.5 [@res-handbook-15-5].
+- *Decision record 0002*: the separate recovery domain this model rates.
+- *Operational Resilience Plan*: the restore procedure and its measured times.
+- *Risk Register*: residual risks carried as R-11 and T-01.

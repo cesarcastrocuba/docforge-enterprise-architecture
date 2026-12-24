@@ -3,17 +3,17 @@ title: "Operational Resilience Plan: Important Business Services"
 doc_type: bcdr
 subtitle: "Impact tolerances, continuity strategies and scenario test results for six services"
 organisation: "Quillmere Retail Group"
-version: "1.2.0"
+version: "1.3.0"
 status: Approved
 owner: "Head of infrastructure"
 review_date: "2026-05-29"
 language: en
-date: "2025-11-28"
+date: "2026-01-30"
 diagram_style: classic
 data:
   services: "data/services.csv"
 document_control:
-  version: "1.2.0"
+  version: "1.3.0"
   status: "Approved"
   owner: "Head of infrastructure"
   reviewers:
@@ -26,7 +26,7 @@ document_control:
     - version: "1.0.0"
       date: "2024-11-29"
       author: "Head of infrastructure"
-      changes: "Six services and tolerances approved by the board; strategies per service; twelve scenarios"
+      changes: "Strategies per service, within the tolerances the board approved in June 2024; twelve scenarios"
     - version: "1.1.0"
       date: "2025-06-27"
       author: "Head of infrastructure"
@@ -35,13 +35,17 @@ document_control:
       date: "2025-11-28"
       author: "Head of infrastructure"
       changes: "Second payment provider; order services on warm standby after the first data centre exit wave; online ordering test passed within tolerance"
+    - version: "1.3.0"
+      date: "2026-01-30"
+      author: "Head of infrastructure"
+      changes: "Click and collect also depends on store systems, found in the risk register review; its result changed from pass to partial; workaround and closing date added"
 ---
 
 # Scope and Context {#sec-scope_and_context}
 
 This plan covers the six important business services of Quillmere Retail Group, including the acquired Vantmoor stores: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [@res-handbook-15-7]. It covers the shared technology they depend on (order services, payment authorization and store systems) and the recovery path that restores them after a destructive attack.
 
-The operational resilience regulation requires the retailer to identify important business services, set impact tolerances, map dependencies, test against severe but plausible scenarios and remediate vulnerabilities [@res-handbook-15-7]. The regulation applies from 1 January 2026 [@res-assumptions].
+The operational resilience regulation requires the retailer to identify important business services, set impact tolerances, map dependencies, test against severe but plausible scenarios and remediate vulnerabilities [@res-handbook-15-7]. The regulation applies from 1 January 2026 [@res-assumptions]. It is modelled on the rules for financial firms, such as the FCA's PS21/3, which uses the same steps [@res-fca-ps21-3].
 
 The plan is written for three readers: the chief risk officer, who presents the self-assessment to the board; the head of infrastructure, who runs the tests; and the business owners, who own the workarounds when technology fails. It replaces the per-application disaster recovery plans as the reference for the six services; those plans remain for the applications themselves.
 
@@ -49,11 +53,13 @@ The plan is written for three readers: the chief risk officer, who presents the 
 
 # Business Impact Analysis {#sec-business_impact_analysis}
 
-Each service's impact tolerance was set in workshops with its business owner from the harm to customers, not from what the systems could do: four hours for online ordering and two hours for store sales, with offline point-of-sale [@res-handbook-15-7]. The tolerance is the maximum tolerable period of disruption; every recovery objective sits inside it.
+Each service's impact tolerance was set in workshops with its business owner from the harm to customers, not from what the systems could do: four hours for online ordering and two hours for store sales, with offline point-of-sale [@res-handbook-15-7]. The tolerance is the maximum tolerable period of disruption, and every service's own recovery objective sits inside it. One dependency does not: click and collect tolerates 8 hours, but the store systems it needs are restored in 12.
 
 <!-- bcdr-bia -->
 
-The tolerances other than online ordering and store sales, and all recovery objectives, are illustrative [@res-assumptions]. The three shared dependencies are listed as their own rows, because every service that uses them inherits their recovery time.
+The tolerances other than online ordering and store sales, and all recovery objectives, are illustrative [@res-assumptions]. The three shared dependencies are listed as their own rows, because every service that uses them inherits their recovery time unless it has a workaround.
+
+**The click and collect gap.** The order services recover in 1 hour, so customers can place collection orders again well inside the tolerance. Handing them over needs the store servers, which hold the shelf location of each parcel. After ransomware on store systems a store could be without them for 12 hours, 4 hours beyond the tolerance. Until 30 June 2026 the workaround is a collection list that the order services send every 30 minutes to a printer outside the store network; it covers parcels already in the store, and new collection orders are paused. After that date the store picking application reads collections directly from the order services and the dependency is removed. The risk register carries it as R-13 [@res-assumptions].
 
 The layered resilience view in the repository traces the six services through 23 applications, interfaces, infrastructure, locations and 17 suppliers [@res-handbook-15-7]. It is generated from the repository, so the mapping changes when the estate does.
 
@@ -83,7 +89,7 @@ relations:
   - {from: providers, to: payauth, kind: serving}
 ```
 
-The physical layer of the repository's view adds the main distribution centre, an open vulnerability with no alternative pick location yet (see the dependencies below).
+The physical layer of the repository's view adds the main distribution centre, an open vulnerability: stores can take over only about 30% of its peak online volume (see the dependencies below).
 
 # Risk Assessment {#sec-risk_assessment}
 
@@ -95,18 +101,18 @@ Twelve severe but plausible scenarios were defined and each was exercised in a t
 | Cloud region outage | Online ordering, click and collect | Order services in one region | Warm standby in a second region |
 | Ransomware encrypting store systems | Store sales, replenishment, click and collect | Backup administration in the same directory as store systems | Separate recovery domain and immutable vault |
 | Failure of the payment provider | Online ordering, store sales, refunds | One provider for every channel | Second payment provider |
-| Loss of the main distribution centre | Online ordering, replenishment | No alternative pick location for online orders | Open: ship-from-store for online orders in the region |
+| Loss of the main distribution centre | Online ordering, replenishment | Stores can pick about 30% of its peak online volume | Open: more ship-from-store capacity in each region |
 
 : Scenarios that shaped the plan {#tbl-scenarios}
 
-Nine vulnerabilities were found and placed on the roadmap [@res-handbook-15-7]. The risk register carries them with scores, owners and treatments.
+Nine vulnerabilities were found and placed on the roadmap [@res-handbook-15-7]; seven are remediated. The risk register carries them with scores, owners and treatments.
 
 # Continuity Strategies {#sec-continuity_strategies}
 
 Resilience tiers follow each service's tolerance; a multi-region redesign of all 23 applications was rejected as disproportionate [@res-handbook-15-7].
 
-- **Online ordering and click and collect: warm standby.** After the first data centre exit wave, the order services run on the primary cloud with a scaled-down standby in a second region, promoted on failover.
-- **Store sales and payment: every store is its own site.** Tills sell offline for at least two hours and forward sales when the network returns; payment is authorized by either of two providers.
+- **Online ordering and click and collect: warm standby.** After the first data centre exit wave, the order services run on the primary cloud with a scaled-down standby in a second region, promoted on failover. Click and collect also needs the store systems at hand-over, as described above.
+- **Store sales and payment: every store is its own site.** Tills sell offline for a full trading day, proven for 12 hours in 20 stores on 8 October 2025, and forward sales when the network returns; payment is authorized by either of two providers.
 - **Customer refunds: backup and restore, with a manual workaround.** Refunds queue in the order services and are paid when payment authorization returns; the call centre can issue a refund voucher.
 - **Store replenishment and store systems: backup and restore.** Store servers are restored from the immutable vault; until then stores order by a manual list, which is the vulnerability still open.
 - **Supplier payment: backup and restore.** A day's delay is within tolerance; payment files are re-run from the ERP.
@@ -193,16 +199,16 @@ messages:
 | :--- | :--- | :--- |
 | Declare; isolate store networks; stores to offline sales | 30 min | 25 min |
 | Sign in to the recovery domain; choose the last clean point | 30 min | 40 min |
-| Restore store servers into a clean segment, 20 stores at a time | 8 h | 7 h 10 min |
-| Rebuild store accounts; reconnect stores | 2 h | 1 h 25 min |
+| Restore the servers of 180 stores into a clean segment, in nine batches of 20 | 8 h | 7 h 10 min |
+| Rebuild store accounts; reconnect stores (40 in the test) | 2 h | 1 h 25 min |
 | Store operations confirms ordering and receiving | 1 h | 20 min |
-| Total | 12 h | 9 h 40 min: pass |
+| Total | 12 h | 10 h 00 min: pass |
 
 : Store systems restore, objective and measured {#tbl-restore-steps}
 
-The measured times are illustrative [@res-assumptions]. The change was in place before this test, which then succeeded within tolerance [@res-handbook-a5].
+The measured times are illustrative [@res-assumptions]. The test has two limits: 140 stores were not reconnected, and Vantmoor's 40 stores were left out because their old tills are replaced during 2026. The next test, in June 2026, covers both. The change was in place before this test, which then succeeded within tolerance [@res-handbook-a5].
 
-**Order services failover.** Promote the standby database in the second region, scale out the standby services, move traffic in global DNS and run order smoke tests. A first test on 2025-04-23, before the data centre exit wave, took about seven hours and failed; the repeat on 2025-11-12 recovered in 2 hours 50 minutes [@res-assumptions].
+**Order services failover.** Promote the standby database in the second region, scale out the standby services, move traffic in global DNS and run order smoke tests. A first test on 2025-04-23, before the data centre exit wave, took about seven hours and failed; the repeat on 2025-11-12 recovered the order services in 50 minutes and online ordering as a whole, with its smoke tests, in 2 hours 50 minutes [@res-assumptions].
 
 # Roles and Communication {#sec-roles_and_communication}
 
@@ -233,7 +239,8 @@ The measured times are illustrative [@res-assumptions]. The change was in place 
 | Recovery domain | Every restore after an attack | Sealed break-glass credentials held by the chief information security officer |
 | Primary cloud provider | Order services, vault, recovery domain | Warm standby in a second region; exit plan for the provider |
 | Two payment providers | Online ordering, store sales, refunds | Each provider takes the full load; tested quarterly |
-| Main distribution centre | Online ordering, replenishment | Open vulnerability: no alternative pick location yet |
+| Store systems | Replenishment, click and collect at hand-over | Manual lists; collection list printed outside the store network |
+| Main distribution centre | Online ordering, replenishment | Open vulnerability: stores can pick about 30% of its peak online volume |
 | 17 mapped suppliers | All six services | Contract clauses for notification and recovery; tested in two scenarios |
 
 : Dependencies of the recovery {#tbl-dependencies}
@@ -244,7 +251,7 @@ Tabletop exercises covered all twelve scenarios; technical tests covered failove
 
 <!-- bcdr-tests -->
 
-Store replenishment is marked partial: store servers were restored within their objective, but replenishment relied on manual lists that missed fresh products in two test stores [@res-assumptions]. Offline replenishment is one of the two vulnerabilities still open.
+Two services are marked partial. Click and collect passed the failover of its order services, but its hand-over without store systems has not been tested; the test is planned for April 2026. For store replenishment, store servers were restored within their objective, but replenishment relied on manual lists that missed fresh products in two test stores [@res-assumptions]. Offline replenishment is one of the two vulnerabilities still open.
 
 # Maintenance and Review {#sec-maintenance_and_review}
 
@@ -252,6 +259,8 @@ The plan is reviewed after every test, after every incident that invoked it, whe
 
 Tier 1 services are tested twice a year and the others once [@res-assumptions]. A failed test is reported to the chief risk officer within a week, with a treatment and a date for the repeat.
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Appendix A.5 [@res-handbook-a5] and Sections 15.6 [@res-handbook-15-6] and 15.7 [@res-handbook-15-7].
+- *Decision record 0002*: why recovery administration left the production directory.
+- *Threat Model: Backup and Recovery Path*: the threats to the restore this plan depends on.
+- *Risk Register*: scores, owners and due dates of the open items.

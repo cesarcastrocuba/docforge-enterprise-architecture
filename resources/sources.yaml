@@ -193,6 +193,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-08"
     url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch18-enterprise-architecture-governance.qmd"
+  - id: res-fca-ps21-3
+    title: "PS21/3 Building operational resilience"
+    publisher: "Financial Conduct Authority"
+    date: "2021-03-29"
+    url: "https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience"
   - id: res-assumptions
     title: "Operational resilience case: illustrative assumptions (cases/operational-resilience/assumptions.yaml)"
     publisher: "DocForge enterprise architecture examples"

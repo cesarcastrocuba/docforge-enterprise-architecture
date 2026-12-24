@@ -68,7 +68,7 @@ The decision becomes a standard for all important services: **recovery administr
 
 ## Confirmation {#sec-confirmation}
 
-The standard was added to the combined architecture and security checklist and, where possible, to policies in the landing zone [@res-handbook-18-4]. Evidence:
+The standard goes into the combined architecture and security checklist by the end of March 2025 and, where possible, into policies in the landing zone by the end of May [@res-handbook-18-4]. The decision is confirmed by this evidence:
 
 | Evidence | When | Expected |
 | :--- | :--- | :--- |
@@ -80,9 +80,9 @@ The standard was added to the combined architecture and security checklist and, 
 
 : Confirmation of the decision {#tbl-confirmation}
 
-The change was in place before the technical restore test, which then succeeded within tolerance; the resilience self-assessment recorded the vulnerability as remediated with evidence [@res-handbook-a5].
+The change must be in place by 30 May 2025, before the technical restore test. If the test needs any production identity, the vulnerability stays open in the risk register and this record is reviewed. When the test passes, the resilience self-assessment records the vulnerability as remediated, with the test report as evidence [@res-handbook-a5].
 
-Review trigger: a new important business service with its own backup technology, or a change of backup provider.
+Other review triggers: a new important business service with its own backup technology, or a change of backup provider.
 
 # Pros and Cons of the Options {#sec-pros_and_cons}
 
