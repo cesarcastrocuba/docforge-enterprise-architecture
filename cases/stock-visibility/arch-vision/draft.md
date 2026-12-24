@@ -156,7 +156,7 @@ The cancellation, lead-time and freshness baselines are the first measurements o
 | Risk | Mitigation |
 | :--- | :--- |
 | "Unified commerce" is read as a single platform with a larger budget | Definition and out-of-scope list in the vision; the finance director reviews them before the budget meeting |
-| Store staff do not trust system stock and keep their own buffers | Store operations in the minimum viable product; cycle counting and store dashboards in the epic's scope |
+| Store staff do not trust system stock and keep their own buffers | Store operations take part in the minimum viable product, which shows whether staff give up their buffers |
 | Stock events arrive late and orders are promised from sold stock | A 60-second freshness objective in the data contract, monitored from the first day of the minimum viable product; the region runs for eight weeks before the rollout is released |
 | The ERP team is asked to extend the ERP for new consumers | A decision record, due in April 2024, forbids new direct consumers; change data capture is the only new read path |
 | The head of e-commerce wants the storefront replaced first | The storefront is in a later transition; the outcome analysis shows the constraint is orchestration and stock |

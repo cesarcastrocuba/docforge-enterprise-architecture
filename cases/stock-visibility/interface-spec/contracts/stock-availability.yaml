@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: STOCK-AVAILABILITY-v1
-  version: 1.2.0
+  version: 1.3.0
   summary: Available stock by product, location and channel, from the stock data product
   description: |
     The authoritative schema of the Stock Availability API product, owned by the
@@ -48,7 +48,7 @@ paths:
                 channel: "click-and-collect"
                 rule_version: "cc-7"
                 locations:
-                  - {location_id: "S-0412", available: 6, status: "AVAILABLE", data_age_seconds: 21}
+                  - {location_id: "S-0412", available: 6, status: "AVAILABLE", data_age_seconds: 21, closes_at: "2025-03-28T20:00:00+01:00"}
                   - {location_id: "S-0388", available: 0, status: "OUT_OF_STOCK", data_age_seconds: 34}
                   - {location_id: "S-0102", available: 3, status: "STALE", data_age_seconds: 412}
         "401":
@@ -146,6 +146,10 @@ components:
           type: integer
           minimum: 0
           description: Age of the newest heartbeat whose movements have all been applied
+        closes_at:
+          type: [string, "null"]
+          format: date-time
+          description: The store's next closing time; null while it is closed, absent for a distribution centre
     ProductAvailability:
       type: object
       required: [product_id, channel, rule_version, locations]

@@ -3,7 +3,7 @@ title: "STOCK-AVAILABILITY-v1: Stock Availability API Product"
 subtitle: "Interface control document for reading available stock by product, location and channel"
 doc_type: "interface-spec"
 interface_id: "STOCK-AVAILABILITY-v1"
-version: "1.2.0"
+version: "1.3.0"
 provider: "Stock data product team (Supply Chain domain)"
 consumers:
   - "Order orchestration service"
@@ -17,9 +17,9 @@ sla:
   latency_p95_ms: 150
   throughput: "2,500 requests per second at peak, all consumers"
 language: "en"
-date: "2025-01-24"
+date: "2025-03-28"
 document_control:
-  version: "1.2.0"
+  version: "1.3.0"
   status: "Approved"
   owner: "Stock data product owner"
   reviewers:
@@ -41,6 +41,10 @@ document_control:
       date: "2025-01-24"
       author: "Stock data product team"
       changes: "STALE status and data age per location, measured on heartbeats; rule version in every response"
+    - version: "1.3.0"
+      date: "2025-03-28"
+      author: "Stock data product team"
+      changes: "Optional closing time per store, after orders were sourced to stores that had just closed"
 ---
 
 # Overview and Parties {#sec-overview}
@@ -52,7 +56,7 @@ This document is the interface control document between the provider and its con
 - **Provider:** the stock data product team; the product owner is accountable for the contract, the supply chain director for the data.
 - **Consumers:** registered by name in the API catalogue. Order orchestration is the critical consumer; its availability objective sets this product's.
 - **Contract:** the OpenAPI specification at `contracts/stock-availability.yaml`.
-- **Version:** 1.2.0, following Semantic Versioning 2.0.0.
+- **Version:** 1.3.0, following Semantic Versioning 2.0.0.
 
 <!-- standards -->
 
@@ -98,7 +102,8 @@ The table is generated from the OpenAPI contract named in the front matter.
   "rule_version": "cc-7",
   "locations": [
     { "location_id": "S-0412", "available": 6,
-      "status": "AVAILABLE", "data_age_seconds": 21 },
+      "status": "AVAILABLE", "data_age_seconds": 21,
+      "closes_at": "2025-03-28T20:00:00+01:00" },
     { "location_id": "S-0102", "available": 3,
       "status": "STALE", "data_age_seconds": 412 } ] }
 ```
@@ -117,11 +122,12 @@ The table is generated from the OpenAPI contract named in the front matter.
 | `available` | integer | Units that can be promised now under the channel's rule; never negative |
 | `status` | string | `AVAILABLE`, `OUT_OF_STOCK` or `STALE` |
 | `data_age_seconds` | integer | Age of the newest complete heartbeat from the location |
+| `closes_at` | string or null | Optional. The store's next closing time; null while it is closed, absent for a distribution centre |
 | `rule_version` | string | Version of the channel stock rule applied |
 
 : Response fields {#tbl-stock-fields}
 
-A consumer must treat `STALE` as not promisable, whatever `available` says; the figure is returned for diagnosis only. Every location sends a heartbeat each 60 seconds with the sequence number of its last movement, so a closed store reports a low age and a stalled publisher becomes `STALE` after 300 seconds; a fresh answer is therefore no proof that the store is open, and opening hours stay in the consumer's sourcing rules [@stock-assumptions]. A consumer must ignore fields it does not know, and treat an unknown `status` as `STALE`.
+A consumer must treat `STALE` as not promisable, whatever `available` says; the figure is returned for diagnosis only. Every location sends a heartbeat each 60 seconds with the sequence number of its last movement, so a closed store reports a low age and a stalled publisher becomes `STALE` after 300 seconds; a fresh answer is therefore no proof that the store is open. For that the consumer reads `closes_at`. The opening hours stay mastered in the store system and the data product publishes them; what to do with a store about to close is the consumer's rule, and order orchestration leaves out a store within an hour of closing [@stock-handbook-9-6] [@stock-assumptions]. A consumer must ignore fields it does not know, and treat an unknown `status` as `STALE`.
 
 # Errors {#sec-errors}
 
@@ -178,3 +184,4 @@ The major version is in the path (`/stock/v1`). Adding an optional field, a chan
 | 1.0.0 | 2024-06-14 | Product availability by location for the minimum viable product region |
 | 1.1.0 | 2024-10-04 | Batch query for basket promising; marketplace channel |
 | 1.2.0 | 2025-01-24 | STALE status and data age per location, measured on heartbeats, after the first busy weekend; rule version in every response |
+| 1.3.0 | 2025-03-28 | Optional field `closes_at` per store, after the first week of ship from store in every store |

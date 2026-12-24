@@ -71,7 +71,7 @@ The SaaS option has a low first-year cost but the highest five-year cost once in
 | Stock data product | Promise from one stock view | Fewer cancellations | Head of customer operations |
 | Stock Availability API | Ship from store | Faster delivery | Head of customer operations |
 | Orchestration rules | Source from the nearest location with stock | Lower safety stock | Supply chain director |
-| Store dashboards | Staff trust the figures | Less manual correction | Store operations director |
+| Stock events from every store | Staff stop correcting stock by hand | Less manual correction | Store operations director |
 
 : Benefits map {#tbl-benefits-map}
 

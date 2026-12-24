@@ -217,7 +217,8 @@ The handbook follows the case through its first two years:
   sends each minute, so a quiet or closed store does not look stale *(assumed)*.
 - **The minimum viable product.** In one region of 30 stores the single view reached
   70%, but cancellations fell less than expected because store staff kept their own
-  buffers. Cycle counting and store dashboards were added before full rollout
+  buffers. The benefits map had underestimated that change. Cycle counting and store
+  dashboards were added, paid from the epic's contingency, before full rollout
   *(handbook 17.6)*.
 - **The outcome.** Six months after full rollout, 84% of online orders were promised from the single view; cancellations fell from 6.5% to 2.1% of all online orders; ship from store fell from about 52 to 24 hours *(handbook 10.8, 17.6)*. Ship-from-store orders alone had reached 2.1% and 24 hours by June 2025, three months after the rollout *(handbook 9.6; dates assumed)*.
 

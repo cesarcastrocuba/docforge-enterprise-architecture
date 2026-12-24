@@ -72,3 +72,8 @@ assumptions:
     used_in: [value-stream, deck]
     why: "The handbook gives the measures of the ship-from-store flow (52 to 24 hours, 11 to 6 handoffs) but not the stage breakdown."
     status: proposed
+  - id: closing-time-field
+    value: "version 1.3.0 of the Stock Availability API, 28 March 2025: optional field closes_at per store; opening hours stay mastered in the store system"
+    used_in: [interface-spec, value-stream]
+    why: "The handbook (9.6) says the hours were added to the stock data product, not how or when consumers read them."
+    status: proposed

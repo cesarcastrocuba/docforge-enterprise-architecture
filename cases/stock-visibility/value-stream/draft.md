@@ -88,4 +88,4 @@ The future state routes orders through the orchestration service instead of the 
 
 Adding staff for online picking in the largest stores was rejected: picking was 12 minutes of a 52-hour lead time [@stock-handbook-9-6]. An hourly batch was used for six weeks as an interim measure and kept off the roadmap.
 
-In the first week after go-live, orders sourced to stores that had just closed waited until the next morning: the sourcing rules did not know store opening hours. The hours were added to the stock data product, and stores within an hour of closing are excluded [@stock-handbook-9-6].
+In the first week after go-live, orders sourced to stores that had just closed waited until the next morning: the sourcing rules did not know store opening hours. The hours, which a separate store system holds, were added to the stock data product, and orchestration now excludes stores within an hour of closing [@stock-handbook-9-6]. Version 1.3 of the Stock Availability API carries each store's next closing time [@stock-assumptions].

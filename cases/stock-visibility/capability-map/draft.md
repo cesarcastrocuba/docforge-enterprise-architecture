@@ -166,7 +166,7 @@ All 150 applications are classified against level-2 capabilities in the reposito
 1. **Make stock a data product first.** Stock Visibility is the precondition of every other increment: orchestration cannot promise from stock it cannot see. Fund the stock data product and its API in the first year.
 2. **Move orchestration out of the ERP.** Build Order Orchestration as a differentiating capability, with sourcing, promising and routing named at level 3, so they leave the ERP before it is retired.
 3. **Consolidate Order Capture after orchestration.** Reducing capture from four applications to two is easier once every channel hands orders to the same orchestration.
-4. **Raise Store Fulfilment with store operations, not only systems.** Store staff must trust system stock; cycle counting is part of the increment.
+4. **Raise Store Fulfilment with store operations, not only systems.** Store staff must trust system stock before they give up their own buffers.
 5. **Map the acquired retailer onto this structure after Day 1**, and review the choice of a generic model over a retail reference model then, when comparison between the two companies matters [@stock-handbook-8-6].
 
 The map changes only through a change request and is versioned; the assessment is repeated each year before the portfolio cycle.
