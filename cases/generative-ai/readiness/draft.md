@@ -7,7 +7,7 @@ review_date: "2026-02-20"
 launch_date: "2026-03-02"
 decision: "go-with-conditions"
 reviewers:
-  - "Chief architect"
+  - "Supply chain domain architect (lead of the architecture review)"
   - "Head of customer operations"
   - "Security architecture"
   - "Data protection officer"
@@ -85,7 +85,8 @@ The rollback is a mode switch, not a redeployment: in hand-over-all mode every c
 
 | Role | Decision |
 | :--- | :--- |
-| AI governance board (chief risk officer) | Go with conditions |
+| AI governance board (chief risk officer) | Go with conditions; the chief architect, who designed the service, did not vote |
+| Supply chain domain architect | Go with conditions; the four conditions of the architecture review are met |
 | Data protection officer | Go; no veto |
 | Head of customer operations | Go with conditions; OE-06 owned |
 | Security architecture | Go with conditions; SE-05 owned |

@@ -45,7 +45,30 @@ Kicker: What discovery found
 Source: [@gai-handbook, Section 22.6]
 
 Note:
-The two high-risk systems are HR features in purchased suites, where we are the deployer. The customer assistant is elevated: customer-facing with transparency obligations, but it does not decide on access to services. The AI Act's duty to tell people that they talk to an AI system (Regulation (EU) 2024/1689, Article 50) has applied since 2 August 2026; the assistant has done so since launch. The amending Regulation (EU) 2026/1744 of July 2026 moved the obligations for high-risk uses in employment to 2 December 2027, so the two HR systems have more time; their owners keep the original plan.
+The two high-risk systems are HR features in purchased suites, where we are the deployer. The customer assistant is elevated: customer-facing with transparency obligations, but it does not decide on access to services.
+
+---
+
+<!-- layout: cards -->
+Kicker: What the law asks
+# We meet the AI Act's duty for the assistant; the HR systems have until 2027
+
+## The assistant
+- Must say that it is an AI system
+- In force since August 2026; done since launch [@gai-ai-omnibus]
+
+## Two HR systems
+- High-risk; we are the deployer
+- Rules moved to 2 December 2027 [@gai-ai-omnibus]
+
+## What we do
+- HR owners keep the original plan
+- New actions of the assistant are tiered again first
+
+Source: [@gai-ai-omnibus]
+
+Note:
+The duty to tell people that they talk to an AI system is Article 50 of the AI Act, Regulation (EU) 2024/1689 [@gai-ai-omnibus]. The amending regulation of July 2026 moved the obligations for high-risk uses in employment to 2 December 2027 [@gai-ai-omnibus]. The two HR systems have more time, and their owners keep the original plan.
 
 ---
 

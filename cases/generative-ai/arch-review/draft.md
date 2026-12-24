@@ -5,7 +5,7 @@ doc_type: "arch-review"
 system: "Customer answer service"
 review_date: "2025-12-10"
 reviewers:
-  - "Lead reviewer (chief architect)"
+  - "Lead reviewer (supply chain domain architect)"
   - "Chief risk officer"
   - "Data protection officer"
   - "Head of data"
@@ -21,18 +21,18 @@ document_control:
   status: "Reviewed"
   owner: "AI governance board"
   reviewers:
-    - "Chief architect"
+    - "Supply chain domain architect"
     - "Chief risk officer"
   approvers:
     - "AI governance board"
   history:
     - version: "1.0.0"
       date: "2025-12-10"
-      author: "Chief architect"
+      author: "Supply chain domain architect"
       changes: "Review of the answer service design before the customer experiment"
     - version: "1.1.0"
       date: "2026-01-16"
-      author: "Chief architect"
+      author: "Supply chain domain architect"
       changes: "AR-01 and AR-08 mitigated with evidence; AR-05 accepted with a manual check until June 2026"
 ---
 
@@ -56,13 +56,15 @@ The design follows the decision to build both assistants once, on the shared AI 
 
 The review followed the SEI Architecture Tradeoff Analysis Method (ATAM). Quality attributes use the ISO/IEC 25010:2023 vocabulary. It covered the answer service, its use of the AI platform, the policy knowledge base and the handover to agents; it did not cover the AI platform's own design, which has its own review, or the customer service SaaS product.
 
+**Who reviewed.** The chief architect wrote RFC 0001 with the customer service domain architect and took part in ADR-0005, so neither reviews it here. The supply chain domain architect led the review: they know the Orders API and the stock data product and had no part in the design. The chief architect is also a member of the AI governance board. In this review they presented the design and answered questions, and they did not rank findings or vote on the verdict [@gai-assumptions].
+
 | Step | Date | Participants |
 | :--- | :--- | :--- |
 | Business drivers | 2025-12-02 | Head of customer operations, chief risk officer |
-| Architecture | 2025-12-02 | Customer service domain architect, assistant team lead |
-| Utility tree and ranking | 2025-12-03 | AI governance board with the AI platform team |
-| Analysis of high-importance scenarios | 2025-12-04 to 2025-12-05 | Board, assistant team, policy lead |
-| Findings and verdict | 2025-12-10 | AI governance board |
+| Architecture | 2025-12-02 | Chief architect and customer service domain architect present; assistant team lead |
+| Utility tree and ranking | 2025-12-03 | Lead reviewer, AI governance board without the chief architect, AI platform team |
+| Analysis of high-importance scenarios | 2025-12-04 to 2025-12-05 | Lead reviewer, board members, assistant team, policy lead |
+| Findings and verdict | 2025-12-10 | AI governance board on the lead reviewer's report; the chief architect does not vote |
 
 Evidence the board read: RFC 0001 and ADR-0005, the first evaluation report from the agent experiment, the tiering record, the data protection impact assessment draft and the list of indexed documents.
 

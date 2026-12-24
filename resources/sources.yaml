@@ -296,6 +296,11 @@ sources:
     publisher: "European Union"
     date: "2024-07-12"
     url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
+  - id: gai-ai-omnibus
+    title: "Regulation (EU) 2026/1744 amending Regulation (EU) 2024/1689 (Digital Omnibus on AI)"
+    publisher: "European Union"
+    date: "2026-07-24"
+    url: "https://eur-lex.europa.eu/eli/reg/2026/1744/oj"
   - id: gai-assumptions
     title: "Generative AI case: illustrative assumptions (cases/generative-ai/assumptions.yaml)"
     publisher: "DocForge enterprise architecture examples"

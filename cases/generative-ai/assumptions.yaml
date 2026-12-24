@@ -22,6 +22,16 @@ assumptions:
     used_in: [rfc, arch-review, lld, readiness, postmortem]
     why: "The handbook gives the outcome shares (34%, 18%) and a complaints threshold, not volumes or evaluation thresholds."
     status: proposed
+  - id: handling-time-target
+    value: "target for the agent copilot: average handling time 15% lower (reached: 18%)"
+    used_in: [case]
+    why: "The handbook gives the result of 18%, not the target set at the start."
+    status: proposed
+  - id: review-independence
+    value: "the architecture review led by the supply chain domain architect, who took no part in RFC 0001 or ADR-0005; the chief architect, a member of the AI governance board, presents the design and does not vote on it"
+    used_in: [arch-review, readiness]
+    why: "The handbook has the AI governance board review elevated systems and does not name the lead reviewer."
+    status: proposed
   - id: customer-actions
     value: "two customer actions with confirmation: start a return, request a goodwill voucher; vouchers of EUR 5 for 2 to 4 days late and EUR 10 from 5 days, one per order, three per customer in 12 months, EUR 3,000 a day in all; confirmation valid 10 minutes, action token 5 minutes, API timeout 5 seconds; 200 abuse attempts in the test"
     used_in: [rfc, arch-review, lld, readiness, case]
