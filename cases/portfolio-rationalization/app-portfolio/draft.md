@@ -55,7 +55,7 @@ The method follows the Gartner TIME model. Each application is scored from 1 to 
 
 **Business value** is judged against the capability the application realizes in the capability map: how important the capability is to the strategy, how many users depend on it, and whether another application already does the same. **Technical fit** is judged against the target: supported technology for the next three years, ability to move out of the data centre, integration through published APIs and events, and security posture [@port-handbook-11-7].
 
-Owners scored their applications; architects calibrated the scores in one session per domain, then across domains, so that a 4 in commerce means what a 4 in finance means. Annual cost is full cost: hosting, licences, support contracts and the engineering time spent keeping the application running, allocated by the cost model [@port-handbook-11-7]. Dispositions were then adjusted for contract dates and strategic importance; where an adjustment was made, the reason is recorded below.
+Owners scored their applications; architects calibrated the scores in one session per domain, then across domains, so that a 4 in commerce means what a 4 in finance means. Annual cost is full cost: hosting, licences, support contracts and the engineering time spent keeping the application running, allocated by the cost model [@port-handbook-11-7]. Each disposition was then checked against contract dates and strategic importance. In this estate the check changed dates and no decision: all 37 follow the rule, and the contract dates that matter are in the rationale below.
 
 # Application Catalog {#sec-catalog}
 
