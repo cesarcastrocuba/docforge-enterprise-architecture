@@ -52,7 +52,7 @@ assumptions:
     used_in: [migration-plan]
     why: "The handbook gives the tranche of each move, not its date or cutover."
     status: proposed
-    - id: application-dispositions
+  - id: application-dispositions
     value: "the 46 Vantmoor applications by group: webshop and add-ons 6, payment 1, order entry 3, product data tools 3, supplier portal 1, tills and store tools 6, reporting 1, finance tools 5, supply chain 4, HR 4, ERP 1, IT tools 9, two SaaS tools kept until 2027; 43 retired or replaced, 1 relocated, 2 kept"
     used_in: [migration-plan]
     why: "The handbook describes the main systems only; the count of 46 is itself assumed."
