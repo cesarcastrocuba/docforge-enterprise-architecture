@@ -32,7 +32,7 @@ pricing-promotion-planning,Pricing and Promotion Planning,2,pricing-promotion,2,
 promotion-execution,Promotion Execution,2,pricing-promotion,3,Commercial director,Promotion Engine; Store POS
 markdown-management,Markdown Management,2,pricing-promotion,2,Commercial director,ERP
 competitive-price-monitoring,Competitive Price Monitoring,2,pricing-promotion,2,Commercial director,Price Monitoring Service
-order-management,Order Management,1,,2,Chief operating officer,
+order-management,Order Management,1,,3,Chief operating officer,
 order-capture,Order Capture,2,order-management,2,Head of e-commerce,Checkout; Store POS; Marketplace Connector; Call-Centre Order Tool
 order-orchestration,Order Orchestration,2,order-management,1,Chief operating officer,ERP
 order-sourcing,Order Sourcing,3,order-orchestration,1,Supply chain director,ERP

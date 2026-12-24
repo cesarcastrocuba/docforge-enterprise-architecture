@@ -23,10 +23,14 @@ document_control:
   approvers:
     - "Chief operating officer"
   history:
+    - version: "0.9.0"
+      date: "2024-01-26"
+      author: "Business architect"
+      changes: "First baseline of lead time, sourcing accuracy and cancellations from system timestamps, for the unified commerce vision"
     - version: "1.0.0"
       date: "2024-09-27"
       author: "Business architect"
-      changes: "Current-state map, root causes and future state for ship-from-store orders"
+      changes: "Baseline confirmed by walking the flow and by process mining; current-state map, root causes and future state for ship-from-store orders"
     - version: "1.1.0"
       date: "2025-06-13"
       author: "Business architect"

@@ -60,7 +60,7 @@ Six options were on the long list. Four were compared in detail [@stock-handbook
 
 <!-- options-longlist -->
 
-Costs and benefits are incremental to business as usual, over six years from 2024. Costs include the data product team, the event streaming platform's allocated cost, ERP change data capture licences, store edge changes and, for the SaaS option, integration and per-order fees [@stock-handbook-17-6]. Benefits are fewer cancellations, faster delivery, lower safety stock and less manual stock correction.
+Costs and benefits are incremental to business as usual: the build year 2024 (year 0) and five years of operation. Costs include the data product team, the event streaming platform's allocated cost, ERP change data capture licences, store edge changes and, for the SaaS option, integration and per-order fees [@stock-handbook-17-6]. Benefits are fewer cancellations, faster delivery, lower safety stock and less manual stock correction.
 
 <!-- economic-appraisal -->
 
@@ -71,9 +71,33 @@ The SaaS option has a low first-year cost but the highest five-year cost once in
 | Stock data product | Promise from one stock view | Fewer cancellations | Head of customer operations |
 | Stock Availability API | Ship from store | Faster delivery | Head of customer operations |
 | Orchestration rules | Source from the nearest location with stock | Lower safety stock | Supply chain director |
-| Store dashboards | Staff trust the figures | Less manual correction | Head of stores |
+| Store dashboards | Staff trust the figures | Less manual correction | Store operations director |
 
 : Benefits map {#tbl-benefits-map}
+
+From year 2 the preferred option brings about EUR 3.6 million a year. The estimate starts from EUR 364 million of online revenue, 14% of the group's EUR 2.6 billion [@stock-assumptions]:
+
+| Benefit | How it is estimated | A year |
+| :--- | :--- | ---: |
+| Fewer cancellations | 3.5 points fewer cancelled orders (6.5% to 3%) are worth EUR 12.7 million of sales; 40% of those customers do not buy a replacement from Quillmere; 30% contribution margin | EUR 1.53 million |
+| Faster delivery | 0.5% more online orders at a 30% contribution margin | EUR 0.55 million |
+| Lower safety stock | EUR 10.5 million less stock at a 9% carrying cost | EUR 0.95 million |
+| Less manual correction | 2.5 hours a week in each of 180 stores at EUR 25 an hour | EUR 0.59 million |
+
+: Yearly benefits of the stock data product from year 2 {#tbl-benefit-estimate}
+
+Three tests show what the result depends on:
+
+| Test | Net present value |
+| :--- | ---: |
+| Base case | EUR 6.0 million |
+| Every benefit arrives one year later | EUR 2.6 million |
+| Benefits 25% lower in every year | EUR 2.4 million |
+| Cancellations do not fall at all | About zero |
+
+: Sensitivity of the preferred option {#tbl-sensitivity}
+
+The last row is the reason the rollout is not released on the share of orders promised from the single view alone: that share can rise while cancellations stay where they are, and the case then only breaks even.
 
 # Commercial Case {#sec-commercial_case}
 
@@ -81,10 +105,18 @@ The stock data product and the orchestration rules are built by internal teams. 
 
 # Financial Case {#sec-financial_case}
 
-The epic is funded from the portfolio, not as a project: the minimum viable product first, then the full rollout when the leading indicators hold. A contingency is held in the epic; after the minimum viable product the stock data product becomes a persistent product of the supply chain domain, funded as a product [@stock-handbook-17-6].
+The epic is funded from the portfolio, not as a project: the minimum viable product first, then the full rollout when the leading indicators hold. The first-year request is EUR 2.4 million: EUR 2.2 million of cost in year 0 and a contingency of EUR 0.2 million held in the epic. The order orchestration increment (EUR 3.6 million) and marketplace integration (EUR 1.4 million) are separate items of the same first-year budget of EUR 7.4 million [@stock-assumptions]; only the sourcing rules that read the stock view are paid for here. After the minimum viable product the stock data product becomes a persistent product of the supply chain domain, funded as a product [@stock-handbook-17-6].
 
 # Management Case {#sec-management_case}
 
 The chief operating officer is the senior responsible owner. Leading indicators (share of orders promised from the single view, data freshness) are reviewed monthly; lagging indicators (cancellations, delivery lead time) quarterly, comparing stores in the first region with stores not yet migrated [@stock-handbook-17-6]. Each benefit has an owner and a baseline.
 
-What happened: in the minimum viable product, 70% of orders were promised from the single view, but cancellations fell less than expected because store staff kept manual buffers. Cycle counting and store dashboards were added from the epic's contingency before the full rollout. After full rollout, 84% of online orders were promised from the single view and cancellations fell from 6.5% to 2.1% [@stock-handbook-17-6].
+The investment committee releases the full rollout at a review planned for early November 2024, after eight weeks in the region: first to about 100 stores before the December peak, then to the rest by March 2025. It asks for three results [@stock-assumptions]:
+
+| Evidence from the region | Release the rollout when | Otherwise |
+| :--- | :--- | :--- |
+| Online orders promised from the single view | At least 70% | Extend the region by one quarter |
+| Freshness of store sales | 60 seconds at the 95th percentile, four weeks in a row | No new store joins until it holds |
+| Cancellations for unavailable stock | Falling faster than in stores outside the region | Find the cause first; the contingency pays for the correction |
+
+: Conditions for releasing the full rollout {#tbl-release}

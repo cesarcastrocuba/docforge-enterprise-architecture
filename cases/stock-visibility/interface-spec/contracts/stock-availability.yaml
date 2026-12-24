@@ -7,8 +7,9 @@ info:
     The authoritative schema of the Stock Availability API product, owned by the
     Supply Chain domain. Quantities are available stock after open reservations,
     filtered by the channel's stock rule. Every location carries the age of its
-    data; a location whose data is older than five minutes is returned as stale
-    and must not be promised. Errors use RFC 9457 problem details.
+    data, counted from its newest complete heartbeat; a location whose data is
+    older than five minutes is returned as stale and must not be promised. Errors
+    use RFC 9457 problem details.
 servers:
   - url: https://api.quillmere.example/stock/v1
     description: Production, behind the API management gateway (illustrative)
@@ -50,12 +51,18 @@ paths:
                   - {location_id: "S-0412", available: 6, status: "AVAILABLE", data_age_seconds: 21}
                   - {location_id: "S-0388", available: 0, status: "OUT_OF_STOCK", data_age_seconds: 34}
                   - {location_id: "S-0102", available: 3, status: "STALE", data_age_seconds: 412}
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
         "422":
           $ref: "#/components/responses/Invalid"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /availability-queries:
     post:
       operationId: queryAvailability
@@ -71,7 +78,7 @@ paths:
             example:
               channel: "ship-from-store"
               product_ids: ["P-104233", "P-220871"]
-              location_ids: ["S-0412", "S-0388", "DC-NORTH"]
+              location_ids: ["S-0412", "S-0388", "S-0102"]
       responses:
         "200":
           description: One entry per product and location
@@ -79,10 +86,16 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/AvailabilityResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
         "422":
           $ref: "#/components/responses/Invalid"
         "429":
           $ref: "#/components/responses/TooManyRequests"
+        "503":
+          $ref: "#/components/responses/Unavailable"
 components:
   securitySchemes:
     oauth2:
@@ -132,7 +145,7 @@ components:
         data_age_seconds:
           type: integer
           minimum: 0
-          description: Age of the newest event received from the location
+          description: Age of the newest heartbeat whose movements have all been applied
     ProductAvailability:
       type: object
       required: [product_id, channel, rule_version, locations]
@@ -145,7 +158,7 @@ components:
           items: {$ref: "#/components/schemas/LocationAvailability"}
     AvailabilityQuery:
       type: object
-      required: [channel, product_ids]
+      required: [channel, product_ids, location_ids]
       properties:
         channel: {$ref: "#/components/schemas/Channel"}
         product_ids:
@@ -155,6 +168,7 @@ components:
           items: {type: string}
         location_ids:
           type: array
+          minItems: 1
           maxItems: 20
           items: {type: string}
     AvailabilityResult:
@@ -176,6 +190,24 @@ components:
         detail: {type: string}
         instance: {type: string}
   responses:
+    Unauthorized:
+      description: The access token is missing, expired or not valid
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+    Forbidden:
+      description: The client lacks the scope or is not registered for the channel
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
+    Unavailable:
+      description: The product cannot answer now; see Retry-After
+      headers:
+        Retry-After:
+          schema: {type: integer}
+      content:
+        application/problem+json:
+          schema: {$ref: "#/components/schemas/Problem"}
     NotFound:
       description: The product is not known to the PIM or not sold in the channel
       content:

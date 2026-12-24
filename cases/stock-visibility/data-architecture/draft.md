@@ -25,7 +25,7 @@ document_control:
     - version: "1.1.0"
       date: "2025-01-17"
       author: "Data architect, supply chain"
-      changes: "Freshness monitored per location and stale locations excluded, after the first busy weekend; cycle counts as a source after the minimum viable product; adoption status"
+      changes: "Heartbeat and freshness monitor per location, stale locations excluded, after the first busy weekend; cycle counts as a source after the minimum viable product; adoption status"
 ---
 
 # Scope {#sec-scope}
@@ -46,7 +46,7 @@ Quillmere organizes its data in four domains: Commerce, Merchandising, Supply Ch
 
 # Conceptual Model {#sec-conceptual_model}
 
-**Available stock** is the quantity of a **product** at a **location** that can be promised to a customer now, by **stock type** (sellable, reserved, damaged, in transit). It is derived from **stock movements** (sales, receipts, transfers, adjustments and **stock counts**) less open **reservations**. The definition comes from the enterprise information model, which has 42 concepts in 8 subject areas [@stock-handbook-10-8].
+**Available stock** is the quantity of a **product** at a **location** that can be promised to a customer now. The product keeps a position for each **stock type** (sellable, reserved, damaged, in transit), built from **stock movements** (sales, receipts, transfers, adjustments and **stock counts**). Available stock is the sellable position less open **reservations**; damaged stock and stock in transit are visible but never promised. The definition comes from the enterprise information model, which has 42 concepts in 8 subject areas [@stock-handbook-10-8].
 
 Channel views are **derived rules, not separate calculations** [@stock-handbook-10-8]. Stock available for click and collect, for ship from store or for a marketplace is the same available stock filtered by a **channel stock rule**, such as "exclude display items" or "keep two units for walk-in customers in small stores". Rules are versioned in a rule registry owned by Commerce; changing a rule never changes the underlying figure.
 
@@ -71,20 +71,21 @@ Channel views are **derived rules, not separate calculations** [@stock-handbook-
 type: dataflow
 id: fig-stock-flow
 title: "Stock data flow"
-alt: "Store systems publish sales and movements as events; the ERP's distribution-centre movements are captured by change data capture. Both feed the stock data product, which also reads reservations from order orchestration. The data product writes daily snapshots to the data platform and serves available stock through the Stock Availability API to the storefront and app, to order orchestration and to marketplaces."
+alt: "Store systems publish sales, movements and a heartbeat as events; the ERP's distribution-centre movements are captured by change data capture. Both feed the stock data product, which also reads its copy of the reservations that order orchestration publishes as events. The data product writes daily snapshots to the data platform and serves available stock through the Stock Availability API to the storefront and app, to order orchestration and to marketplaces."
 orientation: landscape
 elements:
   - {id: stores, kind: external, label: "Store systems", at: [0, 0]}
   - {id: erp, kind: external, label: "ERP", at: [2, 0]}
   - {id: product, kind: process, label: "1. Stock data product", at: [1, 1]}
-  - {id: reservations, kind: store, label: "D1 Reservations", at: [0, 1]}
+  - {id: reservations, kind: store, label: "D1 Reservations (copy)", at: [0, 1]}
   - {id: snapshots, kind: store, label: "D2 Daily snapshots", at: [2, 1]}
-  - {id: api, kind: process, label: "2. Stock Availability API", at: [1, 2]}
-  - {id: channels, kind: external, label: "Storefront and app", at: [0, 3]}
-  - {id: orchestration, kind: external, label: "Order orchestration", at: [1, 3]}
+  - {id: api, kind: process, label: "2. Stock API", at: [1, 2]}
+  - {id: channels, kind: external, label: "Storefront and app", at: [1, 3]}
+  - {id: orchestration, kind: external, label: "Order orchestration", at: [0, 3]}
   - {id: marketplaces, kind: external, label: "Marketplaces", at: [2, 3]}
 relations:
-  - {from: stores, to: product, label: "stock events"}
+  - {from: orchestration, to: reservations, label: "reservation events"}
+  - {from: stores, to: product, label: "stock events, heartbeat"}
   - {from: erp, to: product, label: "DC changes (CDC)"}
   - {from: reservations, to: product, label: "open reservations"}
   - {from: product, to: snapshots, label: "daily"}
@@ -93,6 +94,10 @@ relations:
   - {from: api, to: orchestration, label: "availability"}
   - {from: api, to: marketplaces, label: "availability"}
 ```
+
+Order orchestration owns reservations and publishes each change; the data product keeps a copy only to subtract them.
+
+**Heartbeats.** Every store publisher sends a heartbeat each 60 seconds through the same outbox and the same topic as its stock events, with the sequence number of the last movement it published. The change data capture connector does the same for each distribution centre. A heartbeat counts as complete when the product has applied every movement up to that number, and the age of a location's data is the age of its newest complete heartbeat. A store that is closed or sells nothing for an hour therefore stays fresh, while a stalled publisher or a lost event makes the store stale after five minutes [@stock-assumptions]. The age of the newest movement was considered first and rejected: every store would have become stale each night, and small stores several times a day.
 
 Lineage runs from the identifiers every movement carries: the product identifier from the PIM, the location identifier from the location master and the source system's movement identifier. An available-stock figure can be traced to the movements and reservations it was computed from, and a snapshot to the figures of that day.
 
@@ -107,7 +112,7 @@ Available stock is a critical data element with a steward and a published qualit
 | Dimension | Measure | Threshold | Owner |
 | :--- | :--- | :--- | :--- |
 | Timeliness | Time from a store sale to the change in available stock | 60 seconds | Stock data product team |
-| Timeliness, per location | Age of the newest event received from each location | Under 5 minutes, or the location is excluded from promising | Stock data product team |
+| Timeliness, per location | Age of the newest complete heartbeat of each location | Under 5 minutes, or the location is excluded from promising | Stock data product team |
 | Completeness | Active product-location pairs present | At least 99.5% | Stock data product team |
 | Accuracy | Difference between system stock and cycle counts, by store | Reported weekly; under 2% of counted lines (illustrative) | Store operations team |
 | Validity | Movements rejected to quarantine | Under 0.1% a day | Source system owners |
@@ -115,7 +120,7 @@ Available stock is a critical data element with a steward and a published qualit
 
 : Quality measures of the stock data product {#tbl-stock-quality}
 
-The freshness and completeness thresholds are the data contract's [@stock-handbook-10-8]; the five-minute rule was added after the first busy weekend, when a store's event publisher stalled for 40 minutes after a network fault and online orders were promised from stock already sold [@stock-handbook-10-8]. Orchestration now excludes a location whose data is older than five minutes [@stock-assumptions].
+The freshness and completeness thresholds are the data contract's [@stock-handbook-10-8]; the five-minute rule was added after the first busy weekend, when a store's event publisher stalled for 40 minutes after a network fault and online orders were promised from stock already sold [@stock-handbook-10-8]. Version 1.0 measured the newest event of the whole product, and 29 healthy stores kept that figure fresh while one was silent [@stock-assumptions]. Orchestration now excludes a location whose data is older than five minutes.
 
 # Metadata {#sec-metadata}
 
@@ -137,11 +142,22 @@ Available stock, movements and reservations are internal; they hold no personal 
 
 # Retention and Lifecycle {#sec-retention_and_lifecycle}
 
-Available stock is current state; its history lives in daily snapshots, kept for two years for forecasting and audit. Movements stay 30 days on the event stream, enough to rebuild the current state by replay; their financial record stays in the stock ledger for the statutory period. Reservations leave the active set when the order is fulfilled or cancelled.
+Available stock is current state; its history lives in daily snapshots, kept for two years for forecasting and audit. Movements stay 30 days on the event stream. The current state is rebuilt from the latest daily snapshot and a replay of the movements after it, so 30 days leave room to go back to an earlier snapshot when a rule or a movement was wrong; the rebuild is rehearsed every quarter. The financial record of a movement stays in the stock ledger for ten years. Reservations are held as a copy, which leaves the active set when order orchestration reports the order fulfilled or cancelled.
 
 # Integration and Interoperability {#sec-integration_and_interoperability}
 
-Consumers moved to the data product one by one: the orchestration service first, then the storefront and app, and the old channel-specific calculations were retired [@stock-handbook-10-8]. Within six months of full rollout, 84% of online orders were promised from the single view, above the 80% target [@stock-handbook-10-8].
+Consumers moved to the data product one by one: the orchestration service first, then the storefront and app, and the old channel-specific calculations are retired as their last consumer leaves [@stock-handbook-10-8]. The state at the date of this version [@stock-assumptions]:
+
+| Consumer | State in January 2025 | Next step |
+| :--- | :--- | :--- |
+| Order orchestration | Reads the product in about 100 stores; 70% of the first region's online orders promised from the single view [@stock-handbook-17-6] | All 180 stores by the end of March 2025 |
+| Storefront and app | Product pages of the same stores read the API | Web shop calculation retired in March 2025 |
+| Store systems, click and collect | First region only | Store calculation retired in March 2025, store by store |
+| Marketplace connector | Reads distribution-centre stock through the API since October 2024 | Connector's own calculation retired in March 2025 |
+
+: Consumers of the stock data product {#tbl-stock-adoption}
+
+The product is measured against the target of 80% of online orders promised from the single view by the end of 2025.
 
 Two alternatives were considered and rejected. Increasing the frequency of store updates to the ERP would have kept the ERP as the single source, tied stock visibility to a system due for replacement and still missed 60 seconds. A vendor inventory visibility product met most needs but required its own identifiers; the decision was deferred to the ERP replacement [@stock-handbook-10-8].
 
