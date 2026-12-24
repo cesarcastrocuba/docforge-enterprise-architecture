@@ -67,7 +67,7 @@ Quillmere's platform portfolio has four platforms, each with an owner: the devel
 
 # Architecture Overview {#sec-architecture_overview}
 
-@fig-road-containers shows what a team receives: its service in its own namespace, an API product in front of it, its own database, its identity and secrets, and telemetry going to its workspace. @fig-road-azure places the same road on Azure, Quillmere's primary provider in these examples; the handbook leaves cloud products open [@port-assumptions].
+@fig-road-containers shows what a team receives: its service in its own namespace, an API product in front of it, its own database, its identity and secrets, and telemetry going to its workspace.
 
 ```diagram
 type: c4-container
@@ -120,6 +120,8 @@ relations:
   - {from: aks, to: pg, label: "SQL", technology: "Private endpoint 5432"}
   - {from: aks, to: monitor, label: "Telemetry", technology: "OTLP"}
 ```
+
+@fig-road-azure places the same road on Azure, Quillmere's primary provider in these examples; the handbook leaves cloud products open [@port-assumptions].
 
 # Architecture Building Blocks {#sec-architecture_building_blocks}
 
