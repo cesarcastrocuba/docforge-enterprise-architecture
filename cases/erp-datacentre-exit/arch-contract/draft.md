@@ -131,14 +131,16 @@ Conformance is checked at four review points: solution design, integration build
 
 | Review point | Date | If a requirement is not met |
 | :--- | :--- | :--- |
-| Solution design | 2027-02-12 | No build of the affected integration until it is corrected |
+| Solution design | 2027-02-12 | The build is not released; the retailer may end the contract |
 | Integration build complete | 2027-09-17 | Rehearsals do not start |
 | First parallel close | 2028-02-14 | Correction and a repeated close; the cutover may move one month |
 | Go-live readiness | 2028-03-17 | No cutover; the next date is agreed under the change process |
 
 : Review points and their consequence [@erp-assumptions] {#tbl-review-points}
 
-The milestone payment for each review point is released only when its conformance requirements are met or a dispensation is recorded. If the first parallel close fails, the date moves once, to 1 May 2028. A second move would leave no time between the cutover and the end of the legacy ERP's support, so the finance director decides by 31 March 2028 whether to order a quarter of extended support.
+The milestone payment for each review point is released only when its conformance requirements are met or a dispensation is recorded. If the first parallel close fails, the date moves once, to 1 May 2028. A second move, to 1 June, would fall after the planned switch-off and leave one month before the legacy ERP's support ends. That is too short for a close on the new system with the old one still at hand, so the finance director decides by 31 March 2028 whether to reserve a quarter of extended support.
+
+The solution design review is also a stop point for the contract. Until it is passed, only the design is commissioned and paid for. The retailer releases the build after the review and after the order and stock slice has run through its first peak season; if either fails, it can end the contract with the design as the only payment due [@erp-assumptions].
 
 One dispensation was agreed before signature, and is the only one open at signature [@erp-handbook-19-6]:
 

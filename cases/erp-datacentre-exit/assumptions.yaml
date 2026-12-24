@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook gives the 35% outside the IT budget and rising extended support costs, not the amounts."
     status: proposed
   - id: order-platform-design
-    value: "order orchestration is the order management system moved in wave 1, extended; reservations owned by orchestration; recovery point 5 minutes and recovery time 1 hour for the order services, as in the operational resilience case; missing orders found from payment authorizations; alert thresholds; rehearsals in May, June and August 2026; opening stock counts of 500 products; 15 minutes before same-day collection is withdrawn"
+    value: "order orchestration is the order management system moved in wave 1, extended; reservations owned by orchestration; recovery point 5 minutes and recovery time 1 hour for the order services, as in the operational resilience case; missing orders found from each channel's record (order-journal below), cross-checked with payment authorizations; alert thresholds; rehearsals in May, June and August 2026; opening stock counts of 500 products; 15 minutes before same-day collection is withdrawn"
     used_in: [sad]
     why: "The handbook gives the disposition, the resilience tier and the three rehearsals; the design and its thresholds are illustrative."
     status: proposed
@@ -38,7 +38,7 @@ assumptions:
     why: "The handbook names four of the seven applications and the approaches by count; AWS is used as the illustrative exit target so the examples cover its icon pack."
     status: proposed
   - id: integration-partner
-    value: "the finance and procurement slice is implemented by a system integrator under a fixed-scope contract with architecture clauses; contract signed in October 2026"
+    value: "the finance and procurement slice is implemented by a system integrator under a fixed-scope contract with architecture clauses; contract signed in October 2026; until the solution design review of 12 February 2027 only the design is commissioned"
     used_in: [arch-contract]
     why: "The handbook describes supplier architecture clauses in general and the slice's SaaS disposition; the partner and dates are illustrative."
     status: proposed
@@ -52,8 +52,23 @@ assumptions:
     used_in: [business-case]
     why: "The handbook gives the three-slice decision and that about 35% of the ERP's cost sat outside the IT budget, but no cash flows."
     status: proposed
+  - id: funding-releases
+    value: "build cost of EUR 20.5 million released in four steps: 12.0 in July 2025, 1.5 in June 2026, 1.0 in October 2026 and 6.0 in February 2027, each with its gate"
+    used_in: [business-case, arch-contract]
+    why: "The handbook gives the order of the slices and the peak constraint, not the funding gates; the amounts are those of the TCO data file."
+    status: proposed
+  - id: erp-adapter
+    value: "in wave 1 an adapter on the integration platform takes over the writes to the ERP (orders, purchase orders, refunds) through a queue with the document number as idempotency key, and the ledger reads of payment reconciliation; checks every 15 minutes; alert when a write waits more than 15 minutes"
+    used_in: [migration-plan, sad]
+    why: "The handbook says that ERP interfaces were encapsulated before the move and does not describe the write path."
+    status: proposed
+  - id: order-journal
+    value: "the storefront, the app and the call centre write each order request to a journal in the second region before sending it, kept for seven days; marketplaces are read again through their order APIs; tills keep store orders for seven days"
+    used_in: [sad]
+    why: "The handbook gives the resilience tier, not how orders lost in an asynchronous failover are recovered."
+    status: proposed
   - id: gap-analysis-blocks
-    value: "Gap analysis of the three slices dated 12 September 2025: 22 building blocks grouped into work packages WP-1 to WP-5 with dates and owners"
+    value: "Gap analysis of the three slices dated 12 September 2025: 23 building blocks grouped into work packages WP-1 to WP-5 with dates and owners; the on-premises Merchandise Planning Suite (EUR 690,000 a year in the portfolio case) is retired by WP-3, and its saving is counted in the portfolio plan only"
     used_in: [gap-analysis]
     why: "The handbook names the slices and the interface counts (96, 11, 0) but does not list the building blocks."
     status: proposed

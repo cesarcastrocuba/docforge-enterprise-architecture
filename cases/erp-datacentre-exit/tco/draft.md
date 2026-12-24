@@ -50,7 +50,10 @@ The comparison covers the legacy ERP and everything that depends on its replacem
 - Years run from July to June. Prices are held flat and no discount rate is applied; the totals are undiscounted.
 - The three slices follow the programme's calendar: order and stock live in September 2026, merchandise planning in May 2027, finance and procurement on 1 April 2028, and switch-off at the end of May 2028, month 34 [@erp-handbook-19-6].
 
-Out of scope: the data centre exit, which is planned and costed separately, although the retain scenario keeps the data centre's final wave from closing [@erp-handbook-19-6].
+Out of scope:
+
+- The data centre exit, which is planned and costed separately, although the retain scenario keeps the data centre's final wave from closing [@erp-handbook-19-6].
+- The Merchandise Planning Suite, an on-premises application of EUR 0.69 million a year that the planning slice also retires. The application portfolio plan counts that saving, so it is left out here. Over the five years it would add about EUR 2.1 million in favour of the three slices, enough to make them slightly cheaper than retaining, and about EUR 1.4 million in favour of the single ERP [@erp-assumptions].
 
 # Cost Model {#sec-cost_model}
 

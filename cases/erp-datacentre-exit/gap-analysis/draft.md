@@ -36,7 +36,7 @@ This analysis compares the building blocks of the ERP-centred baseline with the 
 
 # Baseline Architecture {#sec-baseline}
 
-The baseline is July 2025, month 0 of the programme. One ERP holds order, stock, finance, procurement and merchandise planning, with 96 interfaces, many of them direct, and custom reports maintained for business units [@erp-handbook-19-6]. The Orders and Stock Availability APIs and the stock data product already exist from the stock visibility work [@erp-handbook-12-3]. The APIs stay; what is new behind them is that they stop reading from and writing to the ERP. Finance has no APIs yet, so its consumers are among the 96.
+The baseline is July 2025, month 0 of the programme. One ERP holds order, stock, finance, procurement and merchandise planning, with 96 interfaces, many of them direct, and custom reports maintained for business units [@erp-handbook-19-6]. The Orders and Stock Availability APIs and the stock data product already exist from the stock visibility work [@erp-handbook-12-3]. The APIs stay; what is new behind them is that they stop reading from and writing to the ERP. Finance has no published APIs yet, so its consumers are among the 96; the adapter of the data centre exit's first wave reads ledger entries for the payment services only. Merchandisers also use a separate on-premises planning suite, which the application portfolio plan retires with the planning slice.
 
 # Target Architecture {#sec-target}
 
@@ -75,7 +75,7 @@ The gaps group into five work packages. WP-1 decouples consumers and retires unu
 | :--- | :--- | :--- | :--- |
 | WP-1 Decouple | June 2026 | Chief architect | 11 direct interfaces or fewer; the rule for unused reports applied |
 | WP-2 Order and stock | September 2026 | Commerce domain architect | Orders and stock mastered outside the ERP; the ERP's functions read-only |
-| WP-3 Merchandise planning | May 2027 | Merchandising director | The current and the next season's plans reconciled in the SaaS product |
+| WP-3 Merchandise planning | May 2027 | Merchandising director | The current and the next season's plans reconciled in the SaaS product; the on-premises planning suite switched off |
 | WP-4 Finance and procurement | April 2028 | Finance director | Go-live after two matching parallel closes |
 | WP-5 Switch-off | June 2028 | Programme director | No interfaces; archive readable; servers removed |
 

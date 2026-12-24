@@ -58,7 +58,7 @@ If nothing is done, licences and support grow by 18% a year from July 2028, the 
 
 A single full-scope ERP was left out of the appraisal although it would let the data centre close: it puts order and stock into a product configured for parity and every function into one cutover, in front of a finance team that remembers a failed upgrade [@erp-handbook-19-6]. The TCO still prices it, at EUR 130.0 million over five years against EUR 111.8 million for the slices.
 
-Costs and benefits are incremental to retaining the ERP, over ten years from July 2025. Costs are the new spend: decoupling, building the order and stock slice, implementing and subscribing to the two SaaS products, the new platform and its staff, and the parallel closes. Benefits are the legacy costs avoided: licences and extended support, infrastructure, legacy staff, and the reconciliation, workarounds and spreadsheets outside the IT budget. From year 6 the benefits are held flat, without the further growth of extended support.
+Costs and benefits are incremental to retaining the ERP, over ten years from July 2025. Costs are the new spend: decoupling, building the order and stock slice, implementing and subscribing to the two SaaS products, the new platform and its staff, and the parallel closes. Benefits are the legacy costs avoided: licences and extended support, infrastructure, legacy staff, and the reconciliation, workarounds and spreadsheets outside the IT budget. From year 6 the benefits are held flat, without the further growth of extended support. One saving is left out: the planning slice also retires the on-premises Merchandise Planning Suite, which costs EUR 0.69 million a year. That saving belongs to the application portfolio plan and would be counted twice here.
 
 <!-- economic-appraisal -->
 
@@ -75,7 +75,7 @@ Over the five-year horizon of the TCO the three slices cost about the same as re
 
 : Sensitivity of the preferred option [@erp-assumptions] {#tbl-sensitivity}
 
-The result depends most on the work outside IT: reconciliation, store workarounds and stock spreadsheets. If none of it stopped, the slices would be worth about as much as decoupling only. That is why the finance director and the head of customer operations sign the reductions as benefit owners before the first tranche is released.
+The result depends most on the work outside IT: reconciliation, store workarounds and stock spreadsheets. If none of it stopped, the slices would be worth about as much as decoupling only. That is why the finance director and the head of customer operations sign the reductions as benefit owners before the first release of funds.
 
 | Output | Business change | Benefit | Owner |
 | :--- | :--- | :--- | :--- |
@@ -93,8 +93,8 @@ Order and stock are built by the commerce and supply chain domain teams. The fin
 
 | Purchase | Route | Term that protects the case |
 | :--- | :--- | :--- |
-| Finance and procurement SaaS ERP and its integrator | Two-stage tender in 2026 | Architecture clauses signed with the contract; payment by accepted rehearsal, not by date |
-| Merchandise planning SaaS | Direct tender in 2026 | Export of all plans in a documented format; yearly term |
+| Finance and procurement SaaS ERP and its integrator | Two-stage tender in 2026 | Architecture clauses signed with the contract; payment by accepted review point and rehearsal, not by date; the retailer may stop after the design |
+| Merchandise planning SaaS | Direct tender, January to March 2026 | Export of all plans in a documented format; yearly term |
 | Legacy ERP support | Renewal each June | One month's notice from January 2028, so that support can end with the switch-off |
 
 : Purchases {#tbl-purchases}
@@ -115,7 +115,18 @@ Spend peaks at about EUR 10.7 million in the third year, or EUR 12.8 million wit
 
 Of the new spend, EUR 20.5 million is build cost in the first three years; the rest is subscriptions, platform run cost and staff. Support savings start as each slice is switched off, data centre savings when the final wave completes, and the close-time reduction after the second quarter on the new finance system [@erp-handbook-19-6].
 
-Funds are released in three tranches: decoupling and slice 1 now; slice 2 when direct interfaces have fallen to 11; slice 3 when slice 1 has run through one peak season.
+The EUR 20.5 million is released in four steps. The money for finding out, such as a tender or a design, comes before a gate; the money for building comes after it.
+
+| Release | When | What it pays for | EUR million | Gate |
+| :--- | :--- | :--- | ---: | :--- |
+| 1 | Now | Decoupling (2.0), order and stock slice (9.0), tender and basic set-up of the planning product (1.0) | 12.0 | This business case |
+| 2 | June 2026 | Configuring and loading the planning product | 1.5 | Direct interfaces at 11 or fewer |
+| 3 | October 2026 | Finance slice: contract and solution design, to February 2027 | 1.0 | Slice 1 live with signed reconciliations |
+| 4 | February 2027 | Finance slice: build, migration and rehearsals | 6.0 | Slice 1 through one peak season, and the solution design passed on 12 February 2027 |
+
+: Releases of the build budget [@erp-assumptions] {#tbl-releases}
+
+The finance integrator signs in October 2026, before the peak season has tested slice 1. The contract therefore lets the retailer stop at the solution design review and pay for the design only.
 
 # Management Case {#sec-management_case}
 
@@ -127,13 +138,13 @@ The finance director sponsors the programme; the chief architect chairs its desi
 | Order and stock live | September 2026 | Not ready by 30 September: moves to January 2027, after peak |
 | Merchandise planning live | May 2027 | Next season's plans not reconciled |
 | Finance and procurement live | 1 April 2028 | Two rehearsals or a parallel close with unexplained breaks |
-| ERP switched off | End of May 2028 | Extended support is ordered in March 2028 if finance is not live by 1 May |
+| ERP switched off | End of May 2028 | The finance director decides by 31 March 2028 whether to reserve a quarter of extended support; it is used if finance is not live by 1 May |
 
 : Milestones and their thresholds [@erp-assumptions] {#tbl-milestones}
 
 | Risk | Owner | Response |
 | :--- | :--- | :--- |
-| The finance cutover slips past June 2028 | Finance director | Two months between cutover and end of support; a quarter's extended support priced in the vendor contract |
+| The finance cutover slips past June 2028 | Finance director | From 1 April there are two months to the switch-off and three to the end of support; a move to 1 May leaves one and two. A quarter's extended support is priced in the vendor contract |
 | Domain teams cannot staff two new services | Commerce domain architect | Teams named and on call by July 2026, or slice 1 moves after peak |
 | Hidden interfaces appear during decoupling | Chief architect | Network flow capture before each move; monthly count |
 

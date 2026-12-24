@@ -35,7 +35,7 @@ document_control:
 
 The order and stock platform replaces the legacy ERP's order and stock functions. It is the first of three slices into which Quillmere Retail Group divides the ERP's retirement: order and stock are built, because they are differentiating capabilities; finance, procurement and merchandise planning are bought as SaaS [@erp-handbook-19-6]. The platform is planned to go live in September 2026, before peak [@erp-assumptions].
 
-It does not start from nothing. The stock visibility programme took sourcing out of the ERP and built the stock data product, and wave 1 of the data centre exit moved the order management system to the primary cloud in September 2025. Both still depend on the ERP: the order management system writes every order to it, and the stock data product follows its stock ledger by change data capture. This slice extends the two services with the functions the ERP still holds, so that the platform becomes the system of record for orders and stock. This document calls the extended order management system *order orchestration* and the extended data product *the stock service*.
+It does not start from nothing. The stock visibility programme took sourcing out of the ERP and built the stock data product, and wave 1 of the data centre exit moved the order management system to the primary cloud in September 2025. Both still depend on the ERP: the order management system writes every order to it through the queue of the ERP adapter, and the stock data product follows its stock ledger by change data capture. This slice extends the two services with the functions the ERP still holds, so that the platform becomes the system of record for orders and stock. This document calls the extended order management system *order orchestration* and the extended data product *the stock service*.
 
 The platform sits behind the Orders and Stock Availability API products that consumers already use, so the storefront, the app, the stores and the marketplaces do not change when it replaces the ERP behind those products [@erp-handbook-12-3]. This document is for the programme design authority, the commerce and supply chain teams that build and run the platform, and the finance systems team that receives its postings.
 
@@ -57,7 +57,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 
 | Priority | Quality | Goal |
 | :--- | :--- | :--- |
-| 1 | Reliability | Online ordering recovers within its 4-hour tolerance; at most 5 minutes of orders need recovery after a region loss, and every one is found |
+| 1 | Reliability | Online ordering recovers within its 4-hour tolerance; at most 5 minutes of orders need recovery after a region loss, and each channel keeps a record from which its orders are found |
 | 2 | Performance | Peak of about 2,000 order events a second without falling behind [@erp-assumptions] |
 | 3 | Correctness | Every order's financial postings reconcile with finance each night |
 | 4 | Replaceability | Finance can change from the ERP to the SaaS ERP without changing the order services |
@@ -104,21 +104,24 @@ The platform sits behind the Orders and Stock Availability API products that con
 type: c4-context
 id: fig-context
 title: "Order and stock platform"
-alt: "Channels (storefront, app, stores and marketplaces) place orders and read stock through the order and stock platform. The platform exchanges fulfilment requests and stock movements with the warehouse management system over the event backbone, and posts the financial effect of orders to finance, first the legacy ERP and later the SaaS ERP."
+alt: "Channels (storefront, app, stores and marketplaces) place orders and read stock through the order and stock platform. The platform exchanges fulfilment requests and stock movements with the warehouse management system over the event backbone, posts the financial effect of orders to finance, first the legacy ERP and later the SaaS ERP, and captures payments and reads authorizations at the payment providers."
 elements:
   - {id: channels, kind: system, external: true, label: "Sales channels", description: "Storefront, app, stores, marketplaces"}
   - {id: platform, kind: system, label: "Order and stock platform", description: "Orchestrates orders; keeps one view of stock"}
   - {id: wms, kind: system, external: true, label: "Warehouse management", description: "Picks and ships in the distribution centres"}
   - {id: finance, kind: system, external: true, label: "Finance system", description: "Legacy ERP, then SaaS ERP"}
+  - {id: payment, kind: system, external: true, label: "Payment providers", description: "Hold and capture authorizations"}
 relations:
   - {from: channels, to: platform, label: "Places orders, reads stock", technology: "HTTPS"}
   - {from: platform, to: wms, label: "Fulfilment and stock events", technology: "Event backbone"}
   - {from: platform, to: finance, label: "Financial postings", technology: "Batch, then API"}
+  - {from: platform, to: payment, label: "Payment captures", technology: "HTTPS"}
 ```
 
 | Partner | Inputs to the platform | Outputs from the platform |
 | :--- | :--- | :--- |
-| Sales channels | Orders, cancellations, returns | Acknowledgments, order status, available stock |
+| Sales channels | Orders, cancellations, returns; after a region loss, the order requests each channel kept | Acknowledgments, order status, available stock |
+| Payment providers | Authorizations with order number and idempotency key | Captures, releases and refunds |
 | Warehouse management | Picks, shipments, receipts, adjustments | Fulfilment requests |
 | Finance system | Posting acknowledgments | Revenue, refund and stock valuation postings |
 
@@ -130,9 +133,13 @@ relations:
 | :--- | :--- | :--- |
 | Orders API and Stock Availability API | HTTPS with JSON, through the API gateway | Orders and stock queries |
 | Event backbone | Partitioned log | Order, stock and fulfilment events |
+| Payment API | HTTPS with JSON, from order orchestration | Captures and the list of authorizations |
+| Order journal | Files in the second region, read only in a recovery | Order requests of the storefront, the app and the call centre |
 | Finance postings | Nightly file to the ERP until the finance slice; then the SaaS ERP's posting API | Journal lines per order |
 
 : Technical context {#tbl-technical-context}
+
+The order journal belongs to the storefront team and lies outside the platform. The storefront, the app and the call centre write each order request to it before they call the Orders API, and it keeps seven days. If the journal cannot be written, the order is still sent and an alert is raised [@erp-assumptions].
 
 # Solution Strategy {#sec-solution_strategy}
 
@@ -162,7 +169,7 @@ Three alternatives were weighed when the baseline was set:
 
 ## Whitebox Overall System (Level 1) {#sec-building_blocks_level_1}
 
-@fig-containers shows the containers and their owners.
+@fig-containers shows the containers and their owners. The payment providers are left out of it to keep it readable; order orchestration is the only container that calls them.
 
 ```diagram
 type: c4-container
@@ -311,9 +318,17 @@ Until the finance slice, the posting adapter writes a nightly file the ERP impor
 
 1. The on-call lead declares the failover; the standby database is promoted, services are scaled out and traffic is moved. The recovery objective for the order services is 1 hour [@erp-assumptions].
 2. Replication is asynchronous, so orders of the last 5 minutes at most may be missing from the promoted database.
-3. The payment provider holds an authorization for each online order, with the order number and idempotency key. Orchestration compares the authorizations of the last hour with the orders it has and lists the missing ones.
-4. The storefront's order journal, kept in the second region, supplies the content of each missing order. It is submitted again through the Orders API with its original idempotency key, so an order that did replicate is not created twice.
+3. Each channel's record of the last hour is compared with the orders in the promoted database, as in @tbl-order-recovery, and the missing orders are listed. The payment providers' authorizations are the cross-check: one without an order shows that something is still missing.
+4. The missing orders are submitted again through the Orders API with their original idempotency key, so an order that did replicate is not created twice.
 5. The relay publishes the last hour's outbox rows again to the second region's backbone. Consumers ignore events they have already applied.
+
+| Channel | Record the orders are recovered from | If the record is missing |
+| :--- | :--- | :--- |
+| Storefront, app, call centre | Order journal in the second region | The authorization gives the customer; customer service calls the same day |
+| Marketplaces | The marketplace's own order list, read again through its order API for the last hour | The marketplace shows the order as unconfirmed, and it is read in the next hourly comparison |
+| Stores | Tills keep the orders staff take for seven days and send the last hour again | The store calls the customer from the printed receipt copy |
+
+: Where the last orders are recovered from, by channel [@erp-assumptions] {#tbl-order-recovery}
 
 ## Failure behaviour {#sec-runtime_failures}
 
@@ -414,7 +429,7 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 
 | Id | Source and stimulus | Environment | Artifact | Response | Response measure |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| QS-1 | The cloud provider loses the primary region | Saturday 11:00 | Order services and database | Orders served from the second region; missing orders recovered | Online ordering back within 4 hours; every order of the last 5 minutes recovered or its customer contacted the same day |
+| QS-1 | The cloud provider loses the primary region | Saturday 11:00 | Order services and database | Orders served from the second region; missing orders recovered | Online ordering back within 4 hours; every order of the last 5 minutes recovered from its channel's record, or its customer contacted the same day |
 | QS-2 | Customers cause 2,000 order events a second for an hour | Peak trading | Stock service | Positions kept up to date | Stock event lag under 60 seconds [@erp-assumptions] |
 | QS-3 | The programme replaces the ERP with the SaaS ERP | Finance cutover | Posting adapter | Journal lines go to the new posting API | Only the posting adapter changes |
 | QS-4 | The ERP rejects or misses the nightly file | Normal night | Posting adapter | File kept and sent with the next one | No posting lost; difference reported by noon |
@@ -428,7 +443,7 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 | :--- | :--- | :--- |
 | The nightly file is a temporary bridge until the finance slice | Finance systems lead | Removed at the finance cutover; on the bridge register |
 | At cutover the stock service becomes the only record of stock, and a wrong opening position would be promised to customers | Stock data product team | Counts of the 500 fastest-moving products in the week before cutover; each rehearsal compares positions with the ERP [@erp-assumptions] |
-| Orders of up to 5 minutes need recovery after a region loss | Order orchestration team | Recovery from payment authorizations rehearsed in every failover test |
+| Orders of up to 5 minutes need recovery after a region loss, and the order journal is outside the platform | Order orchestration team | Recovery from every channel's record rehearsed in every failover test; an alert when the journal cannot be written |
 | The posting rules encode tax locations | Finance systems lead | Written as test cases for the finance slice's parallel closes |
 | Two teams must run the platform at any hour from September 2026 | Commerce domain architect | On-call rota staffed and trained by July 2026; checked at the design authority's readiness review |
 

@@ -17,6 +17,7 @@ A-05,Legacy ERP,application,yes,no,eliminate,,Switch off after the last slice,A-
 A-06,Finance APIs,application,no,yes,develop,,Place ledger and payables and supplier APIs in front of the ERP and move consumers,,WP-1
 A-07,Custom ERP reports,application,yes,no,eliminate,,Retire those opened by fewer than five people in a year (about 40%); rebuild the rest on the data platform,,WP-1
 A-08,Direct interfaces to the ERP (96),application,yes,no,eliminate,,Consumers moved to the APIs: 96 to 11 before any slice; 0 at switch-off,A-06,WP-1
+A-10,Merchandise Planning Suite (on-premises),application,yes,no,eliminate,,Switch off after the plans are reconciled in the SaaS product,A-03,WP-3
 A-09,Orders and Stock Availability APIs,application,yes,yes,,,,,
 T-01,ERP servers in the primary data centre,technology,yes,no,eliminate,facilities,Removed in the data centre exit's final wave,A-05,WP-5
 T-02,Kubernetes and managed PostgreSQL on the primary cloud,technology,yes,yes,,,,,
