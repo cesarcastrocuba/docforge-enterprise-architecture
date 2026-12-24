@@ -78,7 +78,7 @@ The customer assistant is tiered elevated: customer-facing, with transparency ob
 | Disclosure | Customers are told they talk to an AI assistant | Agents know suggestions are generated |
 | Human route | A person at any time, with the conversation passed on | The agent decides |
 | Grounding | Answers cite the policy used; order facts come only from the APIs | Suggestions cite the policy |
-| Actions | No refund approval [@gai-handbook-22-6]; reads orders, and starts a return or offers a goodwill voucher within policy once the customer confirms | Suggestions need agent confirmation [@gai-handbook-22-6] |
+| Actions | No refund approval [@gai-handbook-22-6]; reads orders. Two writes, each confirmed by the customer: start a return, and request a goodwill voucher whose amount the policy engine sets | Suggestions need agent confirmation [@gai-handbook-22-6] |
 | Release gate | Evaluation set passed at the thresholds agreed by the board | Same |
 | Monitoring | Daily quality sample and complaints [@gai-handbook-22-6] | Weekly sample |
 
@@ -86,7 +86,7 @@ The customer assistant is tiered elevated: customer-facing, with transparency ob
 
 ## Knowledge first {#sec-knowledge_first}
 
-The 140 policy documents are consolidated into one authoritative set before retrieval is built: one version of each policy, a named owner in customer operations, an effective date, and a monthly review [@gai-handbook-22-6]. Only the authoritative set is indexed. A policy owner who changes a policy changes the index; nobody else can add a source.
+The 140 policy documents are consolidated into one authoritative set before retrieval is built: one version of each policy, a named owner in customer operations, an effective date, and a monthly review [@gai-handbook-22-6]. Only the authoritative set is to be indexed. A policy owner who changes a policy changes the index; nobody else can add a source. The low-level design decides how the pipeline enforces this.
 
 # Alternatives Considered {#sec-alternatives_considered}
 
@@ -109,6 +109,7 @@ The 140 policy documents are consolidated into one authoritative set before retr
 - **The platform is on the critical path.** The assistants wait for the gateway and the evaluation service; the platform team commits to both before the experiment.
 - **Consolidating policies is business work.** Customer operations must decide 140 documents' worth of differences; the experiment does not start until the returns, delivery and refunds policies are done.
 - **Model cost grows with adoption.** Cost per conversation is reported from the first day, and routing sends simple questions to the cheapest approved model [@gai-handbook-22-4].
+- **An action can be provoked by the conversation.** A customer, or text a customer pastes, may try to obtain a voucher or act on another order. The assistant's token covers only the signed-in customer, the model proposes and code decides, and there is no refund scope to abuse.
 - **A wrong answer is public.** Citations, the human route and daily monitoring limit the damage; an AI incident can switch the assistant to hand everything to agents.
 
 # Migration and Rollout {#sec-migration_and_rollout}
@@ -125,7 +126,7 @@ The 140 policy documents are consolidated into one authoritative set before retr
 
 # Security and Privacy {#sec-security_and_privacy}
 
-Customers are authenticated before the assistant reads their orders, and the assistant reads only the signed-in customer's orders through the Orders API. Personal data is masked in conversation logs; full transcripts are kept only in the contact centre under its retention rules. The gateway sends customer data only to the models the data protection officer approved for it [@gai-handbook-22-4]. The data protection impact assessment is updated before launch.
+Customers are authenticated before the assistant reads their orders, and the assistant reads only the signed-in customer's orders through the Orders API. Its write access is limited to starting a return and requesting a voucher, with a token issued per confirmed action. Personal data is masked in conversation logs; full transcripts are kept only in the contact centre under its retention rules. The gateway sends customer data only to the models the data protection officer approved for it [@gai-handbook-22-4]. The data protection impact assessment is updated before launch.
 
 # Open Questions {#sec-open_questions}
 
@@ -136,6 +137,7 @@ Customers are authenticated before the assistant reads their orders, and the ass
 
 Accepted by the programme design authority on 31 October 2025 [@gai-assumptions]. Both assistants are built on the AI platform; the embedded SaaS assistant is not enabled. ADR-0005 records the decision. The AI governance board reviews the design before customers use it.
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Sections 22.3 [@gai-handbook-22-3], 22.4 [@gai-handbook-22-4] and 22.6 [@gai-handbook-22-6].
+- *Decision record 0005*: the decision this RFC led to.
+- *Operating Model: Enterprise AI*: who runs the platform and who owns the use case.

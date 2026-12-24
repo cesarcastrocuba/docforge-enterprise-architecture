@@ -34,7 +34,7 @@ document_control:
 
 # Summary and Decision {#sec-summary_and_decision}
 
-The panel recommends **go with conditions**. The conditions the architecture review set are closed: AI incidents are defined and the switch to agents was rehearsed in production, the evaluation set now covers refunds and click and collect, handovers carry the conversation in every channel, and the fallback model passed the evaluation set. Customers can see facts only about their own orders. Statuses and results are illustrative [@gai-assumptions].
+The panel recommends **go with conditions**. The conditions the architecture review set are closed: AI incidents are defined and the switch to agents was rehearsed in production, the evaluation set now covers refunds and click and collect, handovers carry the conversation in every channel, and the fallback model passed the evaluation set. Customers can see facts only about their own orders, and the two actions they can confirm, starting a return and requesting a voucher, stay within policy. Statuses and results are illustrative [@gai-assumptions].
 
 Two medium items stay open with owners and dates: the automatic check of the index against the authoritative policy set (OE-06, a manual monthly check until June) and the red-team exercise for the app channel (SE-05). The assistant launches in the web shop first; the app follows when SE-05 closes.
 
@@ -66,7 +66,7 @@ Operational excellence carries the most weight for an AI service: the switch to 
 
 <!-- readiness-open-items -->
 
-OE-06 is the item to watch: until the automatic check exists, the knowledge store must hold only the authoritative set, and the policy lead checks it monthly.
+OE-06 is the item to watch: until the automatic check exists, the knowledge store must hold only the authoritative set, and the policy lead checks it monthly. No test covers this, because the retrieval test uses synthetic documents with flags set by the test. The panel discussed making OE-06 a high item and holding the launch. It kept it medium because the store has held only the consolidated set at each monthly check since November, and the daily sample would show a wrong policy within days.
 
 # Rollback and Launch Plan {#sec-rollback}
 

@@ -96,18 +96,21 @@ cite the policy used; monitor quality daily; define AI incidents *(handbook 22.2
 
 ## 9. Constraints
 
-- Customers are in the EU; the AI Act's transparency obligations apply to the
-  assistant *(handbook 22.3)*.
+- Customers are in the EU. The AI Act's Article 50 requires people to be told that they
+  are talking to an AI system; it applies from 2 August 2026, and the assistant meets it
+  from launch *(handbook 22.3; Regulation (EU) 2024/1689)*.
 - The assistant must use the Orders API and the stock data product, the basis of most
   customer questions *(handbook 22.6)*.
 - Refunds are not approved autonomously until evaluation shows reliable accuracy
-  *(handbook 22.6)*.
+  *(handbook 22.6)*. The assistant's only actions are starting a return and requesting a
+  goodwill voucher within policy, each confirmed by the customer *(assumed)*.
 
 ## 10. Assumptions and open questions
 
 Every assumption is listed in `assumptions.yaml`. Three shape the design most:
 
-- The assistant and copilot launch on 2 March 2026, after the Vantmoor webshop was
+- The copilot and the assistant for staff launch on 2 March 2026 and the assistant for
+  customers from 4 March, after the Vantmoor webshop was
   retired in January 2026.
 - The AI platform runs on the primary cloud with three approved models behind the
   gateway.
@@ -172,7 +175,7 @@ an owner *(handbook 6.2)*.
 | View | Diagram | Where |
 | --- | --- | --- |
 | Context | The assistants on the AI platform | RFC 0001 |
-| Components | The answer service | Low-level design |
+| Components | The answer service and its two actions | Low-level design |
 | Sequence | One customer question answered and cited | Low-level design |
 | Units | Use cases proposed, funded and stopped | Board deck |
 

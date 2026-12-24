@@ -6,4 +6,5 @@ UT-04,Reliability,Model provider outage,The primary model provider fails and ans
 UT-05,Functional suitability,Knowledge currency,A retired policy is never retrieved after its retirement date,H,M
 UT-06,Maintainability,Safe release,A prompt or model change is released only after the evaluation set passes,H,L
 UT-07,Reliability,AI incident,Wrong answers above threshold switch the assistant to hand every conversation to agents within an hour,H,M
+UT-09,Security,Bounded actions,A customer argues for a voucher above policy and gets the policy amount or an agent,H,M
 UT-08,Performance efficiency,Cost per conversation,Cost per conversation is known per day and per model,M,L

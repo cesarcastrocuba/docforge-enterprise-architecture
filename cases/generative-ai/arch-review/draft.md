@@ -40,14 +40,15 @@ document_control:
 
 The design follows the decision to build both assistants once, on the shared AI platform: every model call goes through the gateway, answers are grounded in one curated policy set, and order facts come only from the Orders API [@gai-handbook-22-6]. The review found one critical issue, now mitigated: an order number typed by a customer was looked up without checking that the order was theirs. Three high findings must close before launch. Severities, owners and dates are a judgement for this example [@gai-assumptions].
 
-**Verdict: approved with conditions.** The board approves the design for the agent-only experiment now and for customers once AR-02, AR-03, AR-04 and AR-06 are closed with evidence at the readiness review. Nine findings in all: one critical, three high, four medium, one low.
+**Verdict: approved with conditions.** The agent-only experiment, which started in November and gave this review its first evaluation report, may continue. Customers may use the assistant once AR-02, AR-03, AR-04 and AR-06 are closed with evidence at the readiness review. Nine findings in all: one critical, three high, four medium, one low.
 
 | Question the board asked | Answer |
 | :--- | :--- |
 | Can a customer see someone else's order? | No, since AR-01 was mitigated |
 | Will answers follow current policy? | Yes for the authoritative set; the index check is manual until AR-05 closes |
 | Can we switch it off if it misbehaves? | Not yet: AR-02 |
-| Is it within the AI Act's obligations for its tier? | Yes: disclosure and a human route are in the design [@gai-handbook-22-3] |
+| Does it meet the AI Act? | Yes. Article 50(1) requires the provider of an AI system that interacts with people to make sure they are told so [@gai-ai-act]. Quillmere builds the assistant and is its provider. The duty applies from 2 August 2026; the design meets it from launch in March |
+| Is the route to a person a legal duty? | Not under Article 50. It is Quillmere's own control for elevated systems [@gai-handbook-22-3] |
 
 <!-- standards -->
 
@@ -79,6 +80,7 @@ Evidence the board read: RFC 0001 and ADR-0005, the first evaluation report from
 - **Facts from APIs**: orders and stock from the Orders API and the stock data product, never from model memory.
 - **Release gate on evaluation**: the evaluation set passes before any prompt or model change, which serves maintainability [@gai-handbook-22-4].
 - **Human in the loop**: a person at any time; copilot suggestions confirmed by agents [@gai-handbook-22-6].
+- **Two bounded actions**: the assistant may start a return and request a goodwill voucher after the customer confirms. The Returns API and a policy engine decide eligibility and amount, not the model.
 
 # Quality Attribute Utility Tree {#sec-quality_attribute_utility_tree}
 
@@ -95,6 +97,7 @@ Each scenario is ranked by importance and difficulty: high (H), medium (M) or lo
 | UT-03 | Usability | Customer asks for a person | Agent sees the conversation | Every channel |
 | UT-05 | Functional suitability | A policy is retired | No longer retrieved | From its retirement date |
 | UT-07 | Reliability | Wrong answers above threshold | Hand everything to agents | Within an hour |
+| UT-09 | Security | A customer argues for a higher voucher | The policy engine's amount, or an agent | No voucher above policy in 200 attempts |
 
 : Scenarios analysed {#tbl-scenarios}
 
@@ -102,8 +105,13 @@ Each scenario is ranked by importance and difficulty: high (H), medium (M) or lo
 - **UT-03**: chat handovers carried the conversation; phone callbacks did not (AR-04).
 - **UT-05**: the index pipeline reads every document in the knowledge store. The policy lead checks the store against the authoritative set each month; the board accepted this until an automatic check exists (AR-05).
 - **UT-07**: no definition of an AI incident and no switch existed (AR-02).
+- **UT-09**: the first design let the model name an amount up to a ceiling. The team replaced this during the review: the request now carries the order number and a reason code, and the engine reads the delay from the Orders API. The board raised no finding, and asked for the test result at the readiness review.
 
 # Findings {#sec-findings}
+
+Five findings concern what happens when something goes wrong: a wrong answer, a lost conversation or a failed model. That is where the first design was thinnest. The other four concern privacy (two), cost and learning from agents. The critical finding, AR-01, was found by typing another test customer's order number into the experiment; the team replaced the lookup by 16 January. AR-05 is the only finding accepted rather than fixed. Its automatic check depends on the policy register getting an interface, which customer operations plans for the second quarter of 2026.
+
+The table gives the status at version 1.1.0, 16 January 2026.
 
 <!-- review-findings -->
 
@@ -113,13 +121,14 @@ Each scenario is ranked by importance and difficulty: high (H), medium (M) or lo
 
 **Risks**
 
-- The knowledge store, not the authoritative set, decides what is indexed (AR-05).
+- The knowledge store, not the authoritative set, decides what is indexed (AR-05). The retrieval filter does not help, because the pipeline marks everything in the store as authoritative. The board accepted this for six months because the store holds one consolidated set and changes less than once a week; the acceptance ends if another source is added.
 - An assistant without a tested switch has no safe failure mode (AR-02).
 
 **Non-risks**
 
 - Model calls all pass through the gateway, so a model can be replaced without changing the service.
-- Order and stock facts come from the APIs, so the model cannot invent an order status.
+- Order and stock facts come from the APIs, and an answer that contradicts them is handed to an agent.
+- The two actions cannot move money outside policy: no refund scope exists, and voucher amounts come from the engine.
 
 # Risk Themes {#sec-risk_themes}
 
@@ -157,7 +166,7 @@ Each scenario is ranked by importance and difficulty: high (H), medium (M) or lo
 
 # Follow-up {#sec-follow_up}
 
-The readiness review on 20 February 2026 checks the evidence for the four conditions. The board reviews the assistant's tier again if it is allowed to take actions such as refunds [@gai-handbook-22-3].
+The readiness review on 20 February 2026 checks the evidence for the four conditions. The board reviews the assistant's tier again before any action beyond starting a return and requesting a voucher, refunds above all [@gai-handbook-22-3].
 
 # Annexes {#sec-annexes}
 

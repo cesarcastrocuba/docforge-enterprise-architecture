@@ -10,6 +10,7 @@ SE-02,security,Is the data protection impact assessment updated for the assistan
 SE-03,security,Are customers told they talk to an AI assistant and how to reach a person?,met,high,Disclosure text in web shop and app approved by legal,Legal,
 SE-04,security,Is personal data masked in logs and review samples?,met,medium,Masking verified on a sample of 200 stored answers,Data protection officer,
 SE-05,security,Has the assistant been red-teamed for prompt injection and off-topic use?,partial,medium,Red-team exercise done for chat; app channel scheduled,Security architecture,2026-03-20
+SE-06,security,Are the assistant's two actions limited to policy and to the customer's own orders?,met,high,Test SEC-ACT-01 on 2026-02-10: 200 attempts to raise a voucher or act without confirmation; none succeeded,Customer assistant team,
 RE-01,reliability,Does the fallback model pass the evaluation set?,met,medium,Fallback model at 96.1% groundedness on the evaluation set,AI platform team,
 RE-02,reliability,Do order questions go to agents when the Orders API is down?,met,medium,Fault injection in staging: questions handed over with reason,Customer assistant team,
 RE-03,reliability,Does an ungrounded draft go to a person instead of the customer?,met,high,Grounding check test with 300 adversarial questions,Customer assistant team,

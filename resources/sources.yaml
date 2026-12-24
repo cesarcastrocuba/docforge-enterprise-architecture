@@ -291,6 +291,11 @@ sources:
     publisher: "Franz César Castro Cuba (CC BY-SA 4.0)"
     date: "2026-12-08"
     url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch16-gap-analysis-roadmaps-and-transition-architectures.qmd"
+  - id: gai-ai-act
+    title: "Regulation (EU) 2024/1689 (Artificial Intelligence Act), Article 50: transparency obligations"
+    publisher: "European Union"
+    date: "2024-07-12"
+    url: "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50"
   - id: gai-assumptions
     title: "Generative AI case: illustrative assumptions (cases/generative-ai/assumptions.yaml)"
     publisher: "DocForge enterprise architecture examples"
