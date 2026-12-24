@@ -10,7 +10,7 @@ D-03,Ledgers and open balances in the ERP,data,yes,no,eliminate,information,Migr
 D-04,Seasonal plans in the ERP,data,yes,no,eliminate,information,Migrate the current and next season's plans,A-03,WP-3
 D-05,Read-only ERP archive,data,no,yes,develop,information,Archive older history for legal retention,,WP-5
 A-01,ERP order and stock functions,application,yes,no,eliminate,,Switch traffic to the order and stock platform,A-02;A-08,WP-2
-A-02,Order orchestration and stock services,application,no,yes,develop,,Extend the order management system and the stock data product on the primary cloud,A-08,WP-2
+A-02,Order orchestration and stock services,application,no,yes,develop,,Extend the order management system and the stock data product on the primary cloud; post orders and store sales to finance,A-08,WP-2
 A-03,Merchandise planning SaaS,application,no,yes,procure,,Subscribe and configure,A-08,WP-3
 A-04,Finance and procurement SaaS ERP,application,no,yes,procure,,Implement through the integration partner under an architecture contract,A-06,WP-4
 A-05,Legacy ERP,application,yes,no,eliminate,,Switch off after the last slice,A-01;A-03;A-04,WP-5

@@ -30,7 +30,7 @@ assumptions:
   - id: erp-dependency
     value: "the legacy ERP as a shared dependency: recovery objectives 10 hours and 1 hour, a standby copy at the colocated secondary site fed by database logs every 15 minutes, brought into service in 8 h 30 min on 17 September 2025; a stock feed from the warehouse management system by 29 May 2026; the recovery point of store replenishment relaxed from 1 to 24 hours in January 2026"
     used_in: [case, bcdr, risk-register, deck]
-    why: "The handbook keeps the ERP in the data centre until its last slice and does not discuss its recovery; the stock data product reads it by change data capture."
+    why: "The handbook keeps the ERP in the data centre until its last slice and does not discuss its recovery; the stock data product receives its stock changes through the stock interface."
     status: proposed
   - id: malware-scan
     value: "malware scan of restore points at 70% of store servers in June 2025 and at all 180 Quillmere stores on 24 October 2025"

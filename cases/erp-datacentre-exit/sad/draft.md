@@ -35,7 +35,7 @@ document_control:
 
 The order and stock platform replaces the legacy ERP's order and stock functions. It is the first of three slices into which Quillmere Retail Group divides the ERP's retirement: order and stock are built, because they are differentiating capabilities; finance, procurement and merchandise planning are bought as SaaS [@erp-handbook-19-6]. The platform is planned to go live in September 2026, before peak [@erp-assumptions].
 
-It does not start from nothing. The stock visibility programme took sourcing out of the ERP and built the stock data product, and wave 1 of the data centre exit moved the order management system to the primary cloud in September 2025. Both still depend on the ERP: the order management system writes every order to it through the queue of the ERP adapter, and the stock data product follows its stock ledger by change data capture. This slice extends the two services with the functions the ERP still holds, so that the platform becomes the system of record for orders and stock. This document calls the extended order management system *order orchestration* and the extended data product *the stock service*.
+It does not start from nothing. The stock visibility programme took sourcing out of the ERP and built the stock data product, and wave 1 of the data centre exit moved the order management system to the primary cloud in September 2025. Both still depend on the ERP: the order management system writes every order to it through the queue of the ERP adapter, and the stock data product receives the distribution centres' movements from its stock ledger, as events that the stock interface publishes. The ERP also takes in each store's sales once a day and posts them to its ledger. This slice extends the two services with the functions the ERP still holds, so that the platform becomes the system of record for orders and stock, and the source of the finance postings for orders and store sales. This document calls the extended order management system *order orchestration* and the extended data product *the stock service*.
 
 The platform sits behind the Orders and Stock Availability API products that consumers already use, so the storefront, the app, the stores and the marketplaces do not change when it replaces the ERP behind those products [@erp-handbook-12-3]. This document is for the programme design authority, the commerce and supply chain teams that build and run the platform, and the finance systems team that receives its postings.
 
@@ -47,7 +47,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 | :--- | :--- |
 | Accept orders from every channel through the Orders API and orchestrate them to fulfilment | Decision record 0003 |
 | Keep one view of stock per product and location, fed by store sales, distribution centre movements and receipts | Stock visibility case |
-| Post the financial effect of every order to finance: to the ERP until the finance slice, then to the SaaS ERP | Decision record 0003 |
+| Post the financial effect of every order and every store sale to finance: to the ERP until the finance slice, then to the SaaS ERP | Decision record 0003 |
 | Run in the multi-region tier, outside the primary data centre | Data centre exit, wave 1 |
 | Keep an exit plan with a daily export of orders and stock positions | Primary provider posture [@erp-handbook-14-6] |
 
@@ -59,7 +59,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 | :--- | :--- | :--- |
 | 1 | Reliability | Online ordering recovers within its 4-hour tolerance; at most 5 minutes of orders need recovery after a region loss, and each channel keeps a record from which its orders are found |
 | 2 | Performance | Peak of about 2,000 order events a second without falling behind [@erp-assumptions] |
-| 3 | Correctness | Every order's financial postings reconcile with finance each night |
+| 3 | Correctness | The postings of every order and store sale reconcile with finance each night |
 | 4 | Replaceability | Finance can change from the ERP to the SaaS ERP without changing the order services |
 
 : Quality goals {#tbl-quality-goals}
@@ -105,7 +105,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 type: c4-context
 id: fig-context
 title: "Order and stock platform"
-alt: "Channels (storefront, app, stores and marketplaces) place orders and read stock through the order and stock platform. The platform exchanges fulfilment requests and stock movements with the warehouse management system over the event backbone, posts the financial effect of orders to finance, first the legacy ERP and later the SaaS ERP, and captures payments and reads authorizations at the payment providers."
+alt: "Channels (storefront, app, stores and marketplaces) place orders, send till sales and read stock through the order and stock platform. The platform exchanges fulfilment requests and stock movements with the warehouse management system over the event backbone, posts the financial effect of orders and store sales to finance, first the legacy ERP and later the SaaS ERP, and captures payments and reads authorizations at the payment providers."
 elements:
   - {id: channels, kind: system, external: true, label: "Sales channels", description: "Storefront, app, stores, marketplaces"}
   - {id: platform, kind: system, label: "Order and stock platform", description: "Orchestrates orders; keeps one view of stock"}
@@ -113,7 +113,7 @@ elements:
   - {id: finance, kind: system, external: true, label: "Finance system", description: "Legacy ERP, then SaaS ERP"}
   - {id: payment, kind: system, external: true, label: "Payment providers", description: "Hold and capture authorizations"}
 relations:
-  - {from: channels, to: platform, label: "Places orders, reads stock", technology: "HTTPS"}
+  - {from: channels, to: platform, label: "Orders, till sales, stock queries", technology: "HTTPS, events"}
   - {from: platform, to: wms, label: "Fulfilment and stock events", technology: "Event backbone"}
   - {from: platform, to: finance, label: "Financial postings", technology: "Batch, then API"}
   - {from: platform, to: payment, label: "Payment captures", technology: "HTTPS"}
@@ -121,10 +121,10 @@ relations:
 
 | Partner | Inputs to the platform | Outputs from the platform |
 | :--- | :--- | :--- |
-| Sales channels | Orders, cancellations, returns; after a region loss, the order requests each channel kept | Acknowledgments, order status, available stock |
+| Sales channels | Orders, cancellations, returns; till sales and refunds; after a region loss, the order requests each channel kept | Acknowledgments, order status, available stock |
 | Payment providers | Authorizations with order number and idempotency key | Captures, releases and refunds |
 | Warehouse management | Picks, shipments, receipts, adjustments | Fulfilment requests |
-| Finance system | Posting acknowledgments | Revenue, refund and stock valuation postings |
+| Finance system | Posting acknowledgments | Sales and refund postings, stock valuation, goods receipts |
 
 : Partners of the platform {#tbl-partners}
 
@@ -133,10 +133,10 @@ relations:
 | Channel | Protocol | Carries |
 | :--- | :--- | :--- |
 | Orders API and Stock Availability API | HTTPS with JSON, through the API gateway | Orders and stock queries |
-| Event backbone | Partitioned log | Order, stock and fulfilment events |
+| Event backbone | Partitioned log | Order, stock and fulfilment events; till sales from every store on the standard store profile |
 | Payment API | HTTPS with JSON, from order orchestration | Captures and the list of authorizations |
 | Order journal | Files in the second region, copied to the second provider; read only in a recovery | Order requests of the storefront, the app and the call centre |
-| Finance postings | Nightly file to the ERP until the finance slice; then the SaaS ERP's posting API | Journal lines per order |
+| Finance postings | Nightly file to the ERP until the finance slice; then the SaaS ERP's posting API | Journal lines per order; day totals per store, tax rate and payment method for till sales; stock valuation and goods receipts |
 
 : Technical context {#tbl-technical-context}
 
@@ -149,7 +149,7 @@ The order journal belongs to the storefront team and lies outside the platform. 
 | Reliability | Orders written with an outbox; warm standby in a second region | @sec-deployment_view |
 | Performance | Stock as an event-sourced projection, read from a cache; orders partitioned by order number | @sec-building_block_view |
 | Correctness | One owner per fact: order orchestration owns reservations, the stock service owns positions | @sec-concept_reservations |
-| Correctness | Finance postings generated from order events, reconciled nightly | @sec-runtime_view |
+| Correctness | Finance postings generated from order, till sale and stock events, reconciled nightly | @sec-runtime_view |
 | Replaceability | A posting adapter is the only component that knows the finance system | @sec-building_blocks_level_2 |
 
 : Solution strategy {#tbl-strategy}
@@ -170,14 +170,14 @@ Three alternatives were weighed when the baseline was set:
 
 ## Whitebox Overall System (Level 1) {#sec-building_blocks_level_1}
 
-@fig-containers shows the containers and their owners. The payment providers are left out of it to keep it readable; order orchestration is the only container that calls them.
+@fig-containers shows the containers and their owners. The payment providers and the warehouse management system are left out of it to keep it readable. Order orchestration is the only container that calls the payment providers, and the warehouse system exchanges its events through the backbone.
 
 ```diagram
 type: c4-container
 id: fig-containers
 title: "Order and stock platform"
 orientation: landscape
-alt: "Channels call the Orders API through the gateway (the Stock Availability API, below it, answers their stock queries). The Orders API passes orders to order orchestration, which stores orders and their reservations in the order database and publishes order and reservation events to the event backbone. The stock service consumes stock movements and reservations from the backbone and keeps positions in the stock store; it answers the Stock Availability API. The posting adapter consumes order events and sends financial postings to the finance system."
+alt: "Channels call the Orders API through the gateway (the Stock Availability API, below it, answers their stock queries). The tills publish their sales straight to the event backbone. The Orders API passes orders to order orchestration, which stores orders and their reservations in the order database and publishes order and reservation events to the event backbone. The stock service consumes stock movements and reservations from the backbone and keeps positions in the stock store; it answers the Stock Availability API. The posting adapter consumes order events, till sales and stock events and sends financial postings to the finance system."
 relation_labels: technology
 elements:
   - {id: channels, kind: system, external: true, label: "Sales channels", description: "Storefront, app, stores", at: [0, 0]}
@@ -194,13 +194,14 @@ boundaries:
   - {id: platform, label: "Order and stock platform", contains: [ordersapi, orch, orderdb, stockapi, backbone, poster, stock, stockdb]}
 relations:
   - {from: channels, to: ordersapi, label: "Orders", technology: "HTTPS"}
+  - {from: channels, to: backbone, label: "Till sales", technology: "Events"}
   - {from: ordersapi, to: orch, label: "Place order", technology: "gRPC"}
   - {from: orch, to: orderdb, label: "Orders", technology: "SQL"}
   - {from: orch, to: backbone, label: "Order events", technology: "Events"}
   - {from: stockapi, to: stock, label: "Reads", technology: "gRPC"}
   - {from: backbone, to: stock, label: "Movements", technology: "Events"}
   - {from: stock, to: stockdb, label: "Positions", technology: "SQL"}
-  - {from: backbone, to: poster, label: "Order events", technology: "Events"}
+  - {from: backbone, to: poster, label: "Orders, till sales", technology: "Events"}
   - {from: poster, to: finance, label: "Postings", technology: "Batch, then API"}
 ```
 
@@ -212,8 +213,8 @@ relations:
 | Stock Availability API | Published API product for available stock | Stock data product team |
 | Stock service | Keeps positions per product and location from movements; subtracts open reservations to give available stock | Stock data product team |
 | Stock store | Positions and a copy of open reservations; a cache answers reads | Stock data product team |
-| Event backbone | Carries order, stock and fulfilment events | Integration platform team |
-| Posting adapter | Turns order events into finance postings for whichever finance system is current | Finance systems team |
+| Event backbone | Carries order, stock and fulfilment events, and the sales the tills publish | Integration platform team |
+| Posting adapter | Turns order, till sale and stock events into finance postings for whichever finance system is current | Finance systems team |
 
 : Building blocks at level 1 {#tbl-building-blocks}
 
@@ -311,9 +312,11 @@ messages:
 
 Between the stock service's reply and the StockReserved event, orchestration reserves the stock in its own database (@sec-concept_reservations). The posting adapter turns OrderShipped into journal lines for the night's finance file. The posting follows shipment or collection, because that is when the sale is recognised; a cancelled order that never ships leaves no journal line.
 
+A walk-in sale never becomes an order. The till publishes it to the event backbone, where the stock service takes the units off the store's position and the posting adapter adds the amount to the store's day total. An order that is paid or collected in a store is posted from its order event only: the till record carries the order number, and the posting adapter leaves it out of the day total [@erp-assumptions].
+
 ## Scenario 2: The nightly finance reconciliation {#sec-runtime_reconciliation}
 
-Until the finance slice, the posting adapter writes a nightly file the ERP imports. Each morning a reconciliation compares order totals in the order database with the postings the ERP accepted, by day, channel and tax location; every difference has an owner by noon. The tax location is taken from the fulfilling store for click-and-collect orders and from the delivery address for delivered orders, the rule the ERP applies today. The finance slice has to carry the same rule into the SaaS ERP's mapping, so it is written as a test case for the parallel closes.
+Until the finance slice, the posting adapter writes a nightly file the ERP imports. Each morning a reconciliation compares order totals in the order database with the postings the ERP accepted, by day, channel and tax location. For store sales it compares the posted day total of each store with the closing total its tills send. Every difference has an owner by noon. A sale made offline that arrives after the file has gone is posted the next night under its own date [@erp-assumptions]. The tax location is taken from the store for walk-in sales, from the fulfilling store for click-and-collect orders and from the delivery address for delivered orders, the rule the ERP applies today. The finance slice has to carry the same rule into the SaaS ERP's mapping, so it is written as a test case for the parallel closes.
 
 ## Scenario 3: The primary region is lost {#sec-runtime_region_loss}
 
@@ -321,7 +324,7 @@ Until the finance slice, the posting adapter writes a nightly file the ERP impor
 2. Replication is asynchronous, so orders of the last 5 minutes at most may be missing from the promoted database.
 3. Each channel's record of the last hour is compared with the orders in the promoted database, as in @tbl-order-recovery, and the missing orders are listed. The payment providers' authorizations are the cross-check: one without an order shows that something is still missing.
 4. The missing orders are submitted again through the Orders API with their original idempotency key, so an order that did replicate is not created twice.
-5. The relay publishes the last hour's outbox rows again to the second region's backbone. Consumers ignore events they have already applied.
+5. The relay publishes the last hour's outbox rows again to the second region's backbone. The tills send their sales of the last hour again too. Consumers ignore events they have already applied, so no sale is posted twice.
 
 | Channel | Record the orders are recovered from | If the record is missing |
 | :--- | :--- | :--- |
@@ -399,11 +402,13 @@ Within the platform, the outbox makes an order and its event one commit. Between
 
 ## Data migration {#sec-concept_migration}
 
-Only open orders and current stock positions are migrated; order history stays in the ERP's read-only archive [@erp-handbook-19-6]. Three rehearsals on production-sized copies are planned for May, June and August 2026 [@erp-assumptions]. Each one produces a reconciliation of record counts, control totals and sampled records, signed by the head of customer operations for orders and the supply chain director for stock. The slice does not cut over while a break is unexplained.
+Only open orders and current stock positions are migrated; order history stays in the ERP's read-only archive [@erp-handbook-19-6]. Three rehearsals on production-sized copies are planned for May, June and August 2026 [@erp-assumptions]. Each one produces a reconciliation of record counts, control totals and sampled records, signed by the head of customer operations for orders, the supply chain director for stock and the finance systems lead for a day of postings, store sales included. The slice does not cut over while a break is unexplained.
 
-The cutover is planned for the weekend of 26 and 27 September 2026. In the same month the integration of the acquired retailer, Vantmoor, moves its ledger onto this ERP (1 September) and its last eight stores onto the group's tills (from 7 September). Both come first. If either is late, or the platform is not ready by 30 September, this cutover moves to January 2027 [@erp-assumptions].
+The cutover is planned for the weekend of 26 and 27 September 2026. In the same month the integration of the acquired retailer, Vantmoor, moves its ledger onto this ERP (1 September) and its last eight stores onto the group's tills (from 7 September). Both come first. The go/no-go is on 21 September, the day after the last store wave ends. If either move is late, or the platform is not ready that day, this cutover moves to the weekend of 30 and 31 January 2027, after peak and the year-end close [@erp-assumptions]. Until it happens, orders and store sales reach the ERP as they do today.
 
-At cutover the direction of the ERP integration turns round. Until then the ERP's stock ledger feeds the stock service; from then on the stock service feeds the ERP a nightly stock valuation for finance. The ERP's order and stock functions stay read-only for two weeks, during which the cutover can be reversed by replaying the platform's orders and movements into the ERP.
+At cutover the direction of the ERP integration turns round. Until then the ERP's stock ledger feeds the stock service; from then on the platform feeds the ERP, through the posting adapter's nightly file, with the postings, the stock valuation and the goods receipts, which purchasing matches with supplier invoices. Three older flows stop the same night, so that nothing is posted twice: the orders and the refunds that go through the ERP adapter, and the stores' daily sales file, which is switched off centrally without a change in the stores. The ERP adapter keeps carrying purchase orders and ledger reads until the finance slice.
+
+The ERP's order and stock functions stay read-only for two weeks, during which the cutover can be reversed by replaying the platform's orders and movements into the ERP. Days whose postings the ERP has already imported are replayed without their finance effect.
 
 ## Security {#sec-concept_security}
 
@@ -450,6 +455,7 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 | Two programmes change the ERP in September 2026, so a difference in the month's close could come from either | Finance director | One calendar with the Vantmoor integration; this cutover last in the month; the Vantmoor ledger and the order postings reconciled separately |
 | At cutover the stock service becomes the only record of stock, and a wrong opening position would be promised to customers | Stock data product team | Counts of the 500 fastest-moving products in the week before cutover; each rehearsal compares positions with the ERP [@erp-assumptions] |
 | Orders of up to 5 minutes need recovery after a region loss, and the order journal is outside the platform | Order orchestration team | Recovery from every channel's record rehearsed in every failover test; an alert when the journal cannot be written |
+| The platform posts store sales for every store, so an error in one rule reaches the whole ledger | Finance systems lead | A full day of till sales posted in each rehearsal and compared with the ERP's own postings; daily comparison with the closing totals of the tills |
 | The posting rules encode tax locations | Finance systems lead | Written as test cases for the finance slice's parallel closes |
 | Two teams must run the platform at any hour from September 2026 | Commerce domain architect | On-call rota staffed and trained by July 2026; checked at the design authority's readiness review |
 
@@ -462,7 +468,7 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 | Slice | A part of the ERP's functions retired together, with one disposition |
 | Sourcing | Choosing the stock that fulfils an order |
 | Reservation | A quantity of a product at a location held for an order until it ships or is cancelled |
-| Posting adapter | The component that turns order events into finance journal lines |
+| Posting adapter | The component that turns order, till sale and stock events into finance postings |
 
 : Glossary {#tbl-glossary}
 

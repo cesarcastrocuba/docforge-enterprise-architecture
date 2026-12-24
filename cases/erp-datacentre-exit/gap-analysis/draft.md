@@ -74,7 +74,7 @@ The gaps group into five work packages. WP-1 decouples consumers and retires unu
 | Work package | Ends | Owner | Done when |
 | :--- | :--- | :--- | :--- |
 | WP-1 Decouple | June 2026 | Chief architect | 11 direct interfaces or fewer; the rule for unused reports applied |
-| WP-2 Order and stock | September 2026 | Commerce domain architect | Orders and stock mastered outside the ERP; the ERP's functions read-only |
+| WP-2 Order and stock | September 2026 | Commerce domain architect | Orders and stock mastered outside the ERP; order and store sales postings reconciled; the ERP's functions read-only |
 | WP-3 Merchandise planning | May 2027 | Merchandising director | The current and the next season's plans reconciled in the SaaS product; the on-premises planning suite switched off |
 | WP-4 Finance and procurement | April 2028 | Finance director | Go-live after two matching parallel closes |
 | WP-5 Switch-off | June 2028 | Programme director | No interfaces; archive readable; servers removed |

@@ -8,7 +8,7 @@ assumptions:
     why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
     status: proposed
   - id: programme-calendar
-    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026 (cutover on 26 and 27 September, after the ledger move of 1 September and the store wave of 7 September in the acquisition case); merchandise planning in May 2027; finance and procurement cutover planned for 1 April 2028 with parallel closes for January and February, moved to 1 May 2028 after the first one failed; ERP switched off at the end of May 2028 (month 34); vendor end of support and end of the final data centre wave on 30 June 2028, three years after the ERP programme started"
+    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026 (cutover on 26 and 27 September, after the ledger move of 1 September and the store wave of 7 to 20 September in the acquisition case; go/no-go on 21 September; fallback on 30 and 31 January 2027, not used); merchandise planning in May 2027; finance and procurement cutover planned for 1 April 2028 with parallel closes for January and February, moved to 1 May 2028 after the first one failed; ERP switched off at the end of May 2028 (month 34); vendor end of support and end of the final data centre wave on 30 June 2028, three years after the ERP programme started"
     used_in: [case, sad, migration-plan, tco, arch-contract, deck]
     why: "The handbook gives durations (three years, month 34, seven months to peak) and the order of the slices, not a calendar; the dates keep the acquisition case's tranche 3 (2026) on the legacy ERP for finance."
     status: proposed
@@ -53,7 +53,7 @@ assumptions:
     why: "The handbook gives the three-slice decision and that about 35% of the ERP's cost sat outside the IT budget, but no cash flows."
     status: proposed
   - id: funding-releases
-    value: "build cost of EUR 20.5 million released in four steps: 12.0 in July 2025, 1.5 in June 2026, 1.0 in October 2026 and 6.0 in February 2027, each with its gate"
+    value: "build cost of EUR 20.5 million released in four steps: 12.0 in July 2025, 1.5 in June 2026, 1.0 in October 2026 and 6.0 in February 2027, each with its gate; gates if slice 1 moves to January 2027: signed August rehearsal for the third, and for the fourth, on 15 March 2027, six weeks live, the February close and a load test of 2,000 order events a second for an hour, with the finance build ending on 15 October instead of 17 September 2027; without the signed rehearsal, finance cutover on 1 July 2028 and switch-off at the end of September 2028"
     used_in: [business-case, arch-contract]
     why: "The handbook gives the order of the slices and the peak constraint, not the funding gates; the amounts are those of the TCO data file."
     status: proposed
@@ -61,6 +61,11 @@ assumptions:
     value: "in wave 1 an adapter on the integration platform takes over the writes to the ERP (orders, purchase orders, refunds) through a queue with the document number as idempotency key, and the ledger reads of payment reconciliation; checks every 15 minutes; alert when a write waits more than 15 minutes"
     used_in: [migration-plan, sad]
     why: "The handbook says that ERP interfaces were encapsulated before the move and does not describe the write path."
+    status: proposed
+  - id: store-sales-posting
+    value: "the ERP takes in each store's sales once a day until slice 1 cuts over; from then on the tills' sale events are posted by the platform's posting adapter as day totals per store, tax rate and payment method, checked against the tills' closing totals; sales that belong to an order are posted from the order event only; the nightly file also carries stock valuation and goods receipts"
+    used_in: [case, sad, business-case, arch-contract, gap-analysis]
+    why: "The handbook moves order and stock out of the ERP and does not say how store sales reach finance."
     status: proposed
   - id: order-journal
     value: "the storefront, the app and the call centre write each order request to a journal in the second region before sending it, kept for seven days and copied to the second provider every 15 minutes; marketplaces are read again through their order APIs; tills keep store orders for seven days; tills and the warehouse management system keep stock movements for seven days"

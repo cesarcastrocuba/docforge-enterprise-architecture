@@ -79,7 +79,7 @@ The slice conforms to the programme's target architecture and to the enterprise 
 | Principle or standard | What it means for this slice |
 | :--- | :--- |
 | Build only where differentiating | No custom extensions of the SaaS ERP's finance processes; any extension needs a dispensation |
-| Integration through API products and events | No direct database access to the SaaS ERP or the legacy ERP; integrations use the published finance APIs and the order events [@erp-handbook-12-3] |
+| Integration through API products and events | No direct database access to the SaaS ERP or the legacy ERP; integrations use the published finance APIs and events. Orders and store sales arrive through one source, the order and stock platform's posting adapter [@erp-handbook-12-3] |
 | Data has an owner | Finance owns the general ledger and the sustainability data product's financial inputs; the retailer owns all data in the SaaS ERP |
 | Important business services | Supplier payment is an important business service with a tolerance of 72 hours; its recovery time and recovery point objectives of 24 hours each bind the slice [@erp-assumptions] |
 | Security standards | Single sign-on through the workforce directory; segregation of duties enforced in roles |
@@ -110,7 +110,7 @@ The slice conforms to the programme's target architecture and to the enterprise 
 | CR-05 | Two consecutive rehearsals with no unexplained reconciliation breaks before cutover [@erp-handbook-19-6] | Reconciliation reports signed by data owners |
 | CR-06 | Roles enforce segregation of duties; no shared accounts | Security review |
 | CR-07 | No custom extension of standard finance processes without a dispensation | Configuration review |
-| CR-08 | Tax postings of the new mapping equal the legacy ERP's for every order type, click and collect included | Test cases from the order and stock platform; each parallel close |
+| CR-08 | Tax postings of the new mapping equal the legacy ERP's for store sales and every order type, click and collect included | Test cases from the order and stock platform; each parallel close |
 
 : Conformance requirements {#tbl-conformance}
 
@@ -138,9 +138,11 @@ Conformance is checked at four review points: solution design, integration build
 
 : Review points and their consequence [@erp-assumptions] {#tbl-review-points}
 
-The milestone payment for each review point is released only when its conformance requirements are met or a dispensation is recorded. If the first parallel close fails, the date moves once, to 1 May 2028. A second move, to 1 June, would fall after the planned switch-off and leave one month before the legacy ERP's support ends. That is too short for a close on the new system with the old one still at hand, so the finance director decides by 31 March 2028 whether to reserve a quarter of extended support.
+The milestone payment for each review point is released only when its conformance requirements are met or a dispensation is recorded. If the first parallel close fails, the date moves once, to 1 May 2028. That move has a price: the first close on the new system, for May, is done in June, after the legacy ERP has been switched off, and only the read-only archive is left to compare it with. The sponsor accepts it on one condition, that two parallel closes have matched before 1 May.
 
-The solution design review is also a stop point for the contract. Until it is passed, only the design is commissioned and paid for. The retailer releases the build after the review and after the order and stock slice has run through its first peak season; if either fails, it can end the contract with the design as the only payment due [@erp-assumptions].
+A second move, to 1 June, is not accepted. May would still have to be closed in the legacy ERP in June, after its planned switch-off, and less than a month of vendor support would remain if the cutover failed. The finance director therefore decides by 31 March 2028 whether to reserve a quarter of extended support.
+
+The solution design review is also a stop point for the contract. Until it is passed, only the design is commissioned and paid for. The retailer releases the build after the review and after the order and stock slice has run through its first peak season; if either fails, it can end the contract with the design as the only payment due. The order and stock slice has been live since 27 September 2026, so its first peak season ends before the review of 12 February 2027. The January fallback in the business case, with its own gate, was not needed [@erp-assumptions].
 
 One dispensation was agreed before signature, and is the only one open at signature [@erp-handbook-19-6]:
 

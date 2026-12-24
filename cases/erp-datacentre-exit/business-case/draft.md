@@ -80,7 +80,7 @@ The result depends most on the work outside IT: reconciliation, store workaround
 | Output | Business change | Benefit | Owner |
 | :--- | :--- | :--- | :--- |
 | APIs in front of the ERP | Consumers use Orders, Stock Availability and finance APIs | Slices can move without breaking consumers | Chief architect |
-| Order and stock slice | Orders and stock leave the ERP | Store workarounds and stock spreadsheets stop | Head of customer operations |
+| Order and stock slice | Orders and stock leave the ERP; store sales are posted from the platform | Store workarounds and stock spreadsheets stop | Head of customer operations |
 | Finance SaaS ERP | New close process designed with finance | Close from 8 to 5 working days | Finance director |
 | Merchandise planning slice | Seasonal plans move to the SaaS product | Planning support staff on the ERP fall away | Merchandising director |
 | ERP switch-off | Licences end; servers removed in the final data centre wave | Licence, support and data centre costs stop | Chief information officer |
@@ -121,12 +121,20 @@ The EUR 20.5 million is released in four steps. The money for finding out, such 
 | :--- | :--- | :--- | ---: | :--- |
 | 1 | Now | Decoupling (2.0), order and stock slice (9.0), tender and basic set-up of the planning product (1.0) | 12.0 | This business case |
 | 2 | June 2026 | Configuring and loading the planning product | 1.5 | Direct interfaces at 11 or fewer |
-| 3 | October 2026 | Finance slice: contract and solution design, to February 2027 | 1.0 | Slice 1 live with signed reconciliations |
-| 4 | February 2027 | Finance slice: build, migration and rehearsals | 6.0 | Slice 1 through one peak season, and the solution design passed on 12 February 2027 |
+| 3 | October 2026 | Finance slice: contract and solution design, to February 2027 | 1.0 | Slice 1 live with signed reconciliations (fallback below) |
+| 4 | February 2027 | Finance slice: build, migration and rehearsals | 6.0 | Slice 1 through one peak season (fallback below), and the solution design passed on 12 February 2027 |
 
 : Releases of the build budget [@erp-assumptions] {#tbl-releases}
 
 The finance integrator signs in October 2026, before the peak season has tested slice 1. The contract therefore lets the retailer stop at the solution design review and pay for the design only.
+
+**If slice 1 moves to January 2027.** Its first peak season would then be the end of 2027, too late to wait for before the finance build. Releases 3 and 4 get other gates [@erp-assumptions]:
+
+- **Release 3** still goes out in October 2026 if the August rehearsal of slice 1 was signed with no unexplained break. That is the case when only the Vantmoor moves are late.
+- **Release 4** moves from 12 February to 15 March 2027. By then slice 1 must have run for six weeks, closed February with signed reconciliations, and held 2,000 order events a second for an hour in a load test. The finance build then ends on 15 October 2027 and not on 17 September. The rehearsals lose a month, and the parallel closes and the cutover on 1 April 2028 keep their dates.
+- **If the August rehearsal was not signed**, release 3 waits until slice 1 is live, and the finance slice starts about four months late. It cannot make 1 April 2028. The next quarter starts on 1 July, so the quarter of extended support is bought, and the switch-off and the final data centre wave move to the end of September 2028. The six-month slip in @tbl-sensitivity is the upper bound of that cost.
+
+A load test is weaker evidence than a real peak. With this fallback the finance director commits EUR 6.0 million before slice 1 has been through one.
 
 # Management Case {#sec-management_case}
 
@@ -135,7 +143,7 @@ The finance director sponsors the programme; the chief architect chairs its desi
 | Milestone | Planned | Stop or replan if |
 | :--- | :--- | :--- |
 | Direct interfaces at 11 | June 2026 | Above 30 in March 2026 |
-| Order and stock live | September 2026 | Not ready by 30 September, or the Vantmoor moves of that month late: January 2027, after peak |
+| Order and stock live | September 2026 | Not ready at the go/no-go of 21 September, or the Vantmoor moves of that month late: 30 and 31 January 2027, after peak and the year-end close, with the fallback gates for releases 3 and 4 |
 | Merchandise planning live | May 2027 | Next season's plans not reconciled |
 | Finance and procurement live | 1 April 2028 | Two rehearsals or a parallel close with unexplained breaks |
 | ERP switched off | End of May 2028 | The finance director decides by 31 March 2028 whether to reserve a quarter of extended support; it is used if finance is not live by 1 May |
@@ -144,7 +152,7 @@ The finance director sponsors the programme; the chief architect chairs its desi
 
 | Risk | Owner | Response |
 | :--- | :--- | :--- |
-| The finance cutover slips past June 2028 | Finance director | From 1 April there are two months to the switch-off and three to the end of support; a move to 1 May leaves one and two. A quarter's extended support is priced in the vendor contract |
+| The finance cutover slips past June 2028 | Finance director | From 1 April there are two months to the switch-off and three to the end of support; a move to 1 May leaves one and two, and the May close is then checked against the archive only. A quarter's extended support is priced in the vendor contract |
 | Domain teams cannot staff two new services | Commerce domain architect | Teams named and on call by July 2026, or slice 1 moves after peak |
 | Two programmes change the ERP in September 2026: the Vantmoor integration brings its ledger on 1 September and its last stores on 7 September | Finance director | One calendar for both programmes; slice 1 cuts over last in the month |
 | Hidden interfaces appear during decoupling | Chief architect | Network flow capture before each move; monthly count |

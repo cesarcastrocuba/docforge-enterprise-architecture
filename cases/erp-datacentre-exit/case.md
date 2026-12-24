@@ -154,7 +154,8 @@ Open questions:
 ## How the documents answer the brief
 
 1. **Slice the ERP by capability.** Order and stock (build), finance and procurement
-   (SaaS ERP), merchandise planning (SaaS) *(handbook 19.6)*.
+   (SaaS ERP), merchandise planning (SaaS) *(handbook 19.6)*. The built slice also takes
+   over the finance postings of store sales *(assumed)*.
 2. **Decouple before migrating.** Orders, Stock Availability and finance APIs in front of the ERP take direct interfaces from 96 to 11 *(handbook 19.6)*. The
    Orders and Stock Availability APIs already exist; the finance APIs are new.
 3. **Start where the APIs exist.** Order and stock first, merchandise planning next,
@@ -181,6 +182,10 @@ Open questions:
   ERP interface that had not been encapsulated added latency that made nightly
   calculations overrun by three hours; the extract moved to stock events and the
   remaining interface was encapsulated *(handbook 14.6)*.
+- **Slice 1 on its date.** The acquired retailer's ledger and last stores moved in time,
+  so order and stock cut over on 26 and 27 September 2026 and went through that year's
+  peak before the finance build was released. The January fallback was not used
+  *(assumed)*.
 - **A tax location.** Finance was planned to cut over on 1 April 2028 *(assumed)*. The first parallel close found that click-and-collect tax
   postings differed: the old ERP derived the tax location from the store, the new
   mapping from the customer's address. The cutover moved one month, to 1 May, so April was

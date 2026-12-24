@@ -67,7 +67,7 @@ The tolerances other than online ordering and store sales, and all recovery obje
 | :--- | :--- | :--- |
 | Supplier payment | Approved invoices and the payment run | Within tolerance: the run is repeated on the standby copy |
 | Store replenishment | Purchase orders and distribution centre stock | Within tolerance: one nightly calculation starts late |
-| Online ordering | Stock changes of the three distribution centres, by change data capture | **Outside tolerance.** The figures count as stale after 5 minutes and are no longer promised, so only store stock is sold until the standby copy runs. New orders wait in a queue and are not lost |
+| Online ordering | Stock changes of the three distribution centres, which the stock interface captures from the ERP's stock ledger | **Outside tolerance.** The figures count as stale after 5 minutes and are no longer promised, so only store stock is sold until the standby copy runs. New orders wait in a queue and are not lost |
 
 : What still depends on the legacy ERP [@res-assumptions] {#tbl-erp-dependency}
 
