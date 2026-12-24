@@ -245,7 +245,7 @@ The measured times are illustrative [@res-assumptions]. The test has two limits:
 | :--- | :--- | :--- |
 | Within 30 min | Store operations to all stores | Switch to offline sales; what to tell customers |
 | At declaration | Crisis lead to executives | Services affected, expected recovery against tolerance |
-| Within 4 h | Customer service, website banner | What customers can and cannot do |
+| Within 30 min of declaration, then every hour | Customer service, website, app and store notices | What customers can and cannot do, and when the next update comes |
 | As the regulation requires | Chief risk officer to the regulator | Major incident notification |
 | Within 10 working days | Head of infrastructure | Incident report with measured times against tolerance |
 

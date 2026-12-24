@@ -86,10 +86,14 @@ Kicker: The finding that mattered most
 - Immutable copies with a lock
 
 ## The evidence
-- Stores restored in ten hours, inside the objective of twelve
-- Now a standard for every service
+- Restore in ten hours; objective twelve
+- 40 of 180 stores reconnected
+- Vantmoor's stores not tested
 
 Source: [@res-handbook, Appendix A.5]
+
+Note:
+The servers of all 180 Quillmere stores were restored, but only 40 stores were reconnected to them, and Vantmoor's 40 stores were left out because their old tills are replaced during 2026. The regulation covers both businesses, so this evidence is incomplete. The next restore test, in June 2026, covers both. The separate recovery domain is now a standard for every important service.
 
 ---
 

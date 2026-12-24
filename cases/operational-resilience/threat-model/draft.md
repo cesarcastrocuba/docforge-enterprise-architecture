@@ -121,11 +121,11 @@ Mitigations are grouped by area of the common control framework, which maps ever
 
 | Control area | Mitigation | Threats | Owner |
 | :--- | :--- | :--- | :--- |
-| Identity and access | Separate recovery domain; hardware keys; privileged access workstations; two administrators for policy changes and deletions; quarterly access review | T-01, T-03, T-04, T-08, T-29 | Chief information security officer |
+| Identity and access | Separate recovery domain; hardware keys; privileged access workstations; two administrators for policy changes and deletions; quarterly access review; recovery accounts not mirrored in production; catalogue open to recovery administrators only | T-01, T-03, T-04, T-06, T-08, T-21, T-29 | Chief information security officer |
 | Data protection | Immutable vault with a retention lock; encryption with keys held in the recovery domain; private endpoints | T-10, T-12, T-15, T-17 | Head of infrastructure |
 | System security | Backup servers outside the production directory, rebuilt from code; push-only agents with certificates | T-09, T-13, T-14, T-23, T-28 | Head of infrastructure |
-| Logging and monitoring | Audit log written once; forwarded to the security monitoring | T-02, T-05, T-11, T-16, T-20, T-30 | Security operations |
-| Recovery | Malware scan of restore points; restores into a clean segment; break-glass credentials | T-07, T-19, T-24, T-26 | Head of infrastructure |
+| Logging and monitoring | Audit log written once; audit, store server and directory logs forwarded to the security monitoring | T-02, T-05, T-11, T-16, T-20, T-25, T-30 | Security operations |
+| Recovery | Malware scan of restore points; restores into a clean segment; break-glass credentials; rebuild of the catalogue from vault metadata, not yet tested | T-07, T-19, T-22, T-24, T-26 | Head of infrastructure |
 | Continuity | Offline store sales; monthly long-term copy | T-18, T-27 | Store operations, head of infrastructure |
 
 : Mitigations by control area {#tbl-mitigations}
