@@ -112,13 +112,13 @@ relations:
 
 @fig-target shows the target at the end of tranche 3. Customers of both businesses order on Quillmere's checkout, which holds one product catalogue in the PIM and one customer identity service. Vantmoor's stores run the standard store profile. The supplier portal serves both businesses from Quillmere's landing zone and sends purchase orders to Quillmere's ERP. The colocation hall and the partner hosting are gone.
 
-Orders and store sales do not go to that ERP. The first slice of its own replacement, planned for September 2026, makes the group's order and stock platform the system of record for both. The ERP keeps finance and purchasing, and receives the platform's finance postings in a nightly file.
+Orders and store sales do not go straight to that ERP. The first slice of its own replacement, planned for September 2026, makes the group's order and stock platform the system of record for orders and stock. The tills publish each sale to the platform, which updates the stock and posts the day's sales to finance. The ERP keeps finance and purchasing, and receives the platform's postings for orders and store sales in a nightly file. If that slice moves to January 2027, orders and store sales reach the ERP as they do today until then.
 
 ```diagram
 type: deployment
 id: fig-target
 title: "The combined estate at the end of tranche 3"
-alt: "In the target, customers order on Quillmere's checkout, which sends orders to the group's order and stock platform on Azure. The Vantmoor stores run the standard store profile, which sends sales to the same platform. The platform sends finance postings to Quillmere's ERP in a nightly file. The supplier portal runs in Quillmere's landing zone and sends purchase orders to Quillmere's ERP."
+alt: "In the target, customers order on Quillmere's checkout, which sends orders to the group's order and stock platform on Azure. The Vantmoor stores run the standard store profile, which sends sales to the same platform. The platform sends the finance postings of orders and store sales to Quillmere's ERP in a nightly file. The supplier portal runs in Quillmere's landing zone and sends purchase orders to Quillmere's ERP."
 orientation: landscape
 spacing: auto
 key: right
@@ -200,7 +200,8 @@ view: {transition: true, exclude: [oms-dc, osp], level: 3, at: {webshop: [0, 0],
 - Store point-of-sale depends on clean product data and on the group payment provider.
 - The directory forest is removed in the last week of September 2026, after the fifth store wave, because the old tills and store computers sign in to it. In its last four weeks the ERP has a handful of administrators, who use local accounts.
 - The Vantmoor ERP is retired last, after stores, HR and the portal no longer use it.
-- Four changes meet in September 2026, and the finance director, who sponsors the ERP programme and owns the ledger move, keeps one calendar for both programmes. The order is: one ledger on 1 September; the fifth store wave from 7 to 20 September; the ERP programme's order and stock cutover on the weekend of 26 and 27 September; the directory forest on 28 September, which touches neither the checkout nor the group's ERP. If the ledger or the store wave is late, the order and stock cutover moves to January 2027 and this plan keeps its dates. The checkout and the tills use the Orders API and the event backbone before and after that cutover, so no Vantmoor store changes twice.
+- Four changes meet in September 2026, and the finance director, who sponsors the ERP programme and owns the ledger move, keeps one calendar for both programmes. The order is: one ledger on 1 September; the fifth store wave from 7 to 20 September; the ERP programme's order and stock cutover on the weekend of 26 and 27 September; the directory forest on 28 September, which touches neither the checkout nor the group's ERP. The ERP programme decides on 21 September. If the ledger or the store wave is late, the order and stock cutover moves to January 2027, which frees the rest of September for the late step. The checkout and the tills use the Orders API and the event backbone before and after that cutover. The tills' daily sales file to the group's ERP is switched off centrally that night, so no Vantmoor store changes twice.
+- Store sales are posted where a store's tills post. A store on the standard profile posts to the group's ERP, under Vantmoor's company code, from its first day; a store on the old tills posts to the Vantmoor ERP. Until 31 August the consolidated report adds the two ledgers. From 1 September there is one ledger, so the reporting feed changes from monthly to nightly and carries the day totals of the last eight stores into it. The feed stops on 21 September, once the sales of 20 September are in [@acq-assumptions].
 - The supplier portal's link to Quillmere's ERP stays after the programme, as the one remaining bridge, until that ERP is replaced.
 
 # Parallel Period {#sec-parallel_period}
@@ -242,10 +243,11 @@ The other cutovers follow the same pattern, each with its own point of no return
 | Supplier portal to the group landing zone | 11 October 2025, a Saturday | Supply chain domain | Purchase orders reach both ERPs in rehearsal | Old landing zone closed, 30 days later |
 | Card tokens and payment provider | 3 November 2025, with the customer cutover | Payments team | Token counts match at both providers; test payments and refunds pass | Vantmoor's token vault deleted at the end of its contract, 31 January 2026 |
 | Stores, waves of 8 | 2 March, 13 April, 18 May, 22 June and 7 September 2026 | Store systems | Dress rehearsal passed; staff trained; old tills on site | Old tills removed after two weeks |
+| Replenishment, purchasing and stock | With each store wave, for its 8 stores; Vantmoor's warehouse with the fifth | Supply chain domain | Counted stock of the 8 stores matches the stock data product; first order proposals checked by a planner | Old tills removed after two weeks; from then on the stores' orders go only to Quillmere's supply chain applications |
 | Directory forest | 28 September 2026 | Identity team | No sign-in to the old forest for one week, apart from the ERP's service accounts, which are now local | Forest backups deleted, 30 days later |
 | HR and payroll | May 2026 payroll | People systems | March and April payrolls run in parallel with no unexplained difference | First payroll filed from the group system |
-| One ledger | 1 September 2026, with a new month | Finance director | June and July closed in parallel; opening balances signed off | First month-end close on the group ledger |
-| Vantmoor ERP switch-off | 23 October 2026 | Programme director | No read or write for four weeks; archive restored in a test | Servers erased and the hall handed back |
+| One ledger | 1 September 2026, with a new month | Finance director | June and July closed in parallel; opening balances signed off; nightly feed for the last eight stores tested | First month-end close on the group ledger |
+| Vantmoor ERP switch-off | 23 October 2026 | Programme director | No read or write for four weeks, since 25 September; open purchase orders received or moved before then; archive restored in a test | Servers erased and the hall handed back |
 
 : Other cutovers {#tbl-other-cutovers}
 
@@ -259,7 +261,8 @@ Until the webshop is switched off, planned for 30 January 2026, every commerce c
 | 2, before redirect | Account load | Discard the loaded accounts; webshop back to read-write | None |
 | 2, after redirect | Customer cutover | Turn off the redirect; replay new orders into the webshop | Orders placed since the redirect are replayed, not re-keyed |
 | 2 | Supplier portal | Address switched back to the old landing zone, kept for 30 days | Orders since the move copied back |
-| 3 | A store wave | The wave's 8 stores return to the old tills for its two weeks | Sales posted to the Vantmoor ERP as before |
+| 3 | A store wave | The wave's 8 stores return to the old tills for its two weeks | Sales posted to the Vantmoor ERP as before; in the fifth wave the nightly feed carries them to the group ledger |
+| 3 | Replenishment, purchasing and stock of a wave | The 8 stores order through the Vantmoor ERP again, together with their old tills | Their stock positions are loaded from the stock data product; an open purchase order stays in the ERP that placed it |
 | 3 | Payroll and ledger | The next run or close is made on the old system | Entries since the cutover re-imported from the group system |
 
 : Rollback per wave {#tbl-rollback}
@@ -291,6 +294,7 @@ A system counts as retired only when it is switched off and its infrastructure i
 | Cutover meets the peak freeze | High | The four weeks of slack before mid-November are used. A second slip goes to 12 January 2026, on the one-month contract option, never into the freeze |
 | Two programmes change the group's ERP in September 2026 | High | One calendar under the finance director; ledger, then stores, then orders and stock; the last moves to January 2027 if either of the first two is late |
 | A store cannot sell after its wave | High | Old tills kept for two weeks per wave |
+| Sales of the last eight stores are missing from the group ledger, or counted twice | Medium | One posting route per store and day; store totals in the feed compared with the tills' closing totals every morning until 21 September |
 | The ERP keeps a hidden consumer | Medium | Four weeks without any read or write before switch-off |
 | The portal's ERP link becomes permanent | Medium | Recorded as a bridge with an owner; removed with Quillmere's ERP |
 

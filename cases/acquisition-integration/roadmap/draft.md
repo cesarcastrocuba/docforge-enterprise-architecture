@@ -82,7 +82,7 @@ The target is Quillmere's own three-year target, extended to cover Vantmoor [@ac
 
 : Target per capability area {#tbl-target-answers}
 
-Most capabilities adopt Quillmere's solution; the supplier collaboration portal is kept because it is better [@acq-handbook-16-7]. One of these targets moves while the programme runs. The first slice of the replacement of Quillmere's own ERP, planned for September 2026, takes orders and stock out of that ERP. At the end of tranche 3 the checkout and the tills therefore send orders and sales to the group's order and stock platform, and the ERP keeps finance and purchasing.
+Most capabilities adopt Quillmere's solution; the supplier collaboration portal is kept because it is better [@acq-handbook-16-7]. One of these targets moves while the programme runs. The first slice of the replacement of Quillmere's own ERP, planned for September 2026, takes orders and stock out of that ERP. At the end of tranche 3 the checkout and the tills therefore send orders and sales to the group's order and stock platform, which posts both to the ERP. The ERP keeps finance and purchasing.
 
 No capability introduces a new solution: building a combined target from scratch would have delayed integration by a year [@acq-handbook-16-7].
 
@@ -192,18 +192,18 @@ Every bridge the plan builds between the two estates is recorded in the reposito
 | Bridge | Purpose | Built | Removed | Owner |
 | :--- | :--- | :--- | :--- | :--- |
 | BR-1 Identity federation | Vantmoor staff reach group applications | Day 1 | September 2026, with the directory forest, after the last store wave | Identity team |
-| BR-2 Reporting feed | Vantmoor ledger into the consolidated report | Day 1 | September 2026, with one ledger | Finance systems |
+| BR-2 Reporting feed | Vantmoor ledger into the consolidated report; from 1 September 2026, nightly, the sales of the last eight stores into the one ledger | Day 1 | 21 September 2026, after the last store wave | Finance systems |
 | BR-3 Network interconnect | Colocation hall to group network | Day 1 | October 2026, with the hall | Infrastructure architect |
 | BR-4 Product feed | PIM items to the Vantmoor ERP | June 2025 | October 2026, with the ERP | Merchandising data owner |
 | BR-5 Stock feed | Vantmoor ERP stock to the stock data product | June 2025 | October 2026, with the ERP | Supply chain domain |
-| BR-6 Supplier orders to Vantmoor | Portal to the Vantmoor ERP | June 2025 | October 2026, with the ERP | Supply chain domain |
-| BR-7 Supplier orders to Quillmere | Portal to Quillmere's ERP | June 2025 | With Quillmere's ERP replacement | Supply chain domain |
+| BR-6 Supplier orders to Vantmoor | Portal to the Vantmoor ERP | October 2025, when the portal moves | October 2026, with the ERP | Supply chain domain |
+| BR-7 Supplier orders to Quillmere | Portal to Quillmere's ERP | October 2025, when the portal moves | With Quillmere's ERP replacement | Supply chain domain |
 | BR-8 Order bridge | Orchestration to the Vantmoor ERP for its stores' fulfilment | November 2025 | October 2026, with the ERP | Order team |
 | BR-9 Sign-in redirect | Old webshop links to the checkout | November 2025 | January 2026, with the webshop | Commerce domain |
 
 : Temporary bridges and their removal {#tbl-bridges}
 
-The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one bridge left: the portal's link to Quillmere's ERP is removed when that ERP is replaced, and it is reported on the exception register until then.
+The list and the dates are illustrative [@acq-assumptions]. On Day 1 the portal and the Vantmoor ERP are both in Vantmoor's estate, so their link is not a bridge. It becomes one, BR-6, on 11 October 2025, when the portal moves to Quillmere's landing zone. The bridges to the Vantmoor ERP carry nothing after 25 September 2026, four weeks before it is switched off, and are taken down with it. BR-7 is the one bridge left: the portal's link to Quillmere's ERP is removed when that ERP is replaced, and it is reported on the exception register until then.
 
 # Dependencies and Risks {#sec-dependencies_and_risks}
 
@@ -212,7 +212,7 @@ The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one brid
 | Common chart of accounts | WP-07, WP-10, WP-14 | Finance director | Product and payment work waits; tranche 2 moves |
 | Group identity for every employee | WP-07, WP-08, WP-11, WP-16 | Identity team | Almost all of tranche 2 waits |
 | Clean product data in the PIM | WP-08, WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
-| Order and stock slice of the ERP programme, 26 and 27 September 2026 | Follows WP-13 and WP-14 | Finance director | It goes last in September, after the ledger (1 September) and the fifth store wave (from 7 September). If either is late it moves to January 2027, and this roadmap keeps its dates |
+| Order and stock slice of the ERP programme, 26 and 27 September 2026 | Follows WP-13 and WP-14 | Finance director | It goes last in September, after the ledger (1 September) and the fifth store wave (7 to 20 September). If either is late it moves to January 2027, which frees the rest of September for the late step |
 | Peak freeze calendar | WP-08, WP-12, WP-13 | Programme director | A cutover moves past the freeze, never into it |
 
 : Dependencies between work packages {#tbl-dependencies}
