@@ -56,7 +56,7 @@ In order of weight:
 
 Chosen option: "Move backup administration to a separate identity domain with immutable storage", because it is the only option in which no production identity, however privileged, can reach the copies. Backup administrators sign in to a separate recovery domain with hardware security keys from privileged access workstations; the backup service is administered only from there; copies are written to an immutable vault with a time-based retention lock that nobody can shorten [@res-handbook-a5].
 
-The decision becomes a standard for all important services: **recovery administration is isolated from production identity** [@res-handbook-a5]. Because it remediates a regulatory vulnerability, the work is a mandatory item outside the portfolio ranking, funded from the resilience budget, about EUR 0.6 million [@res-handbook-17-2].
+The decision becomes a standard for all important services: **recovery administration is isolated from production identity** [@res-handbook-a5]. Because it remediates a regulatory vulnerability, the work is a mandatory item outside the portfolio ranking, funded from the resilience budget [@res-handbook-17-2]. It costs about EUR 0.6 million [@res-assumptions].
 
 ## Consequences {#sec-consequences}
 

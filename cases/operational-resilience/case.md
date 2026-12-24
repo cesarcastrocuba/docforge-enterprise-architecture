@@ -151,7 +151,7 @@ Open questions:
 | Threat model of the recovery path | Chief information security officer | Which threats to backups and recovery must be treated |
 | Decision record on recovery administration | Design authority | Where backup administration lives |
 | Technology risk register | Chief risk officer, design authority | Which risks exceed tolerance and how they are treated |
-| Board deck | Board | Accept the self-assessment, the open items with their dates, and one risk retained by name |
+| Board deck | Board | Accept the self-assessment, the open items with their dates, and two risks retained by name |
 
 ## How the documents answer the brief
 
@@ -194,7 +194,9 @@ Open questions:
 - **A dependency the tests missed.** The review of the risk register in January 2026
   found that click and collect, with a tolerance of 8 hours, also needs the store
   systems, whose recovery objective is 12 hours. The failover test had covered only its
-  order services. The board was told in February *(assumed)*.
+  order services. The same comparison found the legacy ERP: it stays in the data centre
+  until 2028, and online ordering takes its distribution centre stock from it. The board
+  was told of both in February *(assumed)*.
 - **The outcome.** The change was in place before the technical restore test, which
   succeeded within tolerance. Within eighteen months seven of the nine
   vulnerabilities were remediated, mainly through the first data centre exit wave
@@ -227,6 +229,7 @@ services, as the principles of the portfolio rationalization case record *(handb
 | Payments | Second payment provider for stores and online | Risk register |
 | Order services | Warm standby on the primary cloud after the first data centre exit wave | Continuity plan |
 | Store sales | Offline point-of-sale for a full trading day | Continuity plan |
+| Legacy ERP until 2028 | Standby copy at the colocated secondary site; a warehouse feed for stock from May 2026 | Continuity plan |
 
 ## Provenance
 

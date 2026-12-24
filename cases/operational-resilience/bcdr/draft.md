@@ -38,12 +38,12 @@ document_control:
     - version: "1.3.0"
       date: "2026-01-30"
       author: "Head of infrastructure"
-      changes: "Click and collect also depends on store systems, found in the risk register review; its result changed from pass to partial; workaround and closing date added"
+      changes: "Every dependency compared with the services that use it, for recovery time and recovery point: click and collect also depends on store systems (its result changed from pass to partial); the legacy ERP added as a shared dependency; recovery point of store replenishment relaxed from 1 to 24 hours"
 ---
 
 # Scope and Context {#sec-scope_and_context}
 
-This plan covers the six important business services of Quillmere Retail Group, including the acquired Vantmoor stores: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [@res-handbook-15-7]. It covers the shared technology they depend on (order services, payment authorization and store systems) and the recovery path that restores them after a destructive attack.
+This plan covers the six important business services of Quillmere Retail Group, including the acquired Vantmoor stores: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [@res-handbook-15-7]. It covers the shared technology they depend on (order services, payment authorization, store systems and the legacy ERP) and the recovery path that restores them after a destructive attack.
 
 The operational resilience regulation requires the retailer to identify important business services, set impact tolerances, map dependencies, test against severe but plausible scenarios and remediate vulnerabilities [@res-handbook-15-7]. The regulation applies from 1 January 2026 [@res-assumptions]. It is modelled on the rules for financial firms, such as the FCA's PS21/3, which uses the same steps [@res-fca-ps21-3].
 
@@ -53,13 +53,27 @@ The plan is written for three readers: the chief risk officer, who presents the 
 
 # Business Impact Analysis {#sec-business_impact_analysis}
 
-Each service's impact tolerance was set in workshops with its business owner from the harm to customers, not from what the systems could do: four hours for online ordering and two hours for store sales, with offline point-of-sale [@res-handbook-15-7]. The tolerance is the maximum tolerable period of disruption, and every service's own recovery objective sits inside it. One dependency does not: click and collect tolerates 8 hours, but the store systems it needs are restored in 12.
+Each service's impact tolerance was set in workshops with its business owner from the harm to customers, not from what the systems could do: four hours for online ordering and two hours for store sales, with offline point-of-sale [@res-handbook-15-7]. The tolerance is the maximum tolerable period of disruption, and every service's own recovery objective sits inside it. Two dependencies do not. Click and collect tolerates 8 hours, but the store systems it needs are restored in 12. Online ordering tolerates 4 hours, but the stock figures of the distribution centres come from the legacy ERP, which is recovered in 10.
 
 <!-- bcdr-bia -->
 
-The tolerances other than online ordering and store sales, and all recovery objectives, are illustrative [@res-assumptions]. The three shared dependencies are listed as their own rows, because every service that uses them inherits their recovery time unless it has a workaround.
+The tolerances other than online ordering and store sales, and all recovery objectives, are illustrative [@res-assumptions]. The four shared dependencies are listed as their own rows, because every service that uses them inherits their recovery time and their recovery point unless it has a workaround. The January 2026 review compared both for every pair in the table.
 
-**The click and collect gap.** The order services recover in 1 hour, so customers can place collection orders again well inside the tolerance. Handing them over needs the store servers, which hold the shelf location of each parcel. After ransomware on store systems a store could be without them for 12 hours, 4 hours beyond the tolerance. Until 30 June 2026 the workaround is a collection list that the order services send every 30 minutes to a printer outside the store network; it covers parcels already in the store, and new collection orders are paused. After that date the store picking application reads collections directly from the order services and the dependency is removed. The risk register carries it as R-13 [@res-assumptions].
+**The click and collect gap.** The order services recover in 1 hour, so customers can place collection orders again well inside the tolerance. Handing them over needs the store servers, which hold the shelf location of each parcel. After ransomware on store systems a store could be without them for 12 hours, 4 hours beyond the tolerance. The restored servers are also up to a day old, because they are backed up each night, so they do not know where the last day's parcels are. The orders themselves are safe in the order services, with a recovery point of 5 minutes. Until 30 June 2026 the workaround is a collection list that the order services send every 30 minutes to a printer outside the store network. It gives the order number and the customer's name; the order number is also on the parcel's label, so staff can find it without the shelf location. The list covers parcels already in the store, and new collection orders are paused. After that date the store picking application reads collections and shelf locations directly from the order services, and both gaps close. The risk register carries them as R-13 [@res-assumptions].
+
+**The legacy ERP.** The first data centre exit wave moved the seven applications that ran only in the owned data centre, but not the ERP behind them. The mapping had recorded it as an interface of those applications and not as a dependency of a service, so nobody asked how fast it recovers. It stays in the data centre until it is switched off, planned for May 2028, and three services need it. A standby copy at the colocated secondary site receives the database logs every 15 minutes and was brought into service in 8 hours 30 minutes in the test of 17 September 2025.
+
+| Service | What it needs from the ERP | If the ERP is lost |
+| :--- | :--- | :--- |
+| Supplier payment | Approved invoices and the payment run | Within tolerance: the run is repeated on the standby copy |
+| Store replenishment | Purchase orders and distribution centre stock | Within tolerance: one nightly calculation starts late |
+| Online ordering | Stock changes of the three distribution centres, by change data capture | **Outside tolerance.** The figures count as stale after 5 minutes and are no longer promised, so only store stock is sold until the standby copy runs. New orders wait in a queue and are not lost |
+
+: What still depends on the legacy ERP [@res-assumptions] {#tbl-erp-dependency}
+
+The gap in online ordering closes in two steps. By 29 May 2026 the warehouse management system can publish its own stock movements when the ERP cannot, a switch that has to work within 3 hours. In September 2026 the first slice of the ERP replacement moves the stock ledger out of the ERP. The risk register carries it as R-14.
+
+**The recovery point of replenishment.** It was 1 hour, which store servers backed up each night cannot meet. The supply chain director accepted 24 hours instead of asking for hourly backups. Replenishment is calculated once a night from the stock events, which stay on the event stream for 30 days, so a lost day of store data is replayed before the next calculation.
 
 The layered resilience view in the repository traces the six services through 23 applications, interfaces, infrastructure, locations and 17 suppliers [@res-handbook-15-7]. It is generated from the repository, so the mapping changes when the estate does.
 
@@ -69,13 +83,15 @@ The layered resilience view in the repository traces the six services through 23
 type: layered-view
 id: fig-online-ordering-layers
 title: "Online ordering, from the business service to technology"
-alt: "In the business layer, the online ordering business service serves online customers. In the application layer, the checkout realizes it, served by the order services, which use payment authorization. In the technology layer, the primary cloud region serves the checkout and the order services, a warm standby region serves the order services, and the payment providers serve payment authorization."
+alt: "In the business layer, the online ordering business service serves online customers. In the application layer, the checkout realizes it, served by the order services, which use payment authorization and take distribution centre stock from the legacy ERP. In the technology layer, the primary cloud region serves the checkout and the order services, a warm standby region serves the order services, the payment providers serve payment authorization, and the owned data centre serves the legacy ERP."
 elements:
   - {id: customer, layer: business, kind: Business actor, label: Online customer}
   - {id: service, layer: business, kind: Business service, label: Online ordering}
   - {id: checkout, layer: application, kind: Application component, label: Checkout}
   - {id: orders, layer: application, kind: Application component, label: Order services}
   - {id: payauth, layer: application, kind: Application service, label: Payment authorization}
+  - {id: erp, layer: application, kind: Application component, label: Legacy ERP}
+  - {id: dc, layer: technology, kind: Node, label: Owned data centre}
   - {id: region, layer: technology, kind: Node, label: Primary cloud region}
   - {id: standby, layer: technology, kind: Node, label: Standby region}
   - {id: providers, layer: technology, kind: Technology service, label: Two payment providers}
@@ -84,6 +100,8 @@ relations:
   - {from: checkout, to: service, kind: realization}
   - {from: orders, to: checkout, kind: serving}
   - {from: payauth, to: orders, kind: serving}
+  - {from: erp, to: orders, kind: serving}
+  - {from: dc, to: erp, kind: serving}
   - {from: region, to: orders, kind: serving}
   - {from: standby, to: orders, kind: serving}
   - {from: providers, to: payauth, kind: serving}
@@ -97,7 +115,7 @@ Twelve severe but plausible scenarios were defined and each was exercised in a t
 
 | Scenario | Services affected | Finding | Treatment |
 | :--- | :--- | :--- | :--- |
-| Loss of the primary data centre | All six | Seven important-service applications run only there | First data centre exit wave moves them to the primary cloud |
+| Loss of the primary data centre | All six | Seven important-service applications run only there, beside the ERP | First data centre exit wave moved the seven to the primary cloud; the ERP stays until May 2028 (R-14) |
 | Cloud region outage | Online ordering, click and collect | Order services in one region | Warm standby in a second region |
 | Ransomware encrypting store systems | Store sales, replenishment, click and collect | Backup administration in the same directory as store systems | Separate recovery domain and immutable vault |
 | Failure of the payment provider | Online ordering, store sales, refunds | One provider for every channel | Second payment provider |
@@ -115,7 +133,8 @@ Resilience tiers follow each service's tolerance; a multi-region redesign of all
 - **Store sales and payment: every store is its own site.** Tills sell offline for a full trading day, proven for 12 hours in 20 stores on 8 October 2025, and forward sales when the network returns; payment is authorized by either of two providers.
 - **Customer refunds: backup and restore, with a manual workaround.** Refunds queue in the order services and are paid when payment authorization returns; the call centre can issue a refund voucher.
 - **Store replenishment and store systems: backup and restore.** Store servers are restored from the immutable vault; until then stores order by a manual list, which is the vulnerability still open.
-- **Supplier payment: backup and restore.** A day's delay is within tolerance; payment files are re-run from the ERP.
+- **Supplier payment: backup and restore.** A day's delay is within tolerance; payment files are re-run from the ERP or its standby copy.
+- **Legacy ERP: warm standby at the colocated secondary site.** Its backups go to the immutable vault as well, because log shipping copies corruption as faithfully as data. Moving the ERP to the cloud for its last two years was rejected: it would cost a migration of its own and delay the replacement that removes the dependency.
 
 Backups that a compromised production identity can delete protect against nothing in a ransomware attack [@res-handbook-15-6]. @fig-recovery-today shows the recovery path as the ransomware tabletop found it: the backup administrators sign in through a group in the same directory as the store accounts.
 
@@ -240,6 +259,7 @@ The measured times are illustrative [@res-assumptions]. The test has two limits:
 | Primary cloud provider | Order services, vault, recovery domain | Warm standby in a second region; exit plan for the provider |
 | Two payment providers | Online ordering, store sales, refunds | Each provider takes the full load; tested quarterly |
 | Store systems | Replenishment, click and collect at hand-over | Manual lists; collection list printed outside the store network |
+| Legacy ERP | Supplier payment, replenishment, distribution centre stock for online ordering | Standby copy at the secondary site; orders queue in the cloud. Until the warehouse feed is ready, only store stock can be promised (R-14) |
 | Main distribution centre | Online ordering, replenishment | Open vulnerability: stores can pick about 30% of its peak online volume |
 | 17 mapped suppliers | All six services | Contract clauses for notification and recovery; tested in two scenarios |
 
@@ -250,6 +270,8 @@ The measured times are illustrative [@res-assumptions]. The test has two limits:
 Tabletop exercises covered all twelve scenarios; technical tests covered failover of the order services and restoration of store systems from isolated backups [@res-handbook-15-7]. The latest result per service is below.
 
 <!-- bcdr-tests -->
+
+A result covers the scenario that was tested. Online ordering passed for the loss of a cloud region; losing the ERP has been tested only for the ERP itself and for supplier payment, and the switch to the warehouse feed is tested in May 2026.
 
 Two services are marked partial. Click and collect passed the failover of its order services, but its hand-over without store systems has not been tested; the test is planned for April 2026. For store replenishment, store servers were restored within their objective, but replenishment relied on manual lists that missed fresh products in two test stores [@res-assumptions]. Offline replenishment is one of the two vulnerabilities still open.
 

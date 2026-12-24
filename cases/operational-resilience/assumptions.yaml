@@ -23,9 +23,19 @@ assumptions:
     why: "The handbook names three of the nine (single data centre dependency of seven applications, no second payment provider, store systems without offline replenishment) and the backup administration finding; the others are typical of the scenarios it lists."
     status: proposed
   - id: click-and-collect-gap
-    value: "click and collect also needs the store systems (recovery objective 12 hours against its tolerance of 8 hours); found in the register review of January 2026; workaround of printed collection lists for parcels already in the store; closed when stores read collections from the order services, by 30 June 2026"
+    value: "click and collect also needs the store systems (recovery objective 12 hours against its tolerance of 8 hours); found in the register review of January 2026; store servers are backed up each night, so their data can be a day old; workaround of printed collection lists for parcels already in the store; closed when stores read collections from the order services, by 30 June 2026"
     used_in: [case, bcdr, risk-register, deck]
     why: "Follows from the handbook's scenario of ransomware on store systems and the tolerances assumed here; the handbook does not report it."
+    status: proposed
+    - id: erp-dependency
+    value: "the legacy ERP as a shared dependency: recovery objectives 10 hours and 1 hour, a standby copy at the colocated secondary site fed by database logs every 15 minutes, brought into service in 8 h 30 min on 17 September 2025; a stock feed from the warehouse management system by 29 May 2026; the recovery point of store replenishment relaxed from 1 to 24 hours in January 2026"
+    used_in: [case, bcdr, risk-register, deck]
+    why: "The handbook keeps the ERP in the data centre until its last slice and does not discuss its recovery; the stock data product reads it by change data capture."
+    status: proposed
+  - id: malware-scan
+    value: "malware scan of restore points at 70% of store servers in June 2025 and at all 180 Quillmere stores on 24 October 2025"
+    used_in: [threat-model, risk-register]
+    why: "The handbook does not describe the scan."
     status: proposed
   - id: ship-from-store-capacity
     value: "stores can pick about 30% of the main distribution centre's peak online volume"
@@ -43,7 +53,7 @@ assumptions:
     why: "The handbook says a separate identity domain with immutable storage; products and retention are illustrative and left vendor-neutral."
     status: proposed
   - id: risk-scores
-    value: "likelihood and impact scores, owners and due dates in the risk register; the twelve technology risks shown out of 61"
+    value: "likelihood and impact scores, owners and due dates in the risk register; the fourteen technology risks shown out of 61"
     used_in: [risk-register]
     why: "The handbook gives the count of risks linked to the repository, not the risks."
     status: proposed
