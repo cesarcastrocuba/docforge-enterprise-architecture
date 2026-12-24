@@ -58,7 +58,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 | Priority | Quality | Goal |
 | :--- | :--- | :--- |
 | 1 | Reliability | Online ordering recovers within its 4-hour tolerance; at most 5 minutes of orders need recovery after a region loss, and each channel keeps a record from which its orders are found |
-| 2 | Performance | Peak of about 2,000 order events a second without falling behind [@erp-assumptions] |
+| 2 | Performance | A design load of 2,000 events a second (order, stock and till events together), set well above the expected peak, without falling behind [@erp-assumptions] |
 | 3 | Correctness | The postings of every order and store sale reconcile with finance each night |
 | 4 | Replaceability | Finance can change from the ERP to the SaaS ERP without changing the order services |
 
@@ -136,7 +136,7 @@ relations:
 | Event backbone | Partitioned log | Order, stock and fulfilment events; till sales from every store on the standard store profile |
 | Payment API | HTTPS with JSON, from order orchestration | Captures and the list of authorizations |
 | Order journal | Files in the second region, copied to the second provider; read only in a recovery | Order requests of the storefront, the app and the call centre |
-| Finance postings | Nightly file to the ERP until the finance slice; then the SaaS ERP's posting API | Journal lines per order; day totals per store, tax rate and payment method for till sales; stock valuation and goods receipts |
+| Finance postings | Nightly file to the ERP until the finance slice; then the SaaS ERP's posting API | Journal lines per order; day totals per company code, store, tax rate and payment method for till sales; stock valuation and goods receipts |
 
 : Technical context {#tbl-technical-context}
 
@@ -404,7 +404,7 @@ Within the platform, the outbox makes an order and its event one commit. Between
 
 Only open orders and current stock positions are migrated; order history stays in the ERP's read-only archive [@erp-handbook-19-6]. Three rehearsals on production-sized copies are planned for May, June and August 2026 [@erp-assumptions]. Each one produces a reconciliation of record counts, control totals and sampled records, signed by the head of customer operations for orders, the supply chain director for stock and the finance systems lead for a day of postings, store sales included. The slice does not cut over while a break is unexplained.
 
-The cutover is planned for the weekend of 26 and 27 September 2026. In the same month the integration of the acquired retailer, Vantmoor, moves its ledger onto this ERP (1 September) and its last eight stores onto the group's tills (from 7 September). Both come first. The go/no-go is on 21 September, the day after the last store wave ends. If either move is late, or the platform is not ready that day, this cutover moves to the weekend of 30 and 31 January 2027, after peak and the year-end close [@erp-assumptions]. Until it happens, orders and store sales reach the ERP as they do today.
+The cutover is planned for the weekend of 26 and 27 September 2026. In the same month the integration of the acquired retailer, Vantmoor, moves its ledger onto this ERP (1 September) and its last eight stores onto the group's tills (on 7 September, with two weeks of fallback). Both come first. The go/no-go is on 21 September, the day after the last store wave ends. If either move is late, or the platform is not ready that day, this cutover moves to the weekend of 30 and 31 January 2027, after peak and the year-end close [@erp-assumptions]. Until it happens, orders and store sales reach the ERP as they do today.
 
 At cutover the direction of the ERP integration turns round. Until then the ERP's stock ledger feeds the stock service; from then on the platform feeds the ERP, through the posting adapter's nightly file, with the postings, the stock valuation and the goods receipts, which purchasing matches with supplier invoices. Three older flows stop the same night, so that nothing is posted twice: the orders and the refunds that go through the ERP adapter, and the stores' daily sales file, which is switched off centrally without a change in the stores. The ERP adapter keeps carrying purchase orders and ledger reads until the finance slice.
 
@@ -440,7 +440,7 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 | Id | Source and stimulus | Environment | Artifact | Response | Response measure |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | QS-1 | The cloud provider loses the primary region | Saturday 11:00 | Order services and database | Orders served from the second region; missing orders recovered | Online ordering back within 4 hours; every order of the last 5 minutes recovered from its channel's record, or its customer contacted the same day |
-| QS-2 | Customers cause 2,000 order events a second for an hour | Peak trading | Stock service | Positions kept up to date | Stock event lag under 60 seconds [@erp-assumptions] |
+| QS-2 | Order, stock and till events arrive at 2,000 a second for an hour | Load test at the design load | Stock service | Positions kept up to date | Stock event lag under 60 seconds [@erp-assumptions] |
 | QS-3 | The programme replaces the ERP with the SaaS ERP | Finance cutover | Posting adapter | Journal lines go to the new posting API | Only the posting adapter changes |
 | QS-4 | The ERP rejects or misses the nightly file | Normal night | Posting adapter | File kept and sent with the next one | No posting lost; difference reported by noon |
 | QS-5 | Shoppers place 500 orders in a minute for a product's last 100 units | Promotion | Order repository | Reservations checked against the available figure | 100 reservations; the other 400 sourced elsewhere or declined before payment |

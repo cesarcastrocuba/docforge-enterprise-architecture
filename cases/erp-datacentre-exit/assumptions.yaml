@@ -28,12 +28,12 @@ assumptions:
     why: "The handbook compares the options in words; the amounts are illustrative and only their ranking is meant."
     status: proposed
   - id: order-volumes
-    value: "about 160,000 orders a day across channels at peak, 2,000 order events a second at the Saturday peak; order and stock services on Azure Kubernetes Service with managed PostgreSQL, multi-region tier for orders"
+    value: "about 160,000 orders a day across channels at peak, a design load of 2,000 events a second (order, stock and till events together), set well above the expected peak and held for an hour in load tests; order and stock services on Azure Kubernetes Service with managed PostgreSQL, multi-region tier for orders"
     used_in: [sad]
     why: "Derived from the retailer's size; the handbook gives no volumes for the order platform."
     status: proposed
   - id: wave-1-detail
-    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective; recovery point 24 hours from the daily export, 15 minutes with the orders read back from the ERP, a step not yet tested); the 25 other applications that move in the same period, as in the security architecture cases' cloud migration wave (31 in all); the July 2025 replenishment cutover date; two-week parallel periods"
+    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective; recovery point 24 hours from the daily export, 15 minutes with the orders read back from the ERP while the ERP and its link are up, otherwise the length of that outage, a step not yet tested); the 25 other applications that move in the same period, as in the security architecture cases' cloud migration wave (31 in all); the July 2025 replenishment cutover date; two-week parallel periods"
     used_in: [migration-plan]
     why: "The handbook names four of the seven applications and the approaches by count; AWS is used as the illustrative exit target so the examples cover its icon pack."
     status: proposed
@@ -53,7 +53,7 @@ assumptions:
     why: "The handbook gives the three-slice decision and that about 35% of the ERP's cost sat outside the IT budget, but no cash flows."
     status: proposed
   - id: funding-releases
-    value: "build cost of EUR 20.5 million released in four steps: 12.0 in July 2025, 1.5 in June 2026, 1.0 in October 2026 and 6.0 in February 2027, each with its gate; gates if slice 1 moves to January 2027: signed August rehearsal for the third, and for the fourth, on 15 March 2027, six weeks live, the February close and a load test of 2,000 order events a second for an hour, with the finance build ending on 15 October instead of 17 September 2027; without the signed rehearsal, finance cutover on 1 July 2028 and switch-off at the end of September 2028"
+    value: "build cost of EUR 20.5 million released in four steps: 12.0 in July 2025, 1.5 in June 2026, 1.0 in October 2026 and 6.0 in February 2027, each with its gate; gates if slice 1 moves to January 2027: signed August rehearsal for the third, and for the fourth, on 15 March 2027, six weeks live, the February close and a load test at the design load of 2,000 events a second for an hour, with the finance build ending on 15 October instead of 17 September 2027; without the signed rehearsal, finance cutover on 1 July 2028 and switch-off at the end of September 2028"
     used_in: [business-case, arch-contract]
     why: "The handbook gives the order of the slices and the peak constraint, not the funding gates; the amounts are those of the TCO data file."
     status: proposed
@@ -63,7 +63,7 @@ assumptions:
     why: "The handbook says that ERP interfaces were encapsulated before the move and does not describe the write path."
     status: proposed
   - id: store-sales-posting
-    value: "the ERP takes in each store's sales once a day until slice 1 cuts over; from then on the tills' sale events are posted by the platform's posting adapter as day totals per store, tax rate and payment method, checked against the tills' closing totals; sales that belong to an order are posted from the order event only; the nightly file also carries stock valuation and goods receipts"
+    value: "the ERP takes in each store's sales once a day until slice 1 cuts over; from then on the tills' sale events are posted by the platform's posting adapter as day totals per company code, store, tax rate and payment method, checked against the tills' closing totals; sales that belong to an order are posted from the order event only; the nightly file also carries stock valuation and goods receipts"
     used_in: [case, sad, business-case, arch-contract, gap-analysis]
     why: "The handbook moves order and stock out of the ERP and does not say how store sales reach finance."
     status: proposed

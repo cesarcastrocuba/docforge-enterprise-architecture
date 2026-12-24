@@ -68,7 +68,7 @@ A system integrator implements the slice under a fixed-scope contract [@erp-assu
 
 # Scope {#sec-scope}
 
-In scope: configuration of the SaaS ERP for general ledger, payables, receivables, fixed assets and procurement; the integrations to the order and stock platform, the merchandise planning product, banks, the supplier portal and the data platform; data migration; two parallel month-end closes; and hypercare for two closes after go-live.
+In scope: configuration of the SaaS ERP for general ledger, payables, receivables, fixed assets and procurement, for both company codes, Quillmere and Vantmoor, the acquired retailer whose ledger has been on the legacy ERP since 1 September 2026; the integrations to the order and stock platform, the merchandise planning product, banks, the supplier portal and the data platform; data migration; two parallel month-end closes for both company codes; and hypercare for two closes after go-live.
 
 Out of scope: the SaaS ERP's own platform, operated by its vendor; the payroll system; tax rules, which the tax team owns; and the switch-off of the legacy ERP, which the retailer does.
 

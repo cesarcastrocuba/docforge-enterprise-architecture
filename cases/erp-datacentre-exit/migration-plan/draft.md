@@ -269,14 +269,14 @@ relations:
 | Compute | Managed Kubernetes | Amazon EKS | Same images and deployment manifests |
 | Database | Managed PostgreSQL | Amazon RDS for PostgreSQL | Standard PostgreSQL; daily logical export |
 | Events | Primary provider's Kafka-compatible service | Amazon MSK | Kafka protocol only |
-| Recovery point | 5 minutes, by replication to the second region | 24 hours from the export; 15 minutes once the ERP's orders are read back | Every order written to the ERP |
+| Recovery point | 5 minutes, by replication to the second region | 24 hours from the export; once the ERP's orders are read back, 15 minutes while the ERP and its link are up, otherwise the length of that outage | Every order written to the ERP |
 | Exercise | — | Once a year | Restore and start within the exit plan's time; from 2026 also the missing orders |
 
 : Exit plan for the order management system {#tbl-exit}
 
 The first exercise, in October 2025, restored the daily export and started the service on the exit target in 26 hours against a 72-hour objective; the gap found was the private link to the ERP, which was ordered in advance from then on [@erp-assumptions].
 
-**What an exit can lose.** The export is made once a day, so by itself it can miss up to 24 hours of orders. The ERP closes most of that gap, because the adapter writes every order to it. Before channels resume, the orders created since the export are read back over the private link, and the stock positions are brought up to date from the ERP's stock ledger. The recovery point is then 15 minutes, the longest an order may wait in the adapter's queue before an alert. Orders lost in that queue are found by comparing the ERP with the payment providers' authorizations and the marketplaces' order lists.
+**What an exit can lose.** The export is made once a day, so by itself it can miss up to 24 hours of orders. The ERP closes most of that gap, because the adapter writes every order to it. Before channels resume, the orders created since the export are read back over the private link, and the stock positions are brought up to date from the ERP's stock ledger. The recovery point is then 15 minutes while the ERP and its link are up, because an order that waits longer in the adapter's queue raises an alert; otherwise, it is the length of that outage. Orders lost in that queue are found by comparing the ERP with the payment providers' authorizations and the marketplaces' order lists.
 
 The October exercise did not prove this step, because the link was missing. The next one, in October 2026, has to. By then the first ERP slice will have ended the ERP's copy of the orders, so the order and stock platform must name another record outside the primary provider before it cuts over [@erp-assumptions].
 
