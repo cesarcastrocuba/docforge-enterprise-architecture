@@ -13,7 +13,7 @@ elements:
   - {id: stockif-dc, kind: workload, label: Stock interfaces, technology: ERP interfaces, description: Stock ledger, state: retired}
   - {id: svc-dc, kind: workload, label: Three services, technology: Virtual machines, description: "Replenishment, payments, refunds", state: retired}
   - {id: msg-dc, kind: workload, label: Collection messages, technology: In-house, description: Click and collect, state: retired}
-  - {id: rpt-dc, kind: workload, label: Store reporting, technology: Duplicate tool, description: Retired, state: retired}
+  - {id: rpt-dc, kind: workload, label: Store reporting, technology: Duplicate tool, description: Overlaps dashboards, state: retired}
   - {id: erp, kind: store, label: Legacy ERP, technology: Stays, description: Until switch-off}
   - {id: oms, kind: workload, label: Order management, technology: Kubernetes, description: Multi-region, state: new}
   - {id: stockif, kind: workload, label: Stock APIs, technology: Integration platform, description: Encapsulate ERP, state: new}

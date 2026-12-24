@@ -33,7 +33,9 @@ document_control:
 
 # Introduction and Goals {#sec-introduction_and_goals}
 
-The order and stock platform replaces the legacy ERP's order and stock functions. It is the first of three slices into which Quillmere Retail Group divides the ERP's retirement: order and stock are built, because they are differentiating capabilities; finance, procurement and merchandise planning are bought as SaaS [@erp-handbook-19-6]. The platform goes live in September 2026, before peak [@erp-assumptions].
+The order and stock platform replaces the legacy ERP's order and stock functions. It is the first of three slices into which Quillmere Retail Group divides the ERP's retirement: order and stock are built, because they are differentiating capabilities; finance, procurement and merchandise planning are bought as SaaS [@erp-handbook-19-6]. The platform is planned to go live in September 2026, before peak [@erp-assumptions].
+
+It does not start from nothing. The stock visibility programme took sourcing out of the ERP and built the stock data product, and wave 1 of the data centre exit moved the order management system to the primary cloud in September 2025. Both still depend on the ERP: the order management system writes every order to it, and the stock data product follows its stock ledger by change data capture. This slice extends the two services with the functions the ERP still holds, so that the platform becomes the system of record for orders and stock. This document calls the extended order management system *order orchestration* and the extended data product *the stock service*.
 
 The platform sits behind the Orders and Stock Availability API products that consumers already use, so the storefront, the app, the stores and the marketplaces do not change when it replaces the ERP behind those products [@erp-handbook-12-3]. This document is for the programme design authority, the commerce and supply chain teams that build and run the platform, and the finance systems team that receives its postings.
 
@@ -55,7 +57,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 
 | Priority | Quality | Goal |
 | :--- | :--- | :--- |
-| 1 | Reliability | No accepted order lost; online ordering recovers within its 4-hour tolerance |
+| 1 | Reliability | Online ordering recovers within its 4-hour tolerance; at most 5 minutes of orders need recovery after a region loss, and every one is found |
 | 2 | Performance | Peak of about 2,000 order events a second without falling behind [@erp-assumptions] |
 | 3 | Correctness | Every order's financial postings reconcile with finance each night |
 | 4 | Replaceability | Finance can change from the ERP to the SaaS ERP without changing the order services |
@@ -79,7 +81,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 ## Technical constraints {#sec-constraints_technical}
 
 - Runs on the primary cloud through the developer platform's paved road for web services.
-- The ERP remains the finance system until the finance slice cuts over in 2028 [@erp-assumptions].
+- The ERP remains the finance system until the finance slice cuts over, planned for 1 April 2028 [@erp-assumptions].
 - Consumers reach orders and stock only through the published API products [@erp-handbook-12-3].
 
 ## Organisational constraints {#sec-constraints_organisational}
@@ -138,12 +140,23 @@ relations:
 | :--- | :--- | :--- |
 | Reliability | Orders written with an outbox; warm standby in a second region | @sec-deployment_view |
 | Performance | Stock as an event-sourced projection, read from a cache; orders partitioned by order number | @sec-building_block_view |
+| Correctness | One owner per fact: order orchestration owns reservations, the stock service owns positions | @sec-concept_reservations |
 | Correctness | Finance postings generated from order events, reconciled nightly | @sec-runtime_view |
 | Replaceability | A posting adapter is the only component that knows the finance system | @sec-building_blocks_level_2 |
 
 : Solution strategy {#tbl-strategy}
 
 The ERP's order and stock functions are not copied. The platform reimplements the capabilities, and the ERP's data model stays behind: only open orders and current stock positions are migrated [@erp-handbook-19-6].
+
+Three alternatives were weighed when the baseline was set:
+
+| Alternative | Why it was not chosen |
+| :--- | :--- |
+| Keep reservations in the stock service | An order and its reservation would commit in two services; a failure between them leaves stock held for no order, or an order without stock |
+| Synchronous replication of the order database between regions | No order would be at risk in a region loss, but every order would wait for the second region, and an outage there would stop order taking in both |
+| Post to finance at the moment of sale | The ERP accepts postings only by file, and a slow finance system would delay orders |
+
+: Alternatives not chosen {#tbl-strategy-alternatives}
 
 # Building Block View {#sec-building_block_view}
 
@@ -156,13 +169,13 @@ type: c4-container
 id: fig-containers
 title: "Order and stock platform"
 orientation: landscape
-alt: "Channels call the Orders API through the gateway (the Stock Availability API, below it, answers their stock queries). The Orders API passes orders to order orchestration, which stores them in the order database and publishes order events to the event backbone. The stock service consumes stock movements from the backbone and keeps positions in the stock store; it answers the Stock Availability API. The posting adapter consumes order events and sends financial postings to the finance system."
+alt: "Channels call the Orders API through the gateway (the Stock Availability API, below it, answers their stock queries). The Orders API passes orders to order orchestration, which stores orders and their reservations in the order database and publishes order and reservation events to the event backbone. The stock service consumes stock movements and reservations from the backbone and keeps positions in the stock store; it answers the Stock Availability API. The posting adapter consumes order events and sends financial postings to the finance system."
 relation_labels: technology
 elements:
   - {id: channels, kind: system, external: true, label: "Sales channels", description: "Storefront, app, stores", at: [0, 0]}
   - {id: ordersapi, kind: container, label: "Orders API", technology: "REST", description: "Accepts orders", at: [0, 1]}
   - {id: orch, kind: container, label: "Order orchestration", technology: "Service", description: "Sources and routes orders", at: [0, 2]}
-  - {id: orderdb, kind: database, label: "Order database", technology: "PostgreSQL", description: "Orders and outbox", at: [0, 3]}
+  - {id: orderdb, kind: database, label: "Order database", technology: "PostgreSQL", description: "Orders, reservations, outbox", at: [0, 3]}
   - {id: stockapi, kind: container, label: "Stock Availability API", technology: "REST", description: "Answers stock queries", at: [2, 1]}
   - {id: backbone, kind: queue, label: "Event backbone", technology: "Partitioned log", description: "Order and stock events", at: [1, 2]}
   - {id: poster, kind: container, label: "Posting adapter", technology: "Service", description: "Finance postings", at: [1, 1]}
@@ -174,7 +187,7 @@ boundaries:
 relations:
   - {from: channels, to: ordersapi, label: "Orders", technology: "HTTPS"}
   - {from: ordersapi, to: orch, label: "Place order", technology: "gRPC"}
-  - {from: orch, to: orderdb, label: "Order, outbox", technology: "SQL"}
+  - {from: orch, to: orderdb, label: "Orders", technology: "SQL"}
   - {from: orch, to: backbone, label: "Order events", technology: "Events"}
   - {from: stockapi, to: stock, label: "Reads", technology: "gRPC"}
   - {from: backbone, to: stock, label: "Movements", technology: "Events"}
@@ -186,11 +199,11 @@ relations:
 | Building block | Responsibility | Owner |
 | :--- | :--- | :--- |
 | Orders API | Published API product for every channel; validates and authenticates | Order orchestration team |
-| Order orchestration | Sources each order from stock, routes it to a distribution centre or a store, follows it to completion | Order orchestration team |
-| Order database | Orders, their outbox rows and orchestration state | Order orchestration team |
+| Order orchestration | Sources each order from available stock, reserves the stock, routes the order to a distribution centre or a store and follows it to completion | Order orchestration team |
+| Order database | Orders, reservations, outbox rows and orchestration state | Order orchestration team |
 | Stock Availability API | Published API product for available stock | Stock data product team |
-| Stock service | Keeps positions per product and location from movements; reserves stock for orders | Stock data product team |
-| Stock store | Positions and reservations; a cache answers reads | Stock data product team |
+| Stock service | Keeps positions per product and location from movements; subtracts open reservations to give available stock | Stock data product team |
+| Stock store | Positions and a copy of open reservations; a cache answers reads | Stock data product team |
 | Event backbone | Carries order, stock and fulfilment events | Integration platform team |
 | Posting adapter | Turns order events into finance postings for whichever finance system is current | Finance systems team |
 
@@ -205,22 +218,23 @@ type: c4-component
 id: fig-components
 title: "Order orchestration"
 orientation: landscape
-alt: "The order intake accepts orders and writes them through the order repository; the sourcing engine asks the stock service for availability and reserves stock; the router chooses a distribution centre or a store; the order state machine drives each order through its states; the outbox relay publishes order events to the backbone."
+alt: "The order intake accepts orders and writes them through the order repository; the order state machine drives each order through its states; the sourcing engine asks the stock service for available stock and passes the candidate locations to the fulfilment router, which chooses a distribution centre or a store and writes the reservation through the order repository; the outbox relay publishes order and reservation events to the backbone."
 elements:
   - {id: intake, kind: component, label: "Order intake", technology: "gRPC handler", description: "Accepts and validates", at: [0, 0]}
-  - {id: repo, kind: component, label: "Order repository", technology: "SQL", description: "Order and outbox together", at: [1, 0]}
+  - {id: repo, kind: component, label: "Order repository", technology: "SQL", description: "Order, reservation, outbox", at: [1, 1]}
   - {id: machine, kind: component, label: "Order state machine", technology: "Durable workflow", description: "Drives each order", at: [0, 1]}
-  - {id: sourcing, kind: component, label: "Sourcing engine", technology: "Rules", description: "Promises from stock", at: [0, 2]}
+  - {id: sourcing, kind: component, label: "Sourcing engine", technology: "Rules", description: "Finds candidate locations", at: [0, 2]}
   - {id: router, kind: component, label: "Fulfilment router", technology: "Rules", description: "Store or distribution centre", at: [1, 2]}
-  - {id: relay, kind: component, label: "Outbox relay", technology: "Poller", description: "Publishes at least once", at: [2, 0]}
-  - {id: stock, kind: container, external: true, label: "Stock service", technology: "gRPC", description: "Reserves stock", at: [0, 3]}
-  - {id: backbone, kind: queue, external: true, label: "Event backbone", technology: "Partitioned log", description: "Order events", at: [2, 1]}
+  - {id: relay, kind: component, label: "Outbox relay", technology: "Poller", description: "Publishes at least once", at: [2, 1]}
+  - {id: stock, kind: container, external: true, label: "Stock service", technology: "gRPC", description: "Available stock", at: [0, 3]}
+  - {id: backbone, kind: queue, external: true, label: "Event backbone", technology: "Partitioned log", description: "Order events", at: [2, 2]}
 relations:
   - {from: intake, to: repo, label: "Writes order"}
   - {from: intake, to: machine, label: "Starts"}
   - {from: machine, to: sourcing, label: "Source"}
-  - {from: sourcing, to: stock, label: "Reserve", technology: "gRPC"}
-  - {from: sourcing, to: router, label: "Route"}
+  - {from: sourcing, to: stock, label: "Available?", technology: "gRPC"}
+  - {from: sourcing, to: router, label: "Candidates"}
+  - {from: router, to: repo, label: "Reserves"}
   - {from: repo, to: relay, label: "Outbox rows"}
   - {from: relay, to: backbone, label: "Publishes", technology: "Events"}
 ```
@@ -228,15 +242,17 @@ relations:
 | Component | Responsibility |
 | :--- | :--- |
 | Order intake | Accepts an order once per idempotency key; rejects a repeated key with a different payload |
-| Order repository | Writes the order and its outbox row in one transaction |
+| Order repository | Writes an order, its reservation and the outbox row in one transaction |
 | Order state machine | Moves each order through accepted, sourced, released, shipped or collected, and completed; compensates on cancellation |
-| Sourcing engine | Promises from the stock service's available quantity and reserves it |
-| Fulfilment router | Chooses a distribution centre or a store, by stock, distance and store capacity |
+| Sourcing engine | Reads the stock service's available quantity and lists the locations that can fulfil the order; leaves out a location the stock service marks as stale |
+| Fulfilment router | Chooses a distribution centre or a store, by stock, distance and store capacity, and reserves the stock there |
 | Outbox relay | Publishes committed events in order, at least once |
 
 : Components of order orchestration {#tbl-components}
 
 # Runtime View {#sec-runtime_view}
+
+The order comes first, then the nightly reconciliation with finance and the loss of a region.
 
 ## Scenario 1: An online order is promised, routed and posted {#sec-runtime_order}
 
@@ -246,7 +262,7 @@ relations:
 type: sequence
 id: fig-order
 title: "Online order to finance posting"
-alt: "The storefront places an order through the Orders API; order orchestration reserves stock with the stock service and routes the order; it publishes OrderReleased on the event backbone; the posting adapter consumes the event and adds the order's journal lines to the night's finance file."
+alt: "The storefront places an order and order orchestration answers that it is accepted. Orchestration asks the stock service for available stock, receives the quantities per location and reserves the stock in its own database. It publishes a StockReserved event, which the stock service subtracts, and later an OrderShipped event, which the posting adapter turns into journal lines for the night's finance file."
 participants:
   - id: shop
     kind: system
@@ -270,32 +286,45 @@ messages:
     kind: reply
   - from: orch
     to: stock
-    label: Reserve stock
+    label: Available stock?
   - from: stock
     to: orch
-    label: Reserved
+    label: Quantity per location
     kind: reply
   - from: orch
-    to: poster
-    label: OrderReleased event
+    to: stock
+    label: StockReserved event
     kind: async
-  - from: poster
+  - from: orch
     to: poster
-    label: Journal lines to file
+    label: OrderShipped event
+    kind: async
 ```
+
+Between the stock service's reply and the StockReserved event, orchestration reserves the stock in its own database (@sec-concept_reservations). The posting adapter turns OrderShipped into journal lines for the night's finance file. The posting follows shipment or collection, because that is when the sale is recognised; a cancelled order that never ships leaves no journal line.
 
 ## Scenario 2: The nightly finance reconciliation {#sec-runtime_reconciliation}
 
-Until the finance slice, the posting adapter writes a nightly file the ERP imports. Each morning a reconciliation compares order totals in the order database with the postings the ERP accepted, by day, channel and tax location; every difference has an owner by noon. The tax location is taken from the fulfilling store for click-and-collect orders and from the delivery address for delivered orders, the rule the first parallel close of the finance slice later had to correct in the new mapping [@erp-handbook-19-6].
+Until the finance slice, the posting adapter writes a nightly file the ERP imports. Each morning a reconciliation compares order totals in the order database with the postings the ERP accepted, by day, channel and tax location; every difference has an owner by noon. The tax location is taken from the fulfilling store for click-and-collect orders and from the delivery address for delivered orders, the rule the ERP applies today. The finance slice has to carry the same rule into the SaaS ERP's mapping, so it is written as a test case for the parallel closes.
+
+## Scenario 3: The primary region is lost {#sec-runtime_region_loss}
+
+1. The on-call lead declares the failover; the standby database is promoted, services are scaled out and traffic is moved. The recovery objective for the order services is 1 hour [@erp-assumptions].
+2. Replication is asynchronous, so orders of the last 5 minutes at most may be missing from the promoted database.
+3. The payment provider holds an authorization for each online order, with the order number and idempotency key. Orchestration compares the authorizations of the last hour with the orders it has and lists the missing ones.
+4. The storefront's order journal, kept in the second region, supplies the content of each missing order. It is submitted again through the Orders API with its original idempotency key, so an order that did replicate is not created twice.
+5. The relay publishes the last hour's outbox rows again to the second region's backbone. Consumers ignore events they have already applied.
 
 ## Failure behaviour {#sec-runtime_failures}
 
 | Failure | Behaviour |
 | :--- | :--- |
-| Stock service unavailable | Orders are accepted and wait in the sourced state; sourcing resumes when it returns |
+| Stock service unavailable | Orders are accepted and stay in the accepted state; sourcing resumes when it returns. After 15 minutes the storefront stops offering same-day collection [@erp-assumptions] |
+| Two orders compete for the last unit | The second reservation fails its check and the order is sourced from another location, or the customer is told before payment is captured |
+| A store cannot find a reserved unit | The store rejects the pick; the state machine releases the reservation and sources the order again |
 | Event backbone unavailable | Outbox rows wait; the relay publishes them when it returns |
 | ERP import fails | The file is kept; the next night's file carries both days; reconciliation flags the gap |
-| Region lost | Warm standby promoted in the second region (@sec-deployment_view) |
+| Region lost | Warm standby promoted in the second region; missing orders recovered as in @sec-runtime_region_loss |
 
 : Failure behaviour {#tbl-failures}
 
@@ -332,7 +361,7 @@ relations:
 
 ## Infrastructure Level 2 {#sec-infrastructure_level_2}
 
-The services run on the paved road for web services. The order database replicates asynchronously to the secondary region; failover is tested before go-live in the presence of the risk function [@erp-handbook-14-6]. A daily export of orders and stock positions supports the exit plan described in the wave 1 migration plan.
+The services run on the paved road for web services. The order database replicates asynchronously to the secondary region, with a recovery point objective of 5 minutes, the figure the operational resilience plan sets for the order services [@erp-assumptions]. Replication lag above 1 minute raises an alert. Failover is tested before go-live in the presence of the risk function [@erp-handbook-14-6]. A daily export of orders and stock positions supports the exit plan described in the wave 1 migration plan.
 
 # Cross-cutting Concepts {#sec-cross_cutting_concepts}
 
@@ -340,13 +369,21 @@ The services run on the paved road for web services. The order database replicat
 
 Accepted, sourced, released, shipped or ready for collection, completed; cancelled and returned from any state that allows it. The state machine is the only writer of state.
 
+## Reservations {#sec-concept_reservations}
+
+Order orchestration owns reservations; the stock service owns positions. A reservation is written in the same transaction as the move to *sourced*, and its event tells the stock service to subtract it. Until that event is applied, the available quantity is slightly out of date. Orchestration therefore keeps one row per product and location with the quantity it has reserved since the last figure it read, and increases it only if the total stays within that figure. Two orders cannot take the same last unit online. A shopper in a store still can, which is why each store keeps a safety stock and may reject a pick.
+
+A reservation ends when the order ships, is collected or is cancelled. An hourly job lists reservations older than the order's promised date for the order orchestration team.
+
 ## Consistency {#sec-concept_consistency}
 
 Within the platform, the outbox makes an order and its event one commit. Between the platform and finance, consistency is reached each night by reconciliation, not by a distributed transaction.
 
 ## Data migration {#sec-concept_migration}
 
-Only open orders and current stock positions are migrated; order history stays in the ERP's read-only archive [@erp-handbook-19-6]. The migration was rehearsed three times on production-sized copies; each rehearsal produced a reconciliation of record counts, control totals and sampled records signed by the business data owner.
+Only open orders and current stock positions are migrated; order history stays in the ERP's read-only archive [@erp-handbook-19-6]. Three rehearsals on production-sized copies are planned for May, June and August 2026 [@erp-assumptions]. Each one produces a reconciliation of record counts, control totals and sampled records, signed by the head of customer operations for orders and the supply chain director for stock. The slice does not cut over while a break is unexplained.
+
+At cutover the direction of the ERP integration turns round. Until then the ERP's stock ledger feeds the stock service; from then on the stock service feeds the ERP a nightly stock valuation for finance. The ERP's order and stock functions stay read-only for two weeks, during which the cutover can be reversed by replaying the platform's orders and movements into the ERP.
 
 ## Security {#sec-concept_security}
 
@@ -354,7 +391,14 @@ Channels authenticate at the gateway; services use workload identities; the fina
 
 ## Observability {#sec-concept_observability}
 
-Order age per state, stock event lag and reconciliation differences are the three signals on the operations dashboard.
+| Signal | Alert when | Who acts |
+| :--- | :--- | :--- |
+| Order age in *accepted* | Older than 5 minutes | Order orchestration team |
+| Stock event lag | Above 60 seconds | Stock data product team |
+| Replication lag to the second region | Above 1 minute | Order orchestration team |
+| Reconciliation differences with finance | Any without an owner at noon | Finance systems team |
+
+: Operational signals; the thresholds are illustrative [@erp-assumptions] {#tbl-signals}
 
 # Architecture Decisions {#sec-architecture_decisions}
 
@@ -368,12 +412,13 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 
 ## Quality Scenarios {#sec-quality_scenarios}
 
-| Id | Scenario | Response measure |
-| :--- | :--- | :--- |
-| QS-1 | The primary region is lost at 11:00 on a Saturday | Online ordering served from the secondary region within 4 hours; no accepted order lost |
-| QS-2 | Peak of 2,000 order events a second for an hour | Stock event lag under 60 seconds [@erp-assumptions] |
-| QS-3 | The finance system changes from the ERP to the SaaS ERP | Only the posting adapter changes; order services unchanged |
-| QS-4 | The ERP's import fails for a night | No posting lost; difference reported by noon |
+| Id | Source and stimulus | Environment | Artifact | Response | Response measure |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| QS-1 | The cloud provider loses the primary region | Saturday 11:00 | Order services and database | Orders served from the second region; missing orders recovered | Online ordering back within 4 hours; every order of the last 5 minutes recovered or its customer contacted the same day |
+| QS-2 | Customers cause 2,000 order events a second for an hour | Peak trading | Stock service | Positions kept up to date | Stock event lag under 60 seconds [@erp-assumptions] |
+| QS-3 | The programme replaces the ERP with the SaaS ERP | Finance cutover | Posting adapter | Journal lines go to the new posting API | Only the posting adapter changes |
+| QS-4 | The ERP rejects or misses the nightly file | Normal night | Posting adapter | File kept and sent with the next one | No posting lost; difference reported by noon |
+| QS-5 | Shoppers place 500 orders in a minute for a product's last 100 units | Promotion | Order repository | Reservations checked against the available figure | 100 reservations; the other 400 sourced elsewhere or declined before payment |
 
 : Quality scenarios {#tbl-quality-scenarios}
 
@@ -382,8 +427,10 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 | Risk or debt | Owner | Treatment |
 | :--- | :--- | :--- |
 | The nightly file is a temporary bridge until the finance slice | Finance systems lead | Removed at the finance cutover; on the bridge register |
-| Store replenishment still reads one ERP interface not yet encapsulated | Supply chain domain architect | Encapsulated in the next release; the extract moved to stock events |
-| The posting rules encode tax locations | Finance systems lead | Tested in every parallel close |
+| At cutover the stock service becomes the only record of stock, and a wrong opening position would be promised to customers | Stock data product team | Counts of the 500 fastest-moving products in the week before cutover; each rehearsal compares positions with the ERP [@erp-assumptions] |
+| Orders of up to 5 minutes need recovery after a region loss | Order orchestration team | Recovery from payment authorizations rehearsed in every failover test |
+| The posting rules encode tax locations | Finance systems lead | Written as test cases for the finance slice's parallel closes |
+| Two teams must run the platform at any hour from September 2026 | Commerce domain architect | On-call rota staffed and trained by July 2026; checked at the design authority's readiness review |
 
 : Risks and technical debt {#tbl-risks}
 
@@ -393,10 +440,14 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 | :--- | :--- |
 | Slice | A part of the ERP's functions retired together, with one disposition |
 | Sourcing | Choosing the stock that fulfils an order |
+| Reservation | A quantity of a product at a location held for an order until it ships or is cancelled |
 | Posting adapter | The component that turns order events into finance journal lines |
 
 : Glossary {#tbl-glossary}
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Sections 12.3 [@erp-handbook-12-3], 14.6 [@erp-handbook-14-6] and 19.6 [@erp-handbook-19-6].
+- *Decision records 0003 and 0004*: build or buy per slice, and the retirement of unused reports.
+- *Migration Plan: Data Centre Exit, Wave 1*: the order management system's move and its exit plan.
+- *STOCK-AVAILABILITY-v1* (stock visibility case): the contract this platform keeps.
+- *Operational Resilience Plan* (operational resilience case): the recovery objectives of the order services.

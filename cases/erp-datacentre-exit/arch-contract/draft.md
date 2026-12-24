@@ -50,7 +50,7 @@ document_control:
 
 # Request and Background {#sec-request_and_background}
 
-Quillmere Retail Group is retiring its legacy ERP in three slices: order and stock are built, merchandise planning moves to a SaaS product, and finance and procurement move to a SaaS ERP [@erp-handbook-19-6]. Finance and procurement are parity capabilities, so the slice adopts the SaaS ERP's standard processes. It goes last, at the start of a financial quarter, after two parallel month-end closes [@erp-handbook-19-6].
+Quillmere Retail Group is retiring its legacy ERP in three slices: order and stock are built, merchandise planning moves to a SaaS product, and finance and procurement move to a SaaS ERP [@erp-handbook-19-6]. Finance and procurement are parity capabilities, so the slice adopts the SaaS ERP's standard processes. It goes last, at the start of a financial quarter, after two parallel month-end closes [@erp-handbook-19-6]. The planned cutover is 1 April 2028, after the parallel closes for January and February; the legacy ERP is switched off at the end of May 2028, one month before its support ends [@erp-assumptions].
 
 A system integrator implements the slice under a fixed-scope contract [@erp-assumptions]. Once a contract is signed, the enterprise's leverage over a supplier's architecture falls sharply; architecture requirements not in the contract are, in practice, optional [@erp-handbook-18-3]. This contract is the architecture part of the implementation contract: it names what the integrator's delivery must conform to and how conformance is checked. It is one of the retailer's twelve formal architecture contracts [@erp-handbook-18-3].
 
@@ -81,7 +81,7 @@ The slice conforms to the programme's target architecture and to the enterprise 
 | Build only where differentiating | No custom extensions of the SaaS ERP's finance processes; any extension needs a dispensation |
 | Integration through API products and events | No direct database access to the SaaS ERP or the legacy ERP; integrations use the published finance APIs and the order events [@erp-handbook-12-3] |
 | Data has an owner | Finance owns the general ledger and the sustainability data product's financial inputs; the retailer owns all data in the SaaS ERP |
-| Important business services | Supplier payment is an important business service; its recovery objectives bind the slice |
+| Important business services | Supplier payment is an important business service with a tolerance of 72 hours; its recovery time and recovery point objectives of 24 hours each bind the slice [@erp-assumptions] |
 | Security standards | Single sign-on through the workforce directory; segregation of duties enforced in roles |
 
 : Principles and standards that bind the slice {#tbl-principles}
@@ -105,11 +105,12 @@ The slice conforms to the programme's target architecture and to the enterprise 
 | :--- | :--- | :--- |
 | CR-01 | No integration reads or writes a database of the legacy ERP or the SaaS ERP directly | Interface review at each review point |
 | CR-02 | Every integration is an API product or event stream registered in the repository | Repository check |
-| CR-03 | Supplier payment recovers within its recovery objective in a test before go-live | Witnessed test |
+| CR-03 | Supplier payment recovers within 24 hours in a test before go-live, with at most 24 hours of payment data to re-enter | Test witnessed by the risk function |
 | CR-04 | All finance data can be exported in documented formats within ten working days of a request | Export test before go-live |
 | CR-05 | Two consecutive rehearsals with no unexplained reconciliation breaks before cutover [@erp-handbook-19-6] | Reconciliation reports signed by data owners |
 | CR-06 | Roles enforce segregation of duties; no shared accounts | Security review |
 | CR-07 | No custom extension of standard finance processes without a dispensation | Configuration review |
+| CR-08 | Tax postings of the new mapping equal the legacy ERP's for every order type, click and collect included | Test cases from the order and stock platform; each parallel close |
 
 : Conformance requirements {#tbl-conformance}
 
@@ -128,11 +129,22 @@ The slice conforms to the programme's target architecture and to the enterprise 
 
 Conformance is checked at four review points: solution design, integration build complete, first parallel close, and go-live readiness. The programme design authority runs the checks; the enterprise architecture board decides escalations [@erp-handbook-18-3]. Missed obligations are escalated to the programme board within one review cycle.
 
+| Review point | Date | If a requirement is not met |
+| :--- | :--- | :--- |
+| Solution design | 2027-02-12 | No build of the affected integration until it is corrected |
+| Integration build complete | 2027-09-17 | Rehearsals do not start |
+| First parallel close | 2028-02-14 | Correction and a repeated close; the cutover may move one month |
+| Go-live readiness | 2028-03-17 | No cutover; the next date is agreed under the change process |
+
+: Review points and their consequence [@erp-assumptions] {#tbl-review-points}
+
+The milestone payment for each review point is released only when its conformance requirements are met or a dispensation is recorded. If the first parallel close fails, the date moves once, to 1 May 2028. A second move would leave no time between the cutover and the end of the legacy ERP's support, so the finance director decides by 31 March 2028 whether to order a quarter of extended support.
+
 One dispensation was agreed before signature, and is the only one open at signature [@erp-handbook-19-6]:
 
 | Ref | Deviation | Reason | Expiry | Remediation |
 | :--- | :--- | :--- | :--- | :--- |
-| D-01 | A nightly batch between the SaaS ERP and the remaining legacy ERP functions | The legacy ERP has no API for the remaining postings | Six months after go-live | Removed when the legacy ERP is switched off |
+| D-01 | A nightly batch between the SaaS ERP and the remaining legacy ERP functions | The legacy ERP has no API for the remaining postings | Six months after go-live, 1 October 2028 at the latest | Removed when the legacy ERP is switched off, planned for the end of May 2028 |
 
 : Dispensations {#tbl-dispensations}
 
@@ -146,6 +158,8 @@ By signing, the parties confirm the obligations, conformance requirements and go
 
 <!-- contract-signatures -->
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Sections 12.3 [@erp-handbook-12-3], 18.3 [@erp-handbook-18-3] and 19.6 [@erp-handbook-19-6].
+- *Decision record 0003*: why finance and procurement are bought as SaaS.
+- *Order and Stock Platform Architecture Document*: the posting adapter and the tax location rule the slice takes over.
+- *Operational Resilience Plan* (operational resilience case): the tolerance and objectives of supplier payment.

@@ -48,7 +48,7 @@ The comparison covers the legacy ERP and everything that depends on its replacem
 - The legacy ERP costs about EUR 21.4 million a year: EUR 13.9 million inside the IT budget (licences and support 6.2, infrastructure and data centre share 3.6, staff and contractors 4.1) and EUR 7.5 million outside it [@erp-assumptions].
 - Vendor support ends in June 2028. Extended support adds 18% a year to licences and support [@erp-assumptions].
 - Years run from July to June. Prices are held flat and no discount rate is applied; the totals are undiscounted.
-- The three slices follow the programme's calendar: order and stock live in September 2026, merchandise planning in May 2027, finance and procurement in early 2028, and switch-off in month 34 [@erp-handbook-19-6].
+- The three slices follow the programme's calendar: order and stock live in September 2026, merchandise planning in May 2027, finance and procurement on 1 April 2028, and switch-off at the end of May 2028, month 34 [@erp-handbook-19-6].
 
 Out of scope: the data centre exit, which is planned and costed separately, although the retain scenario keeps the data centre's final wave from closing [@erp-handbook-19-6].
 

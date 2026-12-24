@@ -8,7 +8,7 @@ assumptions:
     why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
     status: proposed
   - id: programme-calendar
-    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026; merchandise planning in May 2027; finance and procurement planned for March 2028, moved to April 2028; ERP switched off in May 2028 (month 34); vendor end of support in June 2028; final data centre wave by September 2028"
+    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026; merchandise planning in May 2027; finance and procurement cutover planned for 1 April 2028 with parallel closes for January and February, moved to 1 May 2028 after the first one failed; ERP switched off at the end of May 2028 (month 34); vendor end of support and end of the final data centre wave on 30 June 2028, three years after the ERP programme started"
     used_in: [case, sad, migration-plan, tco, arch-contract, deck]
     why: "The handbook gives durations (three years, month 34, seven months to peak) and the order of the slices, not a calendar; the dates keep the acquisition case's tranche 3 (2026) on the legacy ERP for finance."
     status: proposed
@@ -16,6 +16,11 @@ assumptions:
     value: "legacy ERP total cost of ownership about EUR 21.4 million a year: EUR 13.9 million inside the IT budget (licences and support 6.2, infrastructure and data centre share 3.6, staff and contractors 4.1) and EUR 7.5 million outside it (35%); extended support adds 18% a year to licence and support"
     used_in: [case, tco, deck]
     why: "The handbook gives the 35% outside the IT budget and rising extended support costs, not the amounts."
+    status: proposed
+  - id: order-platform-design
+    value: "order orchestration is the order management system moved in wave 1, extended; reservations owned by orchestration; recovery point 5 minutes and recovery time 1 hour for the order services, as in the operational resilience case; missing orders found from payment authorizations; alert thresholds; rehearsals in May, June and August 2026; opening stock counts of 500 products; 15 minutes before same-day collection is withdrawn"
+    used_in: [sad]
+    why: "The handbook gives the disposition, the resilience tier and the three rehearsals; the design and its thresholds are illustrative."
     status: proposed
   - id: option-costs
     value: "five-year costs of the three options in the TCO data file: retain on extended support, single full-scope ERP, three slices"
@@ -43,12 +48,12 @@ assumptions:
     why: "The handbook gives no dates; the documents are dated in the calendar above."
     status: proposed
   - id: business-case-figures
-    value: "Business case for the ERP retirement dated 4 July 2025: five options over ten years in EUR thousand at 3.5%; options 4 and 5 not shortlisted; three slices with a net present social value of about EUR 31.4 million; cash flows consistent with the total cost of ownership"
+    value: "Business case for the ERP retirement dated 4 July 2025: five options over ten years in EUR thousand at 3.5%; options 4 and 5 not shortlisted; decoupling only with a net present social value of about EUR 1.4 million and three slices about EUR 31.4 million, both after optimism bias; sensitivities computed from the same cash flows; transformation budget ceiling of EUR 15 million a year for the programme; cash flows consistent with the total cost of ownership"
     used_in: [business-case]
     why: "The handbook gives the three-slice decision and that about 35% of the ERP's cost sat outside the IT budget, but no cash flows."
     status: proposed
   - id: gap-analysis-blocks
-    value: "Gap analysis of the three slices dated 12 September 2025: 21 building blocks grouped into work packages WP-1 to WP-5"
+    value: "Gap analysis of the three slices dated 12 September 2025: 22 building blocks grouped into work packages WP-1 to WP-5 with dates and owners"
     used_in: [gap-analysis]
     why: "The handbook names the slices and the interface counts (96, 11, 0) but does not list the building blocks."
     status: proposed

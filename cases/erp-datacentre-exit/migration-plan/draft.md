@@ -196,7 +196,7 @@ Until the data centre instance is switched off, every cutover can be reversed by
 
 # Decommissioning {#sec-decommissioning}
 
-A system counts as retired only when it is switched off and its infrastructure is removed. The data centre instances are switched off after their two-week parallel period, and their servers are removed in the next monthly rack change. Cloud commitments for the new instances are bought only after three months of stable use [@erp-handbook-14-6]. The legacy ERP is not decommissioned in this wave: when it is switched off in May 2028, its data goes to a read-only archive for legal retention, its licences end and its servers are removed in the data centre exit's final wave [@erp-handbook-19-6].
+A system counts as retired only when it is switched off and its infrastructure is removed. The data centre instances are switched off after their two-week parallel period, and their servers are removed in the next monthly rack change. Cloud commitments for the new instances are bought only after three months of stable use [@erp-handbook-14-6]. The legacy ERP is not decommissioned in this wave: when it is switched off in May 2028, its data goes to a read-only archive for legal retention, its licences end and its servers are removed in the data centre exit's final wave, by 30 June 2028 [@erp-handbook-19-6].
 
 # Risks {#sec-risks}
 
@@ -266,6 +266,8 @@ relations:
 
 The first exercise, in October 2025, restored the daily export and started the service on the exit target in 26 hours against a 72-hour objective; the gap found was the private link to the ERP, which was ordered in advance from then on [@erp-assumptions].
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-- Enterprise Architecture Handbook, Sections 12.3 [@erp-handbook-12-3], 14.3 [@erp-handbook-14-3], 14.6 [@erp-handbook-14-6] and 19.6 [@erp-handbook-19-6].
+- *Order and Stock Platform Architecture Document*: what the order management system becomes in the first ERP slice.
+- *Operational Resilience Plan* (operational resilience case): tolerances, recovery objectives and the online ordering test.
+- *Business Case: Retiring the Legacy ERP*: the programme that ends with the final wave.
