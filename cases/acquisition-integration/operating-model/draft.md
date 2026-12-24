@@ -66,7 +66,7 @@ The changes follow the tranches: identity, finance and reporting first, then cus
 | :--- | :--- | :--- |
 | 1, April 2025 | Sign in with a group identity; report on the group chart of accounts | One consolidated monthly report |
 | 2, January 2026 | Buyers maintain products in the group catalogue; customer service answers online orders from the group's order screen | One webshop; Vantmoor's buyers approve their own local range |
-| 3, October 2026 | Stores use the group tills and pick online orders; finance and IT staff work in group teams | 40 stores on the standard profile; no Vantmoor-only system in use |
+| 3, October 2026 | Stores use the group tills and pick online orders; finance and IT staff work in group teams | 40 stores on the standard profile; no Vantmoor-only system left in stores or finance |
 
 : What changes for Vantmoor's people {#tbl-people-changes}
 

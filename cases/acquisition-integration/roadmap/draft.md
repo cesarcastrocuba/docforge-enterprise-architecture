@@ -181,7 +181,7 @@ The names, owners and quarters are illustrative [@acq-assumptions].
 
 ## Critical path {#sec-critical-path}
 
-Dependency analysis put identity and finance consolidation on the critical path, because almost every other package needs a single directory and a common chart of accounts [@acq-handbook-16-7]. Product data consolidation precedes the commerce migration, which precedes the retirement of the acquired webshop [@acq-handbook-16-7]. In the plan, the path runs WP-02 and WP-03, then WP-07, then WP-08 and WP-09, then WP-12; in tranche 3 it runs through the store waves (WP-13) to the ERP's retirement (WP-17).
+Dependency analysis put identity and finance consolidation on the critical path, because almost every other package needs a single directory and a common chart of accounts [@acq-handbook-16-7]. Product data consolidation precedes the commerce migration, which precedes the retirement of the acquired webshop [@acq-handbook-16-7]. In the plan, the path runs WP-02 and WP-03, then WP-07, then WP-08 and WP-09, then WP-12. Customer accounts wait for the product data because their order history and wish lists refer to products in the PIM. In tranche 3 the path runs through the store waves (WP-13) to the ERP's retirement (WP-17). WP-16 starts with HR in the first quarter of 2026; its last step, the removal of the directory forest, waits for the last store wave, because the old tills sign in to it.
 
 # Temporary Architecture {#sec-temporary_architecture}
 
@@ -189,7 +189,7 @@ Every bridge the plan builds between the two estates is recorded in the reposito
 
 | Bridge | Purpose | Built | Removed | Owner |
 | :--- | :--- | :--- | :--- | :--- |
-| BR-1 Identity federation | Vantmoor staff reach group applications | Day 1 | June 2026, with the directory forest | Identity team |
+| BR-1 Identity federation | Vantmoor staff reach group applications | Day 1 | September 2026, with the directory forest, after the last store wave | Identity team |
 | BR-2 Reporting feed | Vantmoor ledger into the consolidated report | Day 1 | September 2026, with one ledger | Finance systems |
 | BR-3 Network interconnect | Colocation hall to group network | Day 1 | October 2026, with the hall | Infrastructure architect |
 | BR-4 Product feed | PIM items to the Vantmoor ERP | June 2025 | October 2026, with the ERP | Merchandising data owner |
@@ -209,7 +209,7 @@ The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one brid
 | :--- | :--- | :--- | :--- |
 | Common chart of accounts | WP-07, WP-10, WP-14 | Finance director | Product and payment work waits; tranche 2 moves |
 | Group identity for every employee | WP-07, WP-08, WP-11, WP-16 | Identity team | Almost all of tranche 2 waits |
-| Clean product data in the PIM | WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
+| Clean product data in the PIM | WP-08, WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
 | Peak freeze calendar | WP-08, WP-12, WP-13 | Programme director | A cutover moves past the freeze, never into it |
 
 : Dependencies between work packages {#tbl-dependencies}

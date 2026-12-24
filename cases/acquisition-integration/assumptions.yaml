@@ -48,9 +48,14 @@ assumptions:
     why: "The handbook gives waves of 8 and no store in the peak freeze; 40 stores gives five waves."
     status: proposed
   - id: other-cutovers
-    value: "supplier portal relocated on 11 October 2025; card tokens and payment provider on 3 November 2025; payroll from the May 2026 run after two parallel runs; one ledger from 1 September 2026; Vantmoor ERP switched off on 23 October 2026; their owners, checks and points of no return"
+    value: "supplier portal relocated on 11 October 2025; card tokens and payment provider on 3 November 2025; payroll from the May 2026 run after two parallel runs; one ledger from 1 September 2026; directory forest removed on 28 September 2026, after the last store wave; Vantmoor ERP switched off on 23 October 2026; their owners, checks and points of no return"
     used_in: [migration-plan]
     why: "The handbook gives the tranche of each move, not its date or cutover."
+    status: proposed
+    - id: application-dispositions
+    value: "the 46 Vantmoor applications by group: webshop and add-ons 6, payment 1, order entry 3, product data tools 3, supplier portal 1, tills and store tools 6, reporting 1, finance tools 5, supply chain 4, HR 4, ERP 1, IT tools 9, two SaaS tools kept until 2027; 43 retired or replaced, 1 relocated, 2 kept"
+    used_in: [migration-plan]
+    why: "The handbook describes the main systems only; the count of 46 is itself assumed."
     status: proposed
   - id: architecture-team
     value: "architecture team for the integration: chief architect (lead, 50%), three domain architects (commerce, merchandising, supply chain, 50% each), one data architect and one infrastructure architect full time, two acquired architects from month 3"

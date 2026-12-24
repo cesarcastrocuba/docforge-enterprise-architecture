@@ -1,4 +1,4 @@
-summary: "How eleven Vantmoor workloads move, change or stop in three waves, with rehearsed cutovers, rollbacks and decommissioning."
+summary: "How eleven Vantmoor workloads move, change or stop in three waves, and what happens to each of the 46 applications, with rehearsed cutovers, rollbacks and decommissioning."
 section: "16.6"
 shows:
   - "Today, transition and target deployment views drawn from one infrastructure model, in the outline style"

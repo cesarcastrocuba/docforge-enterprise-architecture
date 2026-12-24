@@ -41,7 +41,7 @@ document_control:
 
 # Context and Scope {#sec-context_and_scope}
 
-Quillmere Retail Group completed the acquisition of Vantmoor Stores on 1 November 2024 and integrates it in 24 months, in three tranches [@acq-handbook-16-7]. This plan covers the eleven Vantmoor workloads that move, change or stop, the waves in which they do so, and how each cutover is rehearsed and rolled back. The roadmap gives the work packages and the reasons for their order; this plan gives the engineering.
+Quillmere Retail Group completed the acquisition of Vantmoor Stores on 1 November 2024 and integrates it in 24 months, in three tranches [@acq-handbook-16-7]. This plan covers the eleven Vantmoor workloads that need a migration of their own, the waves in which they move, change or stop, and how each cutover is rehearsed and rolled back. The smaller applications go with them: @tbl-applications accounts for all 46. The roadmap gives the work packages and the reasons for their order; this plan gives the engineering.
 
 In scope: Vantmoor's webshop, customer accounts, product data, payment service, supplier portal, point-of-sale, HR, ERP, directory and reporting, and the store network. Out of scope: Quillmere's own ERP and data centre, which have their own programme.
 
@@ -135,6 +135,29 @@ Most workloads are retired or moved onto a Quillmere system: the integration str
 
 <!-- migration-strategy-summary -->
 
+The workloads are not the same list as Vantmoor's 46 applications. Four of them (the network, product data, customer accounts and the directory) are not applications, and most applications are small tools that stop when the system they serve stops.
+
+| Applications | Number | What happens | Workload | Work package |
+| :--- | ---: | :--- | :--- | :--- |
+| Webshop and its add-ons: search, reviews, campaigns, chat, returns label printing | 6 | Retired | WL-07 | WP-12 |
+| Payment service | 1 | Replaced by the group payment provider | WL-05 | WP-10 |
+| Order entry of the wholesale unit, call-centre orders, returns desk | 3 | Retired; the work moves to the group's order services | WL-07 | WP-09 |
+| Product data tools: item forms, image library, price labels | 3 | Retired; the work moves to the PIM | WL-03 | WP-07 |
+| Supplier collaboration portal | 1 | Kept and relocated | WL-06 | WP-11 |
+| Tills and store back-office tools: cash, shift plans, shelf labels, stock counts, loyalty cards | 6 | Replaced by the standard store profile | WL-08 | WP-13 |
+| Management reporting | 1 | Replaced by the group report | WL-02 | WP-03 |
+| Finance tools around the ledger: invoice scanning, expenses, bank files, fixed assets, budget | 5 | Replaced by the group's finance applications | WL-10 | WP-14 |
+| Replenishment, forecasting, warehouse and transport booking | 4 | Replaced by the group's supply chain applications | WL-10 | WP-15 |
+| HR, payroll, time recording and training | 4 | Replaced by the group HR system | WL-09 | WP-16 |
+| ERP | 1 | Retired last | WL-10 | WP-17 |
+| IT tools: monitoring, backup, service desk, file transfer and others | 9 | Retired with the colocation hall | WL-10, WL-11 | WP-18 |
+| Energy management of the stores, lease register | 2 | Kept until their SaaS contracts end in 2027, then replaced | None | After the programme |
+| **Total** | **46** | 43 retired or replaced, 1 relocated, 2 kept until 2027 | | |
+
+: What happens to the 46 Vantmoor applications [@acq-assumptions] {#tbl-applications}
+
+The two that stay have no link to the ERP or the hall, and their owners sign staff in through the group directory. The head of infrastructure takes them over when the programme closes.
+
 # Waves and Schedule {#sec-waves_and_schedule}
 
 The three waves are the three tranches: wave 1 stabilizes Day 1, wave 2 moves commerce, wave 3 moves operations [@acq-handbook-16-7].
@@ -149,7 +172,7 @@ Dates are the plan; criteria decide. A wave that does not meet its exit criteria
 | :--- | :--- | :--- | :--- |
 | 1 Stable Day 1 | Deal completed; network link with security controls tested | Group identity for every Vantmoor employee; one consolidated monthly report; Vantmoor reporting switched off | 2025-04-25 |
 | 2 Shared commerce | Wave 1 accepted; common chart of accounts in use | Products consolidated in the PIM; customers migrated with no account merged without consent; webshop switched off with its partner hosting ended | 2026-01-30 |
-| 3 Consolidated operations | Wave 2 accepted; peak freeze over | 40 stores on the standard profile; HR on the group system; Vantmoor ERP and directory switched off; colocation hall empty | 2026-10-30 |
+| 3 Consolidated operations | Wave 2 accepted; peak freeze over | 40 stores on the standard profile; HR on the group system; Vantmoor ERP and directory switched off; 43 applications retired, with only the portal and two SaaS tools left; colocation hall empty | 2026-10-30 |
 
 : Entry and exit criteria per wave {#tbl-wave-criteria}
 
@@ -170,9 +193,10 @@ view: {transition: true, level: 3, at: {webshop: [0, 0], customers: [0, 1], comm
 
 # Dependencies {#sec-dependencies}
 
-- Product data comes before every commerce workload: the webshop cannot be retired while its products exist only in the Vantmoor ERP [@acq-handbook-16-7].
+- Product data comes before every commerce workload: the webshop cannot be retired while its products exist only in the Vantmoor ERP [@acq-handbook-16-7]. Customer accounts wait for it too, because their order history and wish lists refer to products by their number in the PIM.
 - Customer accounts and payments come before the webshop's retirement.
 - Store point-of-sale depends on clean product data and on the group payment provider.
+- The directory forest is removed in the last week of September 2026, after the fifth store wave, because the old tills and store computers sign in to it. In its last four weeks the ERP has a handful of administrators, who use local accounts.
 - The Vantmoor ERP is retired last, after stores, HR and the portal no longer use it.
 - The supplier portal's link to Quillmere's ERP stays after the programme, as the one remaining bridge, until that ERP is replaced.
 
@@ -213,6 +237,7 @@ The other cutovers follow the same pattern, each with its own point of no return
 | Supplier portal to the group landing zone | 11 October 2025, a Saturday | Supply chain domain | Purchase orders reach both ERPs in rehearsal | Old landing zone closed, 30 days later |
 | Card tokens and payment provider | 3 November 2025, with the customer cutover | Payments team | Token counts match at both providers; test payments and refunds pass | Vantmoor's token vault deleted at the end of its contract, January 2026 |
 | Stores, waves of 8 | 2 March, 13 April, 18 May, 22 June and 7 September 2026 | Store systems | Dress rehearsal passed; staff trained; old tills on site | Old tills removed after two weeks |
+| Directory forest | 28 September 2026 | Identity team | No sign-in to the old forest for one week, apart from the ERP's service accounts, which are now local | Forest backups deleted, 30 days later |
 | HR and payroll | May 2026 payroll | People systems | March and April payrolls run in parallel with no unexplained difference | First payroll filed from the group system |
 | One ledger | 1 September 2026, with a new month | Finance director | June and July closed in parallel; opening balances signed off | First month-end close on the group ledger |
 | Vantmoor ERP switch-off | 23 October 2026 | Programme director | No read or write for four weeks; archive restored in a test | Servers erased and the hall handed back |
@@ -250,7 +275,7 @@ Once the Vantmoor ERP is switched off there is no rollback to it: the fix is for
 
 # Decommissioning {#sec-decommissioning}
 
-A system counts as retired only when it is switched off and its infrastructure is removed [@acq-handbook-16-7]. Notice to the webshop's partner was given in July 2025, so the contract ends on 31 January 2026, and its data is archived under the legal hold rules. The Vantmoor ERP is switched off in October 2026 after the last store wave and the last Vantmoor payroll; its ledgers are archived read-only for the statutory period. The directory forest is removed when the last device has joined the group directory, and the colocation hall is handed back.
+A system counts as retired only when it is switched off and its infrastructure is removed [@acq-handbook-16-7]. Notice to the webshop's partner was given in July 2025, so the contract ends on 31 January 2026, and its data is archived under the legal hold rules. The Vantmoor ERP is switched off in October 2026 after the last store wave and the last Vantmoor payroll; its ledgers are archived read-only for the statutory period. The directory forest is removed at the end of September 2026, when the last store device has joined the group directory, and the colocation hall is handed back in October.
 
 # Risks {#sec-risks}
 

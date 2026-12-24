@@ -7,7 +7,7 @@ B-05,Vantmoor important services on the resilience map,business,no,yes,develop,p
 B-06,Group standards applied to Vantmoor,business,no,yes,develop,process,Harmonized standards with a dated exception per deviation,D-06,WP-06
 D-01,Vantmoor product data in the ERP and spreadsheets,data,yes,no,eliminate,information,"About 38,000 items into the PIM; about 11,000 duplicates merged",D-02,WP-07
 D-02,Group product information in the PIM,data,yes,yes,,,,,
-D-03,Vantmoor customer accounts,data,yes,no,eliminate,information,Migrated to the group identity service; matching rule approved after the first rehearsal,D-04,WP-08
+D-03,Vantmoor customer accounts,data,yes,no,eliminate,information,Migrated to the group identity service; matching rule approved after the first rehearsal,D-01;D-04,WP-08
 D-04,Group customer identity,data,yes,yes,,,,,
 D-05,Common chart of accounts,data,no,yes,develop,information,Map Vantmoor's ledger to the group chart,,WP-03
 D-06,Vantmoor estate in the architecture repository,data,no,yes,develop,information,Harvest applications and triage 412 legacy documents,,WP-05
@@ -22,7 +22,7 @@ A-08,Vantmoor management reporting,application,yes,no,eliminate,,Replace with th
 A-09,Supplier portal in the group landing zone,application,no,yes,develop,,Relocate the portal unchanged and connect it to Quillmere's ERP,T-06,WP-11
 A-10,Vantmoor ledger on Quillmere's ERP,application,no,yes,develop,,One ledger after two parallel closes,D-05,WP-14
 A-11,Vantmoor replenishment on the group's supply chain applications,application,no,yes,develop,,Move by store wave once products and suppliers are shared,D-01;A-09,WP-15
-T-01,Vantmoor directory forest,technology,yes,no,eliminate,,Remove when the last device has joined the group directory,T-08,WP-16
+T-01,Vantmoor directory forest,technology,yes,no,eliminate,,Remove when the last device has joined the group directory,T-08;A-04,WP-16
 T-02,Group directory,technology,yes,yes,,,,,
 T-03,Network connection between the estates,technology,no,yes,develop,,Connect the networks behind the group's security controls,,WP-01
 T-04,Colocation hall,technology,yes,no,eliminate,facilities,Hand back once the Vantmoor ERP and directory are gone,A-06;T-01,WP-18
