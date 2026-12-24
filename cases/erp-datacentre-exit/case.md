@@ -115,6 +115,9 @@ unit measures and buy commitments only after three months of stable use *(handbo
 - Peak season, when no major change is allowed, is seven months after wave 1 starts
   *(handbook 14.6)*.
 - The ERP stays until its last slice is migrated *(handbook 14.6)*.
+- The acquired retailer's ledger moves onto this ERP on 1 September 2026, and its last
+  stores change tills from 7 September. The order and stock slice cuts over after both,
+  on 26 and 27 September *(assumed)*.
 
 ## 10. Assumptions and open questions
 

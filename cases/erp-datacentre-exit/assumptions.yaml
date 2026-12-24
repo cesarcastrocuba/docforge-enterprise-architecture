@@ -8,7 +8,7 @@ assumptions:
     why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
     status: proposed
   - id: programme-calendar
-    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026; merchandise planning in May 2027; finance and procurement cutover planned for 1 April 2028 with parallel closes for January and February, moved to 1 May 2028 after the first one failed; ERP switched off at the end of May 2028 (month 34); vendor end of support and end of the final data centre wave on 30 June 2028, three years after the ERP programme started"
+    value: "data centre exit plan approved in February 2025, wave 1 from April to October 2025; ERP retirement programme month 0 in July 2025; order and stock slice live in September 2026 (cutover on 26 and 27 September, after the ledger move of 1 September and the store wave of 7 September in the acquisition case); merchandise planning in May 2027; finance and procurement cutover planned for 1 April 2028 with parallel closes for January and February, moved to 1 May 2028 after the first one failed; ERP switched off at the end of May 2028 (month 34); vendor end of support and end of the final data centre wave on 30 June 2028, three years after the ERP programme started"
     used_in: [case, sad, migration-plan, tco, arch-contract, deck]
     why: "The handbook gives durations (three years, month 34, seven months to peak) and the order of the slices, not a calendar; the dates keep the acquisition case's tranche 3 (2026) on the legacy ERP for finance."
     status: proposed
@@ -33,7 +33,7 @@ assumptions:
     why: "Derived from the retailer's size; the handbook gives no volumes for the order platform."
     status: proposed
   - id: wave-1-detail
-    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective); the 25 other applications that move in the same period, as in the security architecture cases' cloud migration wave (31 in all); the July 2025 replenishment cutover date; two-week parallel periods"
+    value: "names, owners, dates and target services of the seven wave 1 applications; the exit target on AWS for the order management system (Amazon EKS, Amazon RDS for PostgreSQL, Amazon MSK) and its yearly exercise (first in October 2025: 26 hours against a 72-hour objective; recovery point 24 hours from the daily export, 15 minutes with the orders read back from the ERP, a step not yet tested); the 25 other applications that move in the same period, as in the security architecture cases' cloud migration wave (31 in all); the July 2025 replenishment cutover date; two-week parallel periods"
     used_in: [migration-plan]
     why: "The handbook names four of the seven applications and the approaches by count; AWS is used as the illustrative exit target so the examples cover its icon pack."
     status: proposed
@@ -63,9 +63,14 @@ assumptions:
     why: "The handbook says that ERP interfaces were encapsulated before the move and does not describe the write path."
     status: proposed
   - id: order-journal
-    value: "the storefront, the app and the call centre write each order request to a journal in the second region before sending it, kept for seven days; marketplaces are read again through their order APIs; tills keep store orders for seven days"
+    value: "the storefront, the app and the call centre write each order request to a journal in the second region before sending it, kept for seven days and copied to the second provider every 15 minutes; marketplaces are read again through their order APIs; tills keep store orders for seven days; tills and the warehouse management system keep stock movements for seven days"
     used_in: [sad]
     why: "The handbook gives the resilience tier, not how orders lost in an asynchronous failover are recovered."
+    status: proposed
+  - id: file-exception
+    value: "exception EX-038 to principle EP-06 for the nightly finance file: granted by the design authority in December 2025, owned by the finance systems lead, expires on 31 May 2028"
+    used_in: [sad]
+    why: "The principle and the exception process come from the portfolio case; the handbook does not say how the bridge to the ERP was approved."
     status: proposed
   - id: gap-analysis-blocks
     value: "Gap analysis of the three slices dated 12 September 2025: 23 building blocks grouped into work packages WP-1 to WP-5 with dates and owners; the on-premises Merchandise Planning Suite (EUR 690,000 a year in the portfolio case) is retired by WP-3, and its saving is counted in the portfolio plan only"

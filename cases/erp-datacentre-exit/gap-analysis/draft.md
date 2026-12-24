@@ -82,3 +82,5 @@ The gaps group into five work packages. WP-1 decouples consumers and retires unu
 : Work packages [@erp-assumptions] {#tbl-work-packages}
 
 The dependency that matters most is A-08. Both the order and stock platform and the planning product wait for the direct interfaces to fall to 11, so the monthly interface count shows a delay in WP-1 before it reaches a cutover date. D-05, the archive, has no predecessor and can start early; its design is due with WP-2, because the first slice already leaves order history behind.
+
+WP-2 also depends on another programme. The Vantmoor integration moves a ledger onto this ERP on 1 September 2026 and its last stores onto the group's tills from 7 September. WP-2 therefore cuts over last in that month, or in January 2027 if either move is late [@erp-assumptions].

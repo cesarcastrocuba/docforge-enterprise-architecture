@@ -135,7 +135,7 @@ The finance director sponsors the programme; the chief architect chairs its desi
 | Milestone | Planned | Stop or replan if |
 | :--- | :--- | :--- |
 | Direct interfaces at 11 | June 2026 | Above 30 in March 2026 |
-| Order and stock live | September 2026 | Not ready by 30 September: moves to January 2027, after peak |
+| Order and stock live | September 2026 | Not ready by 30 September, or the Vantmoor moves of that month late: January 2027, after peak |
 | Merchandise planning live | May 2027 | Next season's plans not reconciled |
 | Finance and procurement live | 1 April 2028 | Two rehearsals or a parallel close with unexplained breaks |
 | ERP switched off | End of May 2028 | The finance director decides by 31 March 2028 whether to reserve a quarter of extended support; it is used if finance is not live by 1 May |
@@ -146,6 +146,7 @@ The finance director sponsors the programme; the chief architect chairs its desi
 | :--- | :--- | :--- |
 | The finance cutover slips past June 2028 | Finance director | From 1 April there are two months to the switch-off and three to the end of support; a move to 1 May leaves one and two. A quarter's extended support is priced in the vendor contract |
 | Domain teams cannot staff two new services | Commerce domain architect | Teams named and on call by July 2026, or slice 1 moves after peak |
+| Two programmes change the ERP in September 2026: the Vantmoor integration brings its ledger on 1 September and its last stores on 7 September | Finance director | One calendar for both programmes; slice 1 cuts over last in the month |
 | Hidden interfaces appear during decoupling | Chief architect | Network flow capture before each move; monthly count |
 
 : Main risks {#tbl-risks}

@@ -83,6 +83,7 @@ The platform sits behind the Orders and Stock Availability API products that con
 - Runs on the primary cloud through the developer platform's paved road for web services.
 - The ERP remains the finance system until the finance slice cuts over, planned for 1 April 2028 [@erp-assumptions].
 - Consumers reach orders and stock only through the published API products [@erp-handbook-12-3].
+- Enterprise principle EP-06 allows integration through APIs, events and data products, not through another application's files. The ERP accepts postings only as a file, so the nightly file runs under exception EX-038, granted by the design authority in December 2025. Its owner is the finance systems lead, and it expires on 31 May 2028, the planned switch-off [@erp-assumptions].
 
 ## Organisational constraints {#sec-constraints_organisational}
 
@@ -134,12 +135,12 @@ relations:
 | Orders API and Stock Availability API | HTTPS with JSON, through the API gateway | Orders and stock queries |
 | Event backbone | Partitioned log | Order, stock and fulfilment events |
 | Payment API | HTTPS with JSON, from order orchestration | Captures and the list of authorizations |
-| Order journal | Files in the second region, read only in a recovery | Order requests of the storefront, the app and the call centre |
+| Order journal | Files in the second region, copied to the second provider; read only in a recovery | Order requests of the storefront, the app and the call centre |
 | Finance postings | Nightly file to the ERP until the finance slice; then the SaaS ERP's posting API | Journal lines per order |
 
 : Technical context {#tbl-technical-context}
 
-The order journal belongs to the storefront team and lies outside the platform. The storefront, the app and the call centre write each order request to it before they call the Orders API, and it keeps seven days. If the journal cannot be written, the order is still sent and an alert is raised [@erp-assumptions].
+The order journal belongs to the storefront team and lies outside the platform. The storefront, the app and the call centre write each order request to it before they call the Orders API, and it keeps seven days. Every 15 minutes a copy goes to the second provider, because the loss of the primary provider would take both regions. If the journal cannot be written, the order is still sent and an alert is raised [@erp-assumptions].
 
 # Solution Strategy {#sec-solution_strategy}
 
@@ -378,6 +379,8 @@ relations:
 
 The services run on the paved road for web services. The order database replicates asynchronously to the secondary region, with a recovery point objective of 5 minutes, the figure the operational resilience plan sets for the order services [@erp-assumptions]. Replication lag above 1 minute raises an alert. Failover is tested before go-live in the presence of the risk function [@erp-handbook-14-6]. A daily export of orders and stock positions supports the exit plan described in the wave 1 migration plan.
 
+Until the cutover, that plan recovers the orders made since the last export from the ERP. Afterwards the ERP no longer receives them, and the order journal takes its place: its copy at the second provider, with the marketplaces' order lists and the tills' own records, keeps the recovery point for the loss of the whole provider at 15 minutes. Stock positions restored from the export can be a day old. A location is promised again only when it has sent its movements since the export again; tills and the warehouse management system keep them for seven days. The yearly exit exercise of October 2026 is planned to test both [@erp-assumptions].
+
 # Cross-cutting Concepts {#sec-cross_cutting_concepts}
 
 ## Order states {#sec-concept_order_states}
@@ -397,6 +400,8 @@ Within the platform, the outbox makes an order and its event one commit. Between
 ## Data migration {#sec-concept_migration}
 
 Only open orders and current stock positions are migrated; order history stays in the ERP's read-only archive [@erp-handbook-19-6]. Three rehearsals on production-sized copies are planned for May, June and August 2026 [@erp-assumptions]. Each one produces a reconciliation of record counts, control totals and sampled records, signed by the head of customer operations for orders and the supply chain director for stock. The slice does not cut over while a break is unexplained.
+
+The cutover is planned for the weekend of 26 and 27 September 2026. In the same month the integration of the acquired retailer, Vantmoor, moves its ledger onto this ERP (1 September) and its last eight stores onto the group's tills (from 7 September). Both come first. If either is late, or the platform is not ready by 30 September, this cutover moves to January 2027 [@erp-assumptions].
 
 At cutover the direction of the ERP integration turns round. Until then the ERP's stock ledger feeds the stock service; from then on the stock service feeds the ERP a nightly stock valuation for finance. The ERP's order and stock functions stay read-only for two weeks, during which the cutover can be reversed by replaying the platform's orders and movements into the ERP.
 
@@ -441,7 +446,8 @@ The quality goals of @tbl-quality-goals are refined into scenarios.
 
 | Risk or debt | Owner | Treatment |
 | :--- | :--- | :--- |
-| The nightly file is a temporary bridge until the finance slice | Finance systems lead | Removed at the finance cutover; on the bridge register |
+| The nightly file is a temporary bridge until the finance slice, against principle EP-06 | Finance systems lead | Exception EX-038, to 31 May 2028; removed at the finance cutover; on the bridge register |
+| Two programmes change the ERP in September 2026, so a difference in the month's close could come from either | Finance director | One calendar with the Vantmoor integration; this cutover last in the month; the Vantmoor ledger and the order postings reconciled separately |
 | At cutover the stock service becomes the only record of stock, and a wrong opening position would be promised to customers | Stock data product team | Counts of the 500 fastest-moving products in the week before cutover; each rehearsal compares positions with the ERP [@erp-assumptions] |
 | Orders of up to 5 minutes need recovery after a region loss, and the order journal is outside the platform | Order orchestration team | Recovery from every channel's record rehearsed in every failover test; an alert when the journal cannot be written |
 | The posting rules encode tax locations | Finance systems lead | Written as test cases for the finance slice's parallel closes |

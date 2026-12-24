@@ -7,7 +7,7 @@ id: wave1
 title: Data centre exit, wave 1
 zones:
   - {id: dc, label: Primary data centre, kind: site, contains: [oms-dc, stockif-dc, svc-dc, msg-dc, rpt-dc, erp]}
-  - {id: cloud, label: Primary cloud, kind: cloud, description: Landing zone, contains: [oms, stockif, erpad, svc]}
+  - {id: cloud, label: Primary cloud, kind: cloud, description: Landing zone, contains: [sdp, oms, stockif, erpad, svc]}
 elements:
   - {id: oms-dc, kind: workload, label: Order management, technology: Virtual machines, description: Single site, state: retired}
   - {id: stockif-dc, kind: workload, label: Stock interfaces, technology: ERP interfaces, description: Stock ledger, state: retired}
@@ -15,19 +15,23 @@ elements:
   - {id: msg-dc, kind: workload, label: Collection messages, technology: In-house, description: Click and collect, state: retired}
   - {id: rpt-dc, kind: workload, label: Store reporting, technology: Duplicate tool, description: Overlaps dashboards, state: retired}
   - {id: erp, kind: store, label: Legacy ERP, technology: Stays, description: Until switch-off}
+  - {id: sdp, kind: workload, label: Stock data product, technology: Kubernetes, description: One view of stock}
   - {id: oms, kind: workload, label: Order management, technology: Kubernetes, description: Multi-region, state: new}
-  - {id: stockif, kind: workload, label: Stock APIs, technology: Integration platform, description: Encapsulate ERP, state: new}
+  - {id: stockif, kind: workload, label: Stock interface, technology: Integration platform, description: Encapsulates ledger, state: new}
   - {id: erpad, kind: workload, label: ERP adapter, technology: Integration platform, description: "Queued writes, ledger", state: new}
   - {id: svc, kind: workload, label: Three services, technology: Virtual machines, description: Multi-zone, state: new}
   - {id: saas, kind: system, label: Messaging SaaS, description: Replaces in-house, state: new}
 relations:
   - {from: oms-dc, to: erp, label: Orders, technology: Database link}
+  - {from: oms-dc, to: sdp, label: Available stock, technology: API}
   - {from: stockif-dc, to: erp, label: Stock ledger, technology: Direct SQL}
+  - {from: stockif-dc, to: sdp, label: Warehouse stock, technology: Change capture}
   - {from: svc-dc, to: erp, label: Reads and writes, technology: Direct SQL}
   - {from: msg-dc, to: oms-dc, label: Order status, technology: Polling}
-  - {from: oms, to: stockif, label: Stock, technology: API}
+  - {from: oms, to: sdp, label: Available stock, technology: API}
+  - {from: stockif, to: sdp, label: Warehouse stock, technology: Events}
   - {from: stockif, to: erp, label: Stock ledger, technology: Private link}
-  - {from: svc, to: stockif, label: Stock, technology: API}
+  - {from: svc, to: stockif, label: Stock ledger, technology: Events}
   - {from: oms, to: erpad, label: Orders, technology: Queue}
   - {from: svc, to: erpad, label: "Writes, ledger", technology: "Queue, API"}
   - {from: erpad, to: erp, label: Orders and ledger, technology: Private link}
