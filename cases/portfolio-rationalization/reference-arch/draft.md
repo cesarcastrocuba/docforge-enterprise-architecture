@@ -10,9 +10,9 @@ domain:
 version: "1.2.0"
 status: approved
 owner: "Developer platform owner"
-review_date: "2025-03-14"
+review_date: "2025-09-12"
 language: en
-date: "2024-09-13"
+date: "2025-03-14"
 diagram_style: cloud
 data:
   building_blocks: "data/building_blocks.csv"
@@ -38,7 +38,7 @@ document_control:
     - version: "1.2.0"
       date: "2025-03-14"
       author: "Developer platform team"
-      changes: "Collation check in the data store migration path; adoption measures; review after six months"
+      changes: "Collation check in the data store migration path; adoption measures; next review in six months"
 ---
 
 # Purpose and Scope {#sec-purpose_and_scope}

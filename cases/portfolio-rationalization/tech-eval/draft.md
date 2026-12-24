@@ -36,7 +36,7 @@ document_control:
 
 # Context and Question {#sec-context_and_question}
 
-Quillmere's first technology inventory showed nine database products in 23 versions, two of them approaching end of support, across about 312 instances that support its 150 applications [@port-handbook-13-7]. Database incidents were frequent, the operations team needed specialists for each product, and licence costs were rising. The chief architect and the head of infrastructure were asked to propose a database strategy for the next three years.
+Quillmere's first technology inventory showed nine database products in 23 versions, two of them approaching end of support (PostgreSQL 12 in November 2024 and MySQL 8.0 in April 2026 [@port-postgresql-versions] [@port-mysql-8-0]), across about 312 instances that support its 150 applications [@port-handbook-13-7]. Database incidents were frequent, the operations team needed specialists for each product, and licence costs were rising. The chief architect and the head of infrastructure were asked to propose a database strategy for the next three years.
 
 This evaluation answers the central question of that strategy: which relational database new transactional workloads use. It is written for the chief information officer, who decides, and for the platform team, whose database category owner will run the result. The other entries of the target catalogue (a document database, a cache and a time-series database in trial) follow the same criteria and are summarized in the recommendation. The ERP uses its vendor's certified database and keeps it until it is replaced; SaaS applications are out of scope [@port-handbook-13-7].
 
@@ -93,20 +93,20 @@ The scores rest on the inventory and on a pilot that moved three applications' d
 
 # Sensitivity Analysis {#sec-sensitivity_analysis}
 
-The managed PostgreSQL service leads under every weighting that keeps operational effort, cost and portability in view; the self-managed option is its nearest rival because it shares the database and differs only in who runs it.
+The managed PostgreSQL service leads under every weighting tested. Self-managed PostgreSQL is second under the base weights, because it shares the database and differs only in who runs it. Distributed SQL takes second place when portability has no weight or when availability counts for 40% or more, so it is the option to reopen if those priorities change.
 
 | Weighting | Managed PostgreSQL | Commercial | Self-managed | Distributed SQL |
 | :--- | ---: | ---: | ---: | ---: |
 | Base weights | 4.25 | 2.30 | 3.55 | 3.05 |
 | Equal weights | 4.17 | 2.67 | 3.67 | 3.00 |
-| Operational effort cut to 10% | 4.12 | 2.35 | 3.82 | 2.88 |
+| Operational effort cut to 10% | 4.10 | 2.36 | 3.86 | 2.86 |
 | Portability given no weight | 4.31 | 2.62 | 3.19 | 3.31 |
-| Availability and recovery at 40% | 4.20 | 2.64 | 3.44 | 3.44 |
+| Availability and recovery at 40% | 4.18 | 2.80 | 3.39 | 3.62 |
 | Cost and portability given no weight | 4.42 | 3.17 | 2.92 | 3.75 |
 
-: Weighted scores under other weightings {#tbl-db-sensitivity}
+: Weighted scores under other weightings; the remaining weights keep their proportions {#tbl-db-sensitivity}
 
-No reasonable weighting puts the commercial database first for new workloads: its strengths are feature depth and maturity, which matter for the ERP, not for the services being built. Distributed SQL would lead only if multi-region writes became a requirement, which no workload in the inventory has.
+No reasonable weighting puts the commercial database first for new workloads: its strengths are feature depth and maturity, which matter for the ERP, not for the services being built. Even at 40% for availability, distributed SQL stays 0.56 points behind. It would be chosen only if multi-region writes became a requirement, which excludes the other options instead of outscoring them; no workload in the inventory has it.
 
 # Recommendation {#sec-recommendation}
 
@@ -129,13 +129,11 @@ Instances on versions nearing end of support move first: 41 instances, 30 of the
 
 | Risk | Mitigation |
 | :--- | :--- |
-| A migration changes behaviour the application relies on | Migration checklist with collation and character-set checks; query results compared before and after |
+| A migration changes behaviour the application relies on | Migration checklist per source product, starting with the proprietary function found in the pilot; a trial run on a copy of production before each cutover |
 | Dependence on one provider's managed service deepens | Standard PostgreSQL only, no provider extensions without an exception; yearly export and restore on another provider |
 | A hold product has no funded migration | The application's disposition decides; an application with no change planned is raised to the portfolio forum |
 | Managed service costs grow unseen | Every instance tagged to an application; cost per instance in the monthly cloud report |
 | The database team loses its role | The database category owner moves to the platform team and owns the catalogue, version policies and the paved road |
-
-One migration showed why the first mitigation exists: the managed service's default collation differed, and product searches in a store application returned items in a different order until store staff reported it the next morning [@port-handbook-13-7].
 
 # Decision and Next Steps {#sec-decision}
 

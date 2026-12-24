@@ -5,11 +5,11 @@ doc_type: principles
 scope: "Quillmere Retail Group and the acquired Vantmoor Stores: every domain, project and product team"
 owner: "Enterprise architecture board"
 language: en
-date: "2024-10-11"
+date: "2025-01-31"
 data:
   principles: "data/principles.yaml"
 document_control:
-  version: "2.0.0"
+  version: "2.1.0"
   status: "Approved"
   owner: "Chief architect"
   reviewers:
@@ -30,14 +30,18 @@ document_control:
     - version: "2.0.0"
       date: "2024-10-11"
       author: "Chief architect"
-      changes: "Harmonized with the acquired business: local assortment decisions added as the eleventh principle; principle use in the first 41 decisions"
+      changes: "Harmonized with the acquired business: local assortment decisions added as the eleventh principle; in force on 1 November 2024"
+    - version: "2.1.0"
+      date: "2025-01-31"
+      author: "Chief architect"
+      changes: "First yearly review of use: 41 decisions and 31 exceptions analysed; 'Reuse shared services' merged into EP-08; 'Retire before you add' approved as EP-07"
 ---
 
 # Purpose and Scope {#sec-purpose}
 
 These are the enterprise principles of Quillmere Retail Group, binding on every domain, project and product team, and since November 2024 on the acquired Vantmoor Stores. They sit at the top of the normative hierarchy: principles, then six architecture-relevant policies (information security, data protection, data retention, cloud usage, supplier risk and operational resilience), then the standards catalogue, guidelines and patterns [@port-handbook-6-2].
 
-The ten original principles were derived in two workshops with the executive team from the strategy's guiding choices. Each one passed four tests: a sensible enterprise could choose the opposite; it decides at least one real, recent question; its rationale cites the strategy or a constraint; and its implications, costs included, are stated [@port-handbook-6-2]. Platitudes such as "systems should be secure" were rejected because they decide nothing.
+The eleven principles are nine of the ten approved in January 2024, the principle on local assortment added for the acquisition, and "Retire before you add", which took the place of a principle that nobody had used (see [How the principles were used](#sec-usage)). The ten original principles were derived in two workshops with the executive team from the strategy's guiding choices. Each one passed four tests: a sensible enterprise could choose the opposite; it decides at least one real, recent question; its rationale cites the strategy or a constraint; and its implications, costs included, are stated [@port-handbook-6-2]. Platitudes such as "systems should be secure" were rejected because they decide nothing.
 
 <!-- standards -->
 
@@ -77,7 +81,7 @@ When two principles conflict, the decision record names both and the reasoning [
 
 ## How the principles were used {#sec-usage}
 
-In the first year, the 41 logged decisions cited "one system of record" fourteen times and "buy for parity" eleven times; one original principle was never cited and was merged into another [@port-handbook-6-2]. Use is analysed every year: a principle that decides nothing is merged or removed.
+In the first year, the 41 logged decisions cited "one system of record" fourteen times and "buy for parity" eleven times; one original principle was never cited and was merged into another [@port-handbook-6-2]. That principle was "Reuse shared services before building new ones": every time it could have applied, teams cited EP-08, because the paved roads are where the shared services are [@port-assumptions]. The executive team filled the place with "Retire before you add", which it had approved in October 2024 as a funding rule of the portfolio plan and which had already stopped three proposals. Use is analysed every year: a principle that decides nothing is merged or removed.
 
 # Standards and Guidelines {#sec-standards}
 
@@ -101,13 +105,13 @@ Principles are implemented by verifiable standards, 14 of which are automated as
 3. Every exception has an expiry date and an owner, and is registered; an expired exception is a finding.
 4. A standard that collects repeated exceptions is reviewed: the rule may be wrong.
 
-In the first year Quillmere approved 31 exceptions, with a median duration of nine months; after the acquisition, 41 exceptions were opened for Vantmoor systems, each linked to the integration tranche in which the system is retired [@port-handbook-6-6].
+In the first year Quillmere approved 31 exceptions, with a median duration of nine months; since the acquisition, 41 exceptions have been opened for Vantmoor systems, each linked to the integration tranche in which the system is retired [@port-handbook-6-6].
 
 | Exception | Principle | System | Reason | Expires | Owner |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| EX-014 | EP-06 | Store replenishment batch | Reads ERP tables until ERP slice 1 | 2025-09-30 | Supply chain architect |
+| EX-014 | EP-06 | Store replenishment batch | Reads ERP stock tables until it uses the daily snapshots of the stock data product | 2025-09-30 | Supply chain architect |
 | EX-022 | EP-08 | Pricing engine | Hand-built cluster for its optimisation solver | 2025-06-30 | Commercial domain architect |
-| EX-A07 | EP-04 | Vantmoor customer database | Second customer master until tranche 2 | 2025-12-31 | Integration programme architect |
+| EX-A07 | EP-04 | Vantmoor customer database | Second customer master until tranche 2 ends | 2026-01-31 | Integration programme architect |
 | EX-A19 | EP-10 | Vantmoor store network | Network trust until identity federation reaches stores | 2025-03-31 | Security architect |
 
 : Examples from the exception register (illustrative) {#tbl-exception-examples}

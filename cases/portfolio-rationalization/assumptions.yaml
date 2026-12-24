@@ -18,7 +18,7 @@ assumptions:
     why: "The handbook gives the baseline of 11 and reports the measure, not a target."
     status: proposed
   - id: waves
-    value: "wave dates (2024 Q4 to 2025 Q2; 2025 Q2 to Q4; 2026) and the applications in each wave"
+    value: "pilot switch-off of the promotions tool in September 2024; wave dates (2024 Q4 to 2025 Q2; 2025 Q2 to Q4; 2026 to 2027 Q2), the applications in each wave and the target quarter of each migrate application"
     used_in: [app-portfolio]
     why: "The handbook says three waves aligned with the transition architectures, without dates or contents."
     status: proposed
@@ -33,7 +33,7 @@ assumptions:
     why: "The handbook leaves products open; Azure is the examples' illustrative primary provider."
     status: proposed
   - id: principle-wording
-    value: "wording of principles EP-05 to EP-11 except EP-09, and of all rationales and implications; exception examples EX-014, EX-022, EX-A07, EX-A19"
+    value: "wording of principles EP-05 to EP-11 except EP-09, and of all rationales and implications; which original principle was merged (reuse shared services, into EP-08) and that EP-07 took its place in January 2025; which original principle was merged (reuse shared services, into EP-08) and that EP-07 took its place in January 2025; exception examples EX-014, EX-022, EX-A07, EX-A19"
     used_in: [principles]
     why: "The handbook names four principles and the eleventh's subject; the others are written to fit the strategy and the chapters."
     status: proposed
@@ -48,7 +48,7 @@ assumptions:
     why: "The handbook gives no dates; the documents are dated in the strategy calendar of the stock visibility case."
     status: proposed
   - id: tech-standards-entries
-    value: "Technology standards catalogue version 2.0.0 dated 27 June 2025: 20 representative entries of the 186, with product names as labelled examples on Azure, and transition dates"
+    value: "Technology standards catalogue version 2.0.0 dated 27 June 2025: 20 representative entries of the 186 of the retailer's own catalogue, MySQL 8.0 and PostgreSQL 12 as the two products nearing end of support in January 2024, with product names as labelled examples on Azure, and transition dates"
     used_in: [tech-standards]
     why: "The handbook gives 186 entries and the database consolidation from 9 products to 6 but names no products or dates."
     status: proposed
