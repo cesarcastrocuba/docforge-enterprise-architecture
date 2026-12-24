@@ -179,9 +179,9 @@ Changes are grouped into three waves aligned with the transition architectures o
 | 2 | 2025 Q2 to 2025 Q4 | Marketplace connector, call-centre order tool, file transfer hub | Orders API and order orchestration live for every channel | Head of e-commerce |
 | 3 | 2026 to 2027 Q2 | Data warehouse, store stock system in its current form, merchandise planning suite on-premises, web shop | Lakehouse; store edge platform; the planning slice of the ERP replacement; the storefront decision of the vision's later transition | Chief information officer |
 
-The other five migrate applications (CRM, loyalty, forecasting, delivery slots, supplier portal) move in their own quarter with their domain, outside the waves, because each depends on one product team only.
-
 : Waves of the order-to-delivery estate {#tbl-waves}
+
+The other five migrate applications (CRM, loyalty, forecasting, delivery slots, supplier portal) move in their own quarter with their domain, outside the waves, because each depends on one product team only.
 
 A wave closes when the application is switched off **with its infrastructure removed**, and finance confirms the run saving; a switched-off application whose servers still run does not count.
 

@@ -81,7 +81,7 @@ When two principles conflict, the decision record names both and the reasoning [
 
 ## How the principles were used {#sec-usage}
 
-In the first year, the 41 logged decisions cited "one system of record" fourteen times and "buy for parity" eleven times; one original principle was never cited and was merged into another [@port-handbook-6-2]. That principle was "Reuse shared services before building new ones": every time it could have applied, teams cited EP-08, because the paved roads are where the shared services are [@port-assumptions]. The executive team filled the place with "Retire before you add", which it had approved in October 2024 as a funding rule of the portfolio plan and which had already stopped three proposals. Use is analysed every year: a principle that decides nothing is merged or removed.
+In the first year, the 41 logged decisions cited "one system of record" fourteen times and "buy for parity" eleven times; one original principle was never cited and was merged into another [@port-handbook-6-2]. That principle was "Reuse shared services before building new ones": every time it could have applied, teams cited EP-08, because the paved roads are where the shared services are [@port-assumptions]. The executive team filled the place with "Retire before you add", which it had approved in October 2024 as a funding rule of the portfolio plan. Use is analysed every year: a principle that decides nothing is merged or removed.
 
 # Standards and Guidelines {#sec-standards}
 

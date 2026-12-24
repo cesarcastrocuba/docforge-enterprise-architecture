@@ -163,4 +163,4 @@ Source: [@port-handbook-11-7]
 
 <!-- layout: closing -->
 # About half of the cost-per-order target comes from a smaller portfolio
-Next: wave 1, starting with Reporting Tool B, and the databases near end of support
+Next: the first wave of switch-offs and the databases near end of support

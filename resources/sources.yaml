@@ -101,12 +101,14 @@ sources:
     date: "2026-12-08"
     url: "https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch14-cloud-and-platform-strategy.qmd"
   - id: port-postgresql-versions
-    title: "Versioning Policy: supported releases and their final release dates"
+    title: "Versioning Policy: supported releases and their final release dates (consulted 24 December 2026)"
     publisher: "PostgreSQL Global Development Group"
+    date: "2026-12-24"
     url: "https://www.postgresql.org/support/versioning/"
   - id: port-mysql-8-0
-    title: "Extending MySQL 8.0 support in MySQL HeatWave (states the end of life of MySQL 8.0 in April 2026)"
+    title: "Extending MySQL 8.0 support in MySQL HeatWave (states the end of life of MySQL 8.0 in April 2026; consulted 24 December 2026)"
     publisher: "Oracle"
+    date: "2026-12-24"
     url: "https://blogs.oracle.com/mysql/extending-mysql-8-0-support-in-mysql-heatwave"
   - id: port-assumptions
     title: "Portfolio rationalization case: illustrative assumptions (cases/portfolio-rationalization/assumptions.yaml)"

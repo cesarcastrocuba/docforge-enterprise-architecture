@@ -66,6 +66,18 @@ The criteria come from the standards evaluation method of the handbook [@port-ha
 
 <!-- tech-eval-matrix -->
 
+## Evidence {#sec-evidence}
+
+The scores rest on the inventory and on a pilot that moved three applications' databases from three different products to the managed service [@port-assumptions]:
+
+| Test | Result |
+| :--- | :--- |
+| Instances by workload type | About 312: transactional about 70%, analytical, document, cache and time series the rest |
+| Pilot migrations to the managed service | 3 of 3 completed; one needed query changes for a proprietary function |
+| Restore of a pilot database to a point in time | 18 minutes for 120 GB |
+| Failover in the pilot | Under two minutes, no data loss |
+| Export and restore of a pilot database on another provider | Completed in a day, as the exit plan requires |
+
 ## Why each option scored as it did {#sec-score_rationale}
 
 | Criterion | Managed PostgreSQL | Commercial | Self-managed PostgreSQL | Distributed SQL |
@@ -78,18 +90,6 @@ The criteria come from the standards evaluation method of the handbook [@port-ha
 | Skills in the teams | 4: most teams already use it | 3: the database team only | 4: as managed | 1: nobody |
 
 : Rationale per score {#tbl-db-rationale}
-
-## Evidence {#sec-evidence}
-
-The scores rest on the inventory and on a pilot that moved three applications' databases from three different products to the managed service [@port-assumptions]:
-
-| Test | Result |
-| :--- | :--- |
-| Instances by workload type | About 312: transactional about 70%, analytical, document, cache and time series the rest |
-| Pilot migrations to the managed service | 3 of 3 completed; one needed query changes for a proprietary function |
-| Restore of a pilot database to a point in time | 18 minutes for 120 GB |
-| Failover in the pilot | Under two minutes, no data loss |
-| Export and restore of a pilot database on another provider | Completed in a day, as the exit plan requires |
 
 # Sensitivity Analysis {#sec-sensitivity_analysis}
 
@@ -139,6 +139,9 @@ Instances on versions nearing end of support move first: 41 instances, 30 of the
 
 The chief information officer is asked to approve the managed PostgreSQL service as the standard and the target catalogue above. Next: the database category owner in the platform team publishes the catalogue entries and version policies; the 41 instances near end of support are scheduled; and the estate's version currency and product count are reported to the technology council each quarter [@port-handbook-13-7]. The target after 18 months is six products in 11 versions with no unsupported instance.
 
-# References {#sec-references}
+# Related Documents {#sec-references}
 
-The handbook passages cited above. The principles and the paved road reference architecture build on this decision.
+- *Enterprise Architecture Principles*: EP-08 and EP-11, which this standard makes testable.
+- *Reference Architecture: Web Service Paved Road*: provisions the managed service for new services.
+- *Application Portfolio Assessment*: its dispositions decide when a database on hold can be retired.
+- *Technology Standards*: publishes the catalogue entries and their lifecycle states.
