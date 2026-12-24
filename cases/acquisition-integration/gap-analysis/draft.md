@@ -44,6 +44,12 @@ The baseline was harvested into Quillmere's repository in the first weeks after 
 
 For each capability, the target states whether Quillmere's solution is adopted, Vantmoor's kept, or a new one introduced. Most capabilities adopt Quillmere's solution; Vantmoor's supplier collaboration portal is kept because it is better [@acq-handbook-16-7].
 
+Three answers decide most of the gaps:
+
+- **Vantmoor's ERP has no single successor.** Its ledger and purchasing move to Quillmere's ERP, its products to the PIM, and its orders, stock and replenishment to the group's order, stock and supply chain applications. That is why one retirement (A-06) waits for five other blocks.
+- **Vantmoor's stores change once.** They move straight to the standard store profile. An interim link between the old tills and the group's systems was rejected, because it would have been a tenth bridge for a few months of use.
+- **The portal is moved, not rebuilt.** It keeps its code and its suppliers' accounts; only its hosting and its link to an ERP change.
+
 # Gap Matrices {#sec-gap_matrix}
 
 <!-- gap-summary -->
@@ -63,3 +69,13 @@ Three gaps have no owner in Vantmoor's present organization and need one before 
 # Transition and Next Steps {#sec-next_steps}
 
 Dependency analysis puts identity and finance consolidation on the critical path, because almost every other package needs one directory and one chart of accounts. Product data consolidation precedes the commerce migration, which precedes the webshop's retirement [@acq-handbook-16-7]. The Vantmoor ERP has the most dependencies: five blocks must close before A-06 can, which is why its retirement ends the plan and why a delay in any of the five moves it. The roadmap places the work packages in three tranches, one transition architecture each.
+
+| Tranche | Blocks with a gap that close | Blocks that hold the others up |
+| :--- | ---: | :--- |
+| 1 Stable Day 1 | 7 | T-08 group identity and D-05 chart of accounts |
+| 2 Shared commerce | 8 | D-01 product data, then D-03 customers and A-03 payments, before A-01 the webshop |
+| 3 Consolidated operations | 9 | A-04 tills, before T-01 the directory forest and A-06 the ERP |
+
+: Blocks with a gap by tranche {#tbl-blocks-tranche}
+
+HR (A-07) needs the group identity, not the end of the old directory. The order is the reverse: the forest (T-01) can go only when the old tills and the HR system no longer sign in to it. The hall (T-04) and the bridges (T-09) close last.

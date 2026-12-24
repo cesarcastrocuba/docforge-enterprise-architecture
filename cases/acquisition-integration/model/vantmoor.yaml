@@ -1,7 +1,9 @@
 # The two estates, described once. Every deployment view of the migration plan
 # (today, transition, target) is drawn from this model. Directories, the PIM and
 # customer identity are left out to keep the views readable; the plan's tables
-# cover them.
+# cover them. Quillmere's own ERP programme moves orders and stock out of its ERP
+# during this plan: its old order management and its new platform are both here,
+# and the transition view leaves them out.
 type: infra-model
 id: vantmoor
 title: Vantmoor integration
@@ -10,8 +12,8 @@ zones:
   - {id: colo, label: Vantmoor hall, kind: site, state: retired, contains: [vm-erp]}
   - {id: vm-azure, label: Old Azure, kind: cloud, state: retired, contains: [vm-portal]}
   - {id: stores, label: Stores, kind: site, description: "40 stores", contains: [vm-pos, std-pos]}
-  - {id: q-azure, label: Quillmere Azure, kind: cloud, contains: [commerce, portal]}
-  - {id: q-dc, label: Quillmere DC, kind: site, contains: [q-erp]}
+  - {id: q-azure, label: Quillmere Azure, kind: cloud, contains: [commerce, osp, portal]}
+  - {id: q-dc, label: Quillmere DC, kind: site, contains: [oms-dc, q-erp]}
 elements:
   - {id: customers, kind: person, label: Customers, description: Both businesses}
   - {id: webshop, kind: workload, label: Webshop, technology: Old platform, description: Shop and accounts, state: retired}
@@ -20,8 +22,10 @@ elements:
   - {id: vm-pos, kind: workload, label: Old tills, technology: Own tills, description: 40 stores, state: retired}
   - {id: std-pos, kind: workload, label: Store profile, technology: Group tills, description: Waves of 8, state: new}
   - {id: commerce, kind: workload, label: Checkout, technology: Kubernetes, description: Orders and accounts}
+  - {id: oms-dc, kind: workload, label: Order management, technology: VMs, description: Quillmere's orders, state: retired}
+  - {id: osp, kind: workload, label: Orders and stock, technology: Kubernetes, description: Group platform, state: new}
   - {id: portal, kind: workload, label: Portal, technology: VMs, description: For suppliers, state: new}
-  - {id: q-erp, kind: store, label: Quillmere ERP, technology: On-premises, description: Finance and stock}
+  - {id: q-erp, kind: store, label: Quillmere ERP, technology: On-premises, description: Legacy group ERP}
 relations:
   - {from: customers, to: webshop, label: Orders, technology: HTTPS}
   - {from: customers, to: commerce, label: Orders, technology: HTTPS}
@@ -30,5 +34,8 @@ relations:
   - {from: vm-portal, to: vm-erp, label: Purchase orders, technology: API}
   - {from: portal, to: q-erp, label: Purchase orders, technology: API}
   - {from: vm-erp, to: q-erp, label: Ledger feed, technology: SFTP}
-  - {from: commerce, to: q-erp, label: Orders, technology: API}
-  - {from: std-pos, to: q-erp, label: Sales, technology: Events}
+  - {from: commerce, to: oms-dc, label: Orders, technology: API}
+  - {from: oms-dc, to: q-erp, label: Orders, technology: Database link}
+  - {from: commerce, to: osp, label: Orders, technology: API}
+  - {from: std-pos, to: osp, label: Sales, technology: Events}
+  - {from: osp, to: q-erp, label: Finance postings, technology: Nightly file}

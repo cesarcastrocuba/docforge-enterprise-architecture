@@ -78,11 +78,11 @@ businesses, what is stable at each step, and how do we know a step is done?*
 
 **In scope:** the 46 Vantmoor applications and their hosting, its 40 stores, its
 customers, products and suppliers, and every Quillmere change needed to absorb them;
-the Statement of Architecture Work, the roadmap, the migration plan and the executive
-deck.
+the Statement of Architecture Work, the operating model, the gap analysis, the roadmap,
+the migration plan and the executive deck.
 
 **Out of scope:** the carve-out of the wholesale unit a year later; the replacement
-of Quillmere's own ERP and the exit of its data centre, which have their own case.
+of Quillmere's own ERP and the exit of its data centre, which have their own case. The two programmes share one calendar for September 2026.
 
 ## 7. Stakeholders
 
@@ -126,8 +126,9 @@ system-of-record rules, rehearsed rollback and a decommissioning plan *(handbook
   *(handbook 16.7; dates assumed)*.
 - Store migrations go in waves of 8, none in the peak freeze *(handbook 16.7)*.
 - Vantmoor's supplier portal stays *(handbook A.4)*.
-- Quillmere's ERP stays until its own replacement; the acquired ERP's functions move
-  onto it *(handbook 19.3)*.
+- Quillmere's ERP stays in use until its own replacement ends. The acquired ERP's ledger
+  and purchasing move onto it; its orders and stock go to the group's order and stock
+  services, which leave that ERP in September 2026 *(assumed)*.
 
 ## 10. Assumptions and open questions
 
@@ -231,7 +232,7 @@ exceptions were opened for Vantmoor systems *(handbook 6.6)*.
 | Product data | Quillmere's PIM | Migration plan |
 | Customer identity | Quillmere's customer identity service, with matching and consent | Migration plan |
 | Supplier collaboration | Vantmoor's portal, relocated into Quillmere's Azure landing zone | Migration plan |
-| Finance | Quillmere's ERP and its chart of accounts | Roadmap |
+| Finance and purchasing | Quillmere's ERP and its chart of accounts | Roadmap |
 | Workforce identity | One directory, Vantmoor's forest federated then retired | Migration plan |
 
 ## Provenance

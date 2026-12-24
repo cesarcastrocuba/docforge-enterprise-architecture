@@ -38,7 +38,7 @@ assumptions:
     why: "The handbook gives a peak of nine bridges and one remaining, not what they were."
     status: proposed
   - id: customer-migration
-    value: "account matching rules (exact email, then name and postcode); consent message with 30 days to answer; unanswered accounts kept separate with a new sign-in; first rehearsal on 2 September 2025; cutover planned 6 October 2025, moved to 3 November 2025; second rehearsal planned for 14 October 2025; rollback thresholds of the first day (3% failed sign-ins, 1% failed payments); webshop switched off on 30 January 2026 and tranche 2 accepted on 27 February 2026, four weeks after the planned date"
+    value: "account matching rules (exact email, then name and postcode); consent message with 30 days to answer; unanswered accounts kept separate with a new sign-in; first rehearsal on 2 September 2025; cutover planned 6 October 2025, moved to 3 November 2025; second rehearsal planned for 14 October 2025; rollback thresholds of the first day (3% failed sign-ins, 1% failed payments); webshop switched off on 30 January 2026 and tranche 2 accepted on 27 February 2026, four weeks after the planned date; fallback cutover on 12 January 2026 on a one-month extension option to 28 February in the webshop partner's and the payment provider's contracts, about EUR 0.15 million from contingency, decided on 27 October 2025; the option was not needed"
     used_in: [case, roadmap, migration-plan]
     why: "The handbook reports 11% shared emails, a four-week delay and a matching and consent process, not the rules or dates."
     status: proposed
@@ -48,7 +48,7 @@ assumptions:
     why: "The handbook gives waves of 8 and no store in the peak freeze; 40 stores gives five waves."
     status: proposed
   - id: other-cutovers
-    value: "supplier portal relocated on 11 October 2025; card tokens and payment provider on 3 November 2025; payroll from the May 2026 run after two parallel runs; one ledger from 1 September 2026; directory forest removed on 28 September 2026, after the last store wave; Vantmoor ERP switched off on 23 October 2026; their owners, checks and points of no return"
+    value: "supplier portal relocated on 11 October 2025; card tokens and payment provider on 3 November 2025; payroll from the May 2026 run after two parallel runs; one ledger from 1 September 2026; order and stock cutover of Quillmere's own ERP programme on 26 and 27 September 2026, after the ledger and the last store wave; directory forest removed on 28 September 2026, after the last store wave; Vantmoor ERP switched off on 23 October 2026; their owners, checks and points of no return"
     used_in: [migration-plan]
     why: "The handbook gives the tranche of each move, not its date or cutover."
     status: proposed

@@ -33,7 +33,7 @@ document_control:
     - version: "1.2.0"
       date: "2025-09-26"
       author: "Chief architect"
-      changes: "After the first rehearsal of the customer account migration: matching and consent flow added; customer cutover moved four weeks, to 3 November 2025"
+      changes: "After the first rehearsal of the customer account migration: matching and consent flow added; customer cutover moved four weeks, to 3 November 2025, with a fallback in January; dependency on the first slice of Quillmere's ERP replacement"
 ---
 
 # Context and Drivers {#sec-context_and_drivers}
@@ -82,7 +82,9 @@ The target is Quillmere's own three-year target, extended to cover Vantmoor [@ac
 
 : Target per capability area {#tbl-target-answers}
 
-Most capabilities adopt Quillmere's solution; the supplier collaboration portal is kept because it is better [@acq-handbook-16-7]. No capability introduces a new solution: building a combined target from scratch would have delayed integration by a year [@acq-handbook-16-7].
+Most capabilities adopt Quillmere's solution; the supplier collaboration portal is kept because it is better [@acq-handbook-16-7]. One of these targets moves while the programme runs. The first slice of the replacement of Quillmere's own ERP, planned for September 2026, takes orders and stock out of that ERP. At the end of tranche 3 the checkout and the tills therefore send orders and sales to the group's order and stock platform, and the ERP keeps finance and purchasing.
+
+No capability introduces a new solution: building a combined target from scratch would have delayed integration by a year [@acq-handbook-16-7].
 
 # Gap Analysis {#sec-gap_analysis}
 
@@ -210,13 +212,15 @@ The list and the dates are illustrative [@acq-assumptions]. BR-7 is the one brid
 | Common chart of accounts | WP-07, WP-10, WP-14 | Finance director | Product and payment work waits; tranche 2 moves |
 | Group identity for every employee | WP-07, WP-08, WP-11, WP-16 | Identity team | Almost all of tranche 2 waits |
 | Clean product data in the PIM | WP-08, WP-09, WP-13, WP-15 | Merchandising data owner | Commerce migration waits; no partial catalogue goes live |
+| Order and stock slice of the ERP programme, 26 and 27 September 2026 | Follows WP-13 and WP-14 | Finance director | It goes last in September, after the ledger (1 September) and the fifth store wave (from 7 September). If either is late it moves to January 2027, and this roadmap keeps its dates |
 | Peak freeze calendar | WP-08, WP-12, WP-13 | Programme director | A cutover moves past the freeze, never into it |
 
 : Dependencies between work packages {#tbl-dependencies}
 
 | Risk | Effect | Response |
 | :--- | :--- | :--- |
-| Customer accounts collide | One customer sees another's order history | Found in the first rehearsal; matching and consent added; no cutover until the second rehearsal, planned for 14 October 2025, links no account without consent |
+| Customer accounts collide | One customer sees another's order history | Found in the first rehearsal; matching and consent added; no cutover until the second rehearsal, planned for 14 October 2025, links no account without consent. If it fails, the cutover moves to 12 January 2026, on a one-month option in the partner's and the payment provider's contracts |
+| Two programmes change Quillmere's ERP in September 2026 | The first joint month-end close cannot be explained | One calendar and one freeze list for both programmes; separate reconciliations for the Vantmoor ledger and the new order postings |
 | A store wave fails | A store cannot sell | Offline point-of-sale on the old profile kept for the wave's two weeks |
 | Bridges outlive the plan | Cost and fragility after the programme | Removal date per bridge, reviewed at every tranche end |
 | Vantmoor staff leave | Baseline knowledge lost | Acquired architects join the domain councils from month 3 |

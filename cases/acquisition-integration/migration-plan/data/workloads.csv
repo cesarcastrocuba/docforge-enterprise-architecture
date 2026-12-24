@@ -8,5 +8,5 @@ WL-06,Supplier collaboration portal,relocate,2,,medium,Supply chain domain,Quill
 WL-07,Vantmoor webshop,retire,2,WL-03;WL-04;WL-05,medium,Commerce domain,Customers order on Quillmere's checkout; partner hosting ended
 WL-08,Store point-of-sale,repurchase,3,WL-03;WL-05,high,Store systems,Standard store profile in five waves of 8 stores
 WL-09,HR and payroll,repurchase,3,,medium,People systems,Group HR system
-WL-10,Vantmoor ERP,retire,3,WL-03;WL-06;WL-08;WL-09,high,Integration programme director,Finance and replenishment on Quillmere's ERP and supply chain applications
+WL-10,Vantmoor ERP,retire,3,WL-03;WL-06;WL-08;WL-09,high,Integration programme director,"Finance and purchasing on Quillmere's ERP; stock and replenishment on the group's stock and supply chain applications"
 WL-11,Vantmoor directory forest,retire,3,WL-08;WL-09,medium,Identity team,One workforce directory
