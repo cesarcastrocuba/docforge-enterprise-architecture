@@ -148,7 +148,7 @@ Every assumption is listed in `assumptions.yaml`. Three shape the design most:
 - About 3.2 million active product-location pairs across 180 stores and three
   distribution centres.
 - Store sales and movements reach about 250 events a second at the Saturday peak.
-- The storefront and app read stock at up to 1,500 requests a second at peak.
+- The storefront and app read stock at up to 1,500 requests a second at peak; with order orchestration, the store systems and the partners, the API is tested at 2,500.
 
 Open questions:
 
@@ -219,9 +219,7 @@ The handbook follows the case through its first two years:
   70%, but cancellations fell less than expected because store staff kept their own
   buffers. Cycle counting and store dashboards were added before full rollout
   *(handbook 17.6)*.
-- **The outcome.** Six months after full rollout, 84% of online orders were promised
-  from the single view; cancellations fell from 6.5% to 2.1%; ship from store fell
-  from about 52 to 24 hours *(handbook 10.8, 17.6)*.
+- **The outcome.** Six months after full rollout, 84% of online orders were promised from the single view; cancellations fell from 6.5% to 2.1% of all online orders; ship from store fell from about 52 to 24 hours *(handbook 10.8, 17.6)*. Ship-from-store orders alone had reached 2.1% and 24 hours by June 2025, three months after the rollout *(handbook 9.6; dates assumed)*.
 
 ## Principles the design is reviewed against
 
@@ -237,7 +235,7 @@ consumers depend on published products, not on another system's internals.
 | Capability map | 12 level-1 capabilities and their children, coloured by maturity | Capability map, deck |
 | Data flow | Store events and ERP change data into the stock data product and out to its consumers | Data architecture |
 | Sequence | The orchestration service promising a basket while one store's data is stale | Interface specification |
-| Value stream | Fulfil Order: five stages, stakeholders and enabling capabilities | Value stream |
+| Value stream | Fulfil Order: five stages, stakeholders and enabling capabilities | Value stream; with maturity in the capability map |
 | Units | Stores that promise from the single view, at three dates of the rollout | Stakeholder deck |
 
 This is an enterprise-level case: it works from strategy to capabilities, data

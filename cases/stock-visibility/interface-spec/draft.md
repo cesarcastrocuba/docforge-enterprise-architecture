@@ -15,7 +15,7 @@ contract: "contracts/stock-availability.yaml"
 sla:
   availability: "99.9% per month (illustrative)"
   latency_p95_ms: 150
-  throughput: "1,500 requests per second at peak"
+  throughput: "2,500 requests per second at peak, all consumers"
 language: "en"
 date: "2025-01-24"
 document_control:
@@ -153,9 +153,9 @@ The handbook requires availability matching the orchestration service, and fresh
 | :--- | :--- | :--- |
 | Availability | 99.9% per month | Gateway success rate, per consumer |
 | Latency | p95 150 ms for a product, 400 ms for a 50-product query | Gateway histogram per operation |
-| Throughput | 1,500 requests per second at peak | Load test before each peak season |
+| Throughput | 2,500 requests per second at peak, the sum of all quotas; the storefront and app are expected to need 1,500 | Load test before each peak season |
 | Freshness | A store sale changes `available` within 60 seconds | Data product freshness monitor |
-| Rate limit | Storefront 1,000/s; orchestration 400/s; each partner 20/s | Gateway quota reports |
+| Rate limit | Storefront and app 1,800/s; orchestration 400/s; store systems 100/s; each partner 20/s, for up to ten partners | Gateway quota reports |
 
 : Service levels {#tbl-stock-sla}
 

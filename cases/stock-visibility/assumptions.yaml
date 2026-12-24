@@ -23,7 +23,7 @@ assumptions:
     why: "Derived from the store count and a typical number of sales lines per store and day."
     status: proposed
   - id: api-load
-    value: "Stock Availability API: up to 1,500 requests a second at peak from the storefront and app; availability 99.9% a month; p95 latency 150 ms"
+    value: "Stock Availability API: up to 1,500 requests a second at peak from the storefront and app; quotas of 1,800 a second for them, 400 for orchestration, 100 for store systems and 20 for each of up to ten partners, so 2,500 in all, which is the tested throughput; availability 99.9% a month; p95 latency 150 ms"
     used_in: [case, interface-spec]
     why: "The handbook requires availability matching the orchestration service and gives no figures; the latency fits a product page that waits for stock."
     status: proposed
@@ -33,7 +33,7 @@ assumptions:
     why: "The handbook (10.8) gives the five minutes and the monitor per location; the heartbeat is the example's design, because the age of the newest movement would mark every closed or quiet store as stale."
     status: proposed
   - id: cancellation-target
-    value: "target for online orders cancelled for lack of stock: below 3% (baseline 6.5%; reached 2.1%)"
+    value: "target for online orders cancelled for lack of stock: below 3% (baseline 6.5%; reached 2.1% for ship-from-store orders in June 2025 and for all online orders in September 2025)"
     used_in: [case, arch-vision]
     why: "The handbook gives the baseline and the result, not the target set at the start."
     status: proposed
@@ -68,7 +68,7 @@ assumptions:
     why: "The handbook gives four options, a five-year TCO and a lean business case but no cash flows; the figures are consistent with the EUR 7.4 million first-year request in the deck and the TCO of a data product of this size."
     status: proposed
   - id: value-stream-stages
-    value: "Fulfil Order modelled in five stages (Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle) with their stakeholders, entrance and exit criteria; first baseline from system timestamps in January 2024, walked study in September 2024, value stream document dated 13 June 2025"
+    value: "Fulfil Order modelled in five stages (Capture Order, Promise and Source, Pick and Pack, Deliver or Hand Over, Confirm and Settle) with their stakeholders, entrance and exit criteria; first baseline from system timestamps in January 2024, with lead time, picking time, handoffs, sourcing accuracy and cancellations; walked study in September 2024, value stream document dated 13 June 2025"
     used_in: [value-stream, deck]
     why: "The handbook gives the measures of the ship-from-store flow (52 to 24 hours, 11 to 6 handoffs) but not the stage breakdown."
     status: proposed

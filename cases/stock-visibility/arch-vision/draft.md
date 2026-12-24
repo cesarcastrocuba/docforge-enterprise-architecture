@@ -133,8 +133,8 @@ The target runs on the retailer's primary cloud, Azure, in a West Europe region 
 | Step | When | What changes | Exit measure |
 | :--- | :--- | :--- | :--- |
 | 1 One view of stock | 2024 | Stock data product and Stock Availability API; the orchestration service promises from it in one region of 30 stores | 70% of the region's online orders promised from the single view |
-| 2 One orchestration | 2025 | Orchestration outside the ERP for every channel; rollout to all stores; marketplace orders through the Orders API | 80% of online orders promised from the single view; marketplace connector retired |
-| 3 One capture rule set | 2026 | Order capture consolidated from four applications to two; ship from store at every store | Two capture applications; ship from store in 24 hours |
+| 2 One orchestration | 2025 | Orchestration outside the ERP for every channel; rollout to all stores, with ship from store at every store; marketplace orders through the Orders API | 80% of online orders promised from the single view; ship from store in 24 hours; marketplace connector retired |
+| 3 One capture rule set | 2026 | Order capture consolidated from four applications to two | Two capture applications |
 
 : Transition steps {#tbl-vision-steps}
 

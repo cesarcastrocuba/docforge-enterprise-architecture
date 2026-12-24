@@ -120,9 +120,26 @@ Each capability has a stable identifier, a named business owner and a one-senten
 
 **Stock is not visible.** Stock Visibility is at level 1: the ERP holds distribution-centre stock, stores send movements once a day, and three channels compute available stock three ways [@stock-handbook-10-8]. Store Fulfilment is at level 1 for the same reason: a store cannot be trusted to ship an order whose stock the system does not know.
 
-**Classification found what workshops did not.** Classifying the first 50 applications found that marketplace orders were captured by a connector that no capability owned end to end, and that three applications were assigned to two capabilities each; that sharpened the boundary between Order Capture and Order Orchestration [@stock-handbook-8-6]. A walkthrough of the "Fulfil order" value stream confirmed that every stage is enabled by at least one capability.
+**Classification found what workshops did not.** Classifying the first 50 applications found that marketplace orders were captured by a connector that no capability owned end to end, and that three applications were assigned to two capabilities each; that sharpened the boundary between Order Capture and Order Orchestration [@stock-handbook-8-6].
 
 **What the map does not say.** Low maturity is not a reason to invest by itself. Supplier Collaboration and Operational Resilience are also at level 1; the first waits for the supplier portal's future to be decided in the application portfolio, and the second is about to be made mandatory by regulation. Neither is on the online goal's path.
+
+**The weak capabilities meet in the middle of the order.** @fig-fulfil-order lays the capabilities under the stages of the "Fulfil Order" value stream; the number is today's maturity. Every stage is enabled by at least one capability [@stock-handbook-9-6]. The three at level 1 all sit in Promise and Source and in Pick and Pack. Payment at either end is mature, so improving the checkout or the payment step would not help an order that has been promised from stock the store no longer has.
+
+```diagram
+type: value-stream
+id: fig-fulfil-order
+title: "Fulfil Order, with the maturity of the capabilities that enable it"
+alt: "The Fulfil Order value stream starts with the online customer and ends with the order received as promised. Capture Order is enabled by Order Capture at 2 and Order Payment Handling at 4; Promise and Source by Order Orchestration at 1 and Stock Visibility at 1; Pick and Pack by Store Fulfilment at 1 and Stock Visibility at 1; Deliver or Hand Over by Last-Mile Fulfilment at 2; Confirm and Settle by Order Payment Handling at 4 and Customer Order Service at 3."
+trigger: Online customer
+value_item: Order received as promised
+stages:
+  - {id: capture, label: Capture Order, stakeholder: Customer, capabilities: ["Order Capture: 2", "Order Payment Handling: 4"]}
+  - {id: source, label: Promise and Source, stakeholder: E-commerce operations, capabilities: ["Order Orchestration: 1", "Stock Visibility: 1"]}
+  - {id: pick, label: Pick and Pack, stakeholder: Store associate, capabilities: ["Store Fulfilment: 1", "Stock Visibility: 1"]}
+  - {id: deliver, label: Deliver or Hand Over, stakeholder: Carrier, capabilities: ["Last-Mile Fulfilment: 2"]}
+  - {id: settle, label: Confirm and Settle, stakeholder: Customer service agent, capabilities: ["Order Payment Handling: 4", "Customer Order Service: 3"]}
+```
 
 ## Target maturity {#sec-target_maturity}
 

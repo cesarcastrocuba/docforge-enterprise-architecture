@@ -26,7 +26,7 @@ document_control:
     - version: "0.9.0"
       date: "2024-01-26"
       author: "Business architect"
-      changes: "First baseline of lead time, sourcing accuracy and cancellations from system timestamps, for the unified commerce vision"
+      changes: "First baseline of lead time, picking time, handoffs, sourcing accuracy and cancellations from system timestamps and order events, for the unified commerce vision"
     - version: "1.0.0"
       date: "2024-09-27"
       author: "Business architect"
@@ -57,7 +57,7 @@ The stream has five stages [@stock-handbook-9-6]; the capabilities of the level 
 
 # Capability Cross-Mapping {#sec-cross_map}
 
-Order Orchestration and Inventory Management each enable two stages, and Order Orchestration was at maturity 1, with sourcing embedded in the ERP [@stock-handbook-9-6]. A weakness there is felt twice by the customer.
+Inventory Management enables two stages, so a wrong stock figure is felt twice: the order goes to a store that cannot fill it, and the associate finds the shelf empty. Order Orchestration enables only Promise and Source, but that is where most of the lead time was lost. It was at maturity 1, with sourcing embedded in the ERP [@stock-handbook-9-6].
 
 <!-- capability-cross-map -->
 
@@ -74,7 +74,9 @@ The team walked the flow in two stores and the e-commerce operations centre, too
 | Orders needing manual sourcing correction | 14% | — | [@stock-handbook-9-6] |
 | Cancellations for unavailable stock | 6.5% | 2.1% | [@stock-handbook-9-6] |
 
-: Fulfil Order measures {#tbl-measures}
+: Fulfil Order measures, ship-from-store orders {#tbl-measures}
+
+The future state was measured in June 2025 on ship-from-store orders only. The figure for all online orders, which includes those sent from the distribution centres, is reported with the epic's results six months after the full rollout.
 
 Three causes accounted for most of the lead time [@stock-handbook-9-6]:
 
