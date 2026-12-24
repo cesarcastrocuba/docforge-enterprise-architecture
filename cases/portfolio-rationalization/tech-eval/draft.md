@@ -93,7 +93,7 @@ The scores rest on the inventory and on a pilot that moved three applications' d
 
 # Sensitivity Analysis {#sec-sensitivity_analysis}
 
-The managed PostgreSQL service leads under every weighting tested. Self-managed PostgreSQL is second under the base weights, because it shares the database and differs only in who runs it. Distributed SQL takes second place when portability has no weight or when availability counts for 40% or more, so it is the option to reopen if those priorities change.
+The managed PostgreSQL service leads under every weighting tested. Self-managed PostgreSQL is second under the base weights, because it shares the database and differs only in who runs it. Distributed SQL takes second place when portability has no weight or when availability counts for about a third or more, so it is the option to reopen if those priorities change.
 
 | Weighting | Managed PostgreSQL | Commercial | Self-managed | Distributed SQL |
 | :--- | ---: | ---: | ---: | ---: |

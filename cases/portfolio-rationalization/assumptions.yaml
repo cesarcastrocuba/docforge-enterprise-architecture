@@ -33,9 +33,14 @@ assumptions:
     why: "The handbook leaves products open; Azure is the examples' illustrative primary provider."
     status: proposed
   - id: principle-wording
-    value: "wording of principles EP-05 to EP-11 except EP-09, and of all rationales and implications; which original principle was merged (reuse shared services, into EP-08) and that EP-07 took its place in January 2025; which original principle was merged (reuse shared services, into EP-08) and that EP-07 took its place in January 2025; exception examples EX-014, EX-022, EX-A07, EX-A19"
+    value: "wording of principles EP-05 to EP-11 except EP-09, and of all rationales and implications; which original principle was merged (reuse shared services, into EP-08) and that EP-07 took its place in January 2025; exception examples EX-014, EX-022, EX-A07, EX-A19"
     used_in: [principles]
     why: "The handbook names four principles and the eleventh's subject; the others are written to fit the strategy and the chapters."
+    status: proposed
+  - id: third-funding-rule
+    value: "'Retire before you add' as the third funding rule, approved by the executive team on 15 October 2024 with the two rules of the handbook"
+    used_in: [case, app-portfolio, principles, deck]
+    why: "The handbook gives two rules with the plan; the third prepares the principle that replaces the merged one."
     status: proposed
   - id: road-targets
     value: "paved road quality targets: first deployment under one day, 99.9% availability, RPO 5 minutes and RTO 1 hour by default"

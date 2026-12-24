@@ -196,7 +196,7 @@ Open questions:
   checks *(handbook 13.7)*.
 - **A principle nobody used.** In the first year's 41 logged decisions one original
   principle was never cited and was merged into another *(handbook 6.2)*. "Retire
-  before you add", approved as a funding rule with the plan, took its place
+  before you add", approved in October 2024 as the plan's third funding rule, took its place
   *(assumed)*.
 - **The outcome.** Fourteen applications were decommissioned in the first year and
   application run cost fell by 9%; 131 applications remained after two years, on the

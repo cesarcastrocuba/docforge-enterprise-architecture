@@ -5,7 +5,7 @@ author: "Enterprise architecture"
 doc_type: "presentation"
 language: "en"
 template: "modern"
-date: "2024-10-22"
+date: "2024-10-15"
 topic: "Portfolio rationalization"
 variants: [full, condensed]
 ---
@@ -137,7 +137,7 @@ Source: [@port-handbook-13-7]
 
 <!-- layout: section -->
 # What keeps the savings
-Two funding rules and eleven principles
+Three funding rules and eleven principles
 
 ---
 

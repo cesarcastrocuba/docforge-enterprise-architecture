@@ -87,7 +87,7 @@ The scores behind the 21 decisions other than Invest, with the reason the portfo
 | Legacy Store Dashboard | 2 | 2 | 19 users; its figures are in Reporting Tool A | Eliminate, wave 1 |
 | File Transfer Hub | 2 | 1 | Unsupported operating system; carries files that APIs and events replace | Eliminate, wave 2 |
 | Web Shop | 4 | 2 | High value on an end-of-life platform; the storefront replacement waits for a later transition | Migrate, 2027 Q2 |
-| Store Stock System | 4 | 2 | Reports stock once a day; publishes events to the stock data product from 2025 Q1, then moves to the store edge platform | Migrate, 2026 Q4 |
+| Store Stock System | 4 | 2 | Reports stock once a day; publishes events to the stock data product in the first region since September 2024 and in every store by 2025 Q1, then moves to the store edge platform | Migrate, 2026 Q4 |
 | Merchandise Planning Suite | 4 | 2 | On-premises, version near end of support; moves to a SaaS product with the ERP's planning slice | Migrate, 2027 Q2 |
 | Data Warehouse | 3 | 2 | Appliance in the data centre, near capacity; replaced by the cloud lakehouse over two years | Migrate, 2026 Q4 |
 | Forecasting Tool | 4 | 2 | Reads a nightly ERP extract; moves to daily snapshots of the stock data product on the data platform | Migrate, 2025 Q4 |
@@ -138,7 +138,7 @@ In the target the retiring box is gone and every channel captures orders through
 
 # Recommendations {#sec-recommendations}
 
-Remove whole applications in waves, protect the invest applications, and keep the savings with two funding rules. The recommendations follow from three analyses, the waves below and the rules the executive team approved.
+Remove whole applications in waves, protect the invest applications, and keep the savings with three funding rules. The recommendations follow from three analyses, the waves below and the rules the executive team approved.
 
 ## Opportunities {#sec-opportunities}
 
@@ -150,10 +150,11 @@ Three analyses turned scores into changes [@port-handbook-11-7]:
 
 ## Funding rules {#sec-funding_rules}
 
-The executive team approved two rules with this plan [@port-handbook-11-7]:
+The executive team approved three rules on 15 October 2024. The first two come with the plan [@port-handbook-11-7]; the third closes the way back in, because an estate that only removes applications fills up again with new ones [@port-assumptions]:
 
 1. **Eliminate applications receive no new features**, only safety and compliance fixes.
 2. **Each wave's run savings are confirmed by finance** before they are reported.
+3. **Retire before you add.** A proposal for a new application names the applications it replaces, or explains why none can be.
 
 Finance's proposal of a uniform 10% cut in every application's budget was rejected: it would have degraded invest applications as much as eliminate ones, removed no application, and the cost would have returned. A single replacement programme for all order applications was rejected too, as too risky alongside the ERP replacement [@port-handbook-11-7].
 
@@ -163,6 +164,7 @@ Finance's proposal of a uniform 10% cut in every application's budget was reject
 | :--- | :--- |
 | An unregistered interface breaks when an application is switched off | Interfaces harvested from servers and file transfers before every switch-off; a listening period with the old interface logged |
 | Owners keep requesting features for eliminate applications | Funding rule 1; the portfolio forum rejects such requests by default |
+| New applications grow faster than old ones leave | Funding rule 3, checked when a business case is submitted; the number of applications is reported every quarter |
 | Savings are claimed before infrastructure is removed | A wave closes only with infrastructure removed and finance's confirmation |
 | Migrate applications become tolerate by delay | Each migrate application has a target date in the roadmap and is reviewed quarterly |
 
