@@ -246,3 +246,4 @@ These cases of other handbooks take up a related subject.
 - *Solutions architecture cases*: [Multi-region SaaS resilience](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/multi-region-saas/index.html)
 - *Security architecture cases*: [Cyber recovery vault for important business services](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cyber-recovery-vault/index.html)
 - *Detection and incident response cases*: [Restoring click and collect from the recovery vault](https://cesarcastrocuba.github.io/docforge-detection-response/site/click-and-collect-vault/index.html)
+- *Detection and incident response cases*: [Seventy-two hours of a ransomware crisis](https://cesarcastrocuba.github.io/docforge-detection-response/site/ransomware-72-hours/index.html)
