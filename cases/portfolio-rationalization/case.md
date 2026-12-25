@@ -237,3 +237,10 @@ Derived from Sections 6.2, 6.6, 11.7, 13.7, 14.4 and 21.6 of the *Enterprise Arc
 Handbook* by Franz César Castro Cuba, release v1.0.0, under CC BY-SA 4.0. Quillmere
 Retail Group, its people and every figure marked *(assumed)* are fictitious and
 listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Enterprise AI governance cases*: [From 12 known uses to 47, and a strategy on one page](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/inventory-and-strategy/index.html)
+- *Enterprise AI governance cases*: [From 31 proposals to 12 funded uses](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/portfolio-funding/index.html)

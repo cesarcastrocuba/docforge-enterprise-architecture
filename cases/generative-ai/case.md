@@ -195,3 +195,12 @@ Derived from Sections 12.3, 16.7, 22.1, 22.2, 22.3, 22.4 and 22.6 of the
 *Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked *(assumed)*
 are fictitious and listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Solutions architecture cases*: [Enterprise knowledge assistant](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/knowledge-assistant/index.html)
+- *Enterprise AI governance cases*: [The work around two assistants](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/work-around-assistants/index.html)
+- *Security architecture cases*: [Security of the customer service assistant](https://cesarcastrocuba.github.io/docforge-security-architecture/site/customer-assistant/index.html)
+- *Enterprise AI governance cases*: [From 12 known uses to 47, and a strategy on one page](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/site/inventory-and-strategy/index.html)

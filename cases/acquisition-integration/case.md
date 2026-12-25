@@ -241,3 +241,9 @@ Derived from Appendix A.4 and Sections 6.6, 10.8, 15.7, 16.6, 16.7 and 19.3 of t
 *Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
 CC BY-SA 4.0. Quillmere Retail Group, Vantmoor Stores, their people and every figure
 marked *(assumed)* are fictitious and listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Security architecture cases*: [Day-1 security for the acquired chain](https://cesarcastrocuba.github.io/docforge-security-architecture/site/acquired-chain-day-one/index.html)

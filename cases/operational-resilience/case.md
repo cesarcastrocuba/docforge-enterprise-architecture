@@ -237,3 +237,12 @@ Derived from Appendix A.5 and Sections 15.2, 15.5, 15.6, 15.7, 17.2 and 18.4 of 
 *Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked *(assumed)*
 are fictitious and listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *AI systems architecture cases*: [Every target was met](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/speed-cost-continuity/index.html)
+- *Solutions architecture cases*: [Multi-region SaaS resilience](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/multi-region-saas/index.html)
+- *Security architecture cases*: [Cyber recovery vault for important business services](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cyber-recovery-vault/index.html)
+- *Detection and incident response cases*: [Restoring click and collect from the recovery vault](https://cesarcastrocuba.github.io/docforge-detection-response/site/click-and-collect-vault/index.html)
