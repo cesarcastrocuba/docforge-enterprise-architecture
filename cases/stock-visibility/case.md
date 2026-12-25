@@ -259,3 +259,9 @@ Derived from Appendix A.2 and Sections 7.6, 8.6, 9.6, 10.8, 12.3 and 17.6 of the
 *Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked
 *(assumed)* are fictitious and listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *AI systems architecture cases*: [Our best figures were our worst weeks](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/fresh-food-forecast/index.html)

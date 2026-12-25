@@ -229,3 +229,11 @@ Derived from Sections 12.3, 13.5, 14.3, 14.6, 17.4, 18.3, 19.2 and 19.6 of the
 *Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked *(assumed)*
 are fictitious and listed in `assumptions.yaml`.
+
+## Related cases in the library
+
+These cases of other handbooks take up a related subject.
+
+- *Solutions architecture cases*: [Cloud-to-cloud migration of a claims service](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/cloud-migration/index.html)
+- *Solutions architecture cases*: [Legacy ERP integration through an integration platform](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/erp-integration/index.html)
+- *Security architecture cases*: [Security guardrails for the first cloud migration wave](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cloud-wave-guardrails/index.html)
