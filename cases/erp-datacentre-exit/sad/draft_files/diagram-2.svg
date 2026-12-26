@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940.8 470.2" width="940.8pt" height="470.2pt" role="img">
+<title>Diagram</title>
+<desc>Channels call the Orders API through the gateway (the Stock Availability API, below it, answers their stock queries). The tills publish their sales straight to the event backbone. The Orders API passes orders to order orchestration, which stores orders and their reservations in the order database and publishes order and reservation events to the event backbone. The stock service consumes stock movements and reservations from the backbone and keeps positions in the stock store; it answers the Stock Availability API. The posting adapter consumes order events, till sales and stock events and sends financial postings to the finance system.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="262.2" y="1.0" width="672.5" height="441.2" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<line x1="166.0" y1="63.0" x2="274.2" y2="63.0" stroke="#707070" stroke-width="1"/>
+<polygon points="274.2,63.0 266.2,67.0 266.2,59.0" fill="#707070"/>
+<polyline points="86.0,113.0 86.0,121.0 594.5,121.0 594.5,181.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="594.5,181.0 590.5,173.0 598.5,173.0" fill="#707070"/>
+<line x1="434.2" y1="63.0" x2="518.5" y2="63.0" stroke="#707070" stroke-width="1"/>
+<polygon points="518.5,63.0 510.5,67.0 510.5,59.0" fill="#707070"/>
+<line x1="678.5" y1="63.0" x2="762.8" y2="63.0" stroke="#707070" stroke-width="1"/>
+<polygon points="762.8,63.0 754.8,67.0 754.8,59.0" fill="#707070"/>
+<line x1="602.5" y1="113.0" x2="602.5" y2="181.0" stroke="#707070" stroke-width="1"/>
+<polygon points="602.5,181.0 598.5,173.0 606.5,173.0" fill="#707070"/>
+<line x1="434.2" y1="363.0" x2="518.5" y2="363.0" stroke="#707070" stroke-width="1"/>
+<polygon points="518.5,363.0 510.5,367.0 510.5,359.0" fill="#707070"/>
+<line x1="598.5" y1="281.0" x2="598.5" y2="313.0" stroke="#707070" stroke-width="1"/>
+<polygon points="598.5,313.0 594.5,305.0 602.5,305.0" fill="#707070"/>
+<line x1="678.5" y1="363.0" x2="762.8" y2="363.0" stroke="#707070" stroke-width="1"/>
+<polygon points="762.8,363.0 754.8,367.0 754.8,359.0" fill="#707070"/>
+<line x1="518.5" y1="231.0" x2="434.2" y2="231.0" stroke="#707070" stroke-width="1"/>
+<polygon points="434.2,231.0 442.2,227.0 442.2,235.0" fill="#707070"/>
+<line x1="274.2" y1="231.0" x2="166.0" y2="231.0" stroke="#707070" stroke-width="1"/>
+<polygon points="166.0,231.0 174.0,227.0 174.0,235.0" fill="#707070"/>
+<rect x="6.0" y="13.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="86.0" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Sales channels</text>
+<text x="86.0" y="67.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="86.0" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Storefront, app, stores</text>
+<rect x="274.2" y="13.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="354.2" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Orders API</text>
+<text x="354.2" y="67.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: REST]</text>
+<text x="354.2" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Accepts orders</text>
+<rect x="518.5" y="13.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="598.5" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order orchestration</text>
+<text x="598.5" y="67.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Service]</text>
+<text x="598.5" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Sources and routes orders</text>
+<path d="M 762.8,25.0 L 762.8,101.0 A 80.0,12.0 0 0 0 922.8,101.0 L 922.8,25.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="842.8" cy="25.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="842.8" y="55.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Order database</text>
+<text x="842.8" y="67.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: PostgreSQL]</text>
+<text x="842.8" y="78.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Orders, reservations, outbox</text>
+<rect x="274.2" y="313.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="354.2" y="355.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Stock Availability API</text>
+<text x="354.2" y="367.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: REST]</text>
+<text x="354.2" y="378.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Answers stock queries</text>
+<rect x="518.5" y="181.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<line x1="664.5" y1="226.0" x2="672.5" y2="226.0" stroke="#FFFFFF" stroke-width="1"/>
+<line x1="664.5" y1="231.0" x2="672.5" y2="231.0" stroke="#FFFFFF" stroke-width="1"/>
+<line x1="664.5" y1="236.0" x2="672.5" y2="236.0" stroke="#FFFFFF" stroke-width="1"/>
+<text x="598.5" y="223.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Event backbone</text>
+<text x="598.5" y="235.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Queue: Partitioned log]</text>
+<text x="598.5" y="246.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Order and stock events</text>
+<rect x="274.2" y="181.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="354.2" y="223.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Posting adapter</text>
+<text x="354.2" y="235.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Service]</text>
+<text x="354.2" y="246.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Finance postings</text>
+<rect x="518.5" y="313.0" width="160.0" height="100.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="598.5" y="355.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Stock service</text>
+<text x="598.5" y="367.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Service]</text>
+<text x="598.5" y="378.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">One view of stock</text>
+<path d="M 762.8,325.0 L 762.8,401.0 A 80.0,12.0 0 0 0 922.8,401.0 L 922.8,325.0 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="842.8" cy="325.0" rx="80.0" ry="12.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="842.8" y="355.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Stock store</text>
+<text x="842.8" y="367.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: PostgreSQL, cache]</text>
+<text x="842.8" y="378.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Positions</text>
+<rect x="6.0" y="181.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="86.0" y="223.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Finance system</text>
+<text x="86.0" y="235.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="86.0" y="246.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">ERP, then SaaS ERP</text>
+<rect x="205.1" y="57.0" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="220.1" y="66.5" font-size="8.0" text-anchor="middle" fill="#222222">HTTPS</text>
+<rect x="323.1" y="115.0" width="34.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="340.2" y="124.5" font-size="8.0" text-anchor="middle" fill="#222222">Events</text>
+<rect x="463.6" y="57.0" width="25.6" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="476.4" y="66.5" font-size="8.0" text-anchor="middle" fill="#222222">gRPC</text>
+<rect x="710.0" y="57.0" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="720.6" y="66.5" font-size="8.0" text-anchor="middle" fill="#222222">SQL</text>
+<rect x="610.5" y="141.0" width="34.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="627.7" y="150.5" font-size="8.0" text-anchor="middle" fill="#222222">Events</text>
+<rect x="463.6" y="357.0" width="25.6" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="476.4" y="366.5" font-size="8.0" text-anchor="middle" fill="#222222">gRPC</text>
+<rect x="581.3" y="287.0" width="34.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="598.5" y="296.5" font-size="8.0" text-anchor="middle" fill="#222222">Events</text>
+<rect x="710.0" y="357.0" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="720.6" y="366.5" font-size="8.0" text-anchor="middle" fill="#222222">SQL</text>
+<rect x="459.2" y="225.0" width="34.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="476.4" y="234.5" font-size="8.0" text-anchor="middle" fill="#222222">Events</text>
+<rect x="183.1" y="225.0" width="74.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="220.1" y="234.5" font-size="8.0" text-anchor="middle" fill="#222222">Batch, then API</text>
+<rect x="266.2" y="424.0" width="122.8" height="13.2" fill="#FFFFFF"/>
+<text x="268.2" y="436.2" font-size="9.0" text-anchor="start" fill="#444444">Order and stock platform</text>
+<g class="diagram-legend">
+<rect x="20.0" y="450.2" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="51.0" y="460.2" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<rect x="172.6" y="450.2" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="203.6" y="460.2" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 259.2,453.8 L 259.2,460.8 A 13.0,3.5 0 0 0 285.2,460.8 L 285.2,453.8 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="272.2" cy="453.8" rx="13.0" ry="3.5" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="290.2" y="460.2" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="341.4" y="450.2" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<line x1="353.4" y1="452.2" x2="361.4" y2="452.2" stroke="#FFFFFF" stroke-width="1"/>
+<line x1="353.4" y1="457.2" x2="361.4" y2="457.2" stroke="#FFFFFF" stroke-width="1"/>
+<line x1="353.4" y1="462.2" x2="361.4" y2="462.2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="372.4" y="460.2" font-size="8.0" text-anchor="start" fill="#444444">Queue</text>
+<rect x="410.4" y="451.2" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1" stroke-dasharray="5 3"/>
+<text x="441.4" y="460.2" font-size="8.0" text-anchor="start" fill="#444444">Boundary</text>
+<line x1="492.6" y1="457.2" x2="518.6" y2="457.2" stroke="#707070" stroke-width="1"/>
+<polygon points="518.6,457.2 510.6,461.2 510.6,453.2" fill="#707070"/>
+<text x="523.6" y="460.2" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

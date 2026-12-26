@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660.0 612.0" width="660.0pt" height="612.0pt" role="img">
+<title>Diagram</title>
+<desc>Customers order through the channels, which capture orders into unified commerce. Unified commerce promises from the stock data product, routes picking to the warehouse system and to stores, posts financial results to the ERP; the ERP sends distribution-centre (DC) stock by change data capture (CDC) and books carriers. Marketplaces send orders and read stock through the API products.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<line x1="160.9" y1="120.0" x2="250.0" y2="172.7" stroke="#707070" stroke-width="1"/>
+<polygon points="250.0,172.7 241.1,172.1 245.1,165.2" fill="#707070"/>
+<line x1="100.0" y1="470.0" x2="100.0" y2="420.0" stroke="#707070" stroke-width="1"/>
+<polygon points="100.0,420.0 104.0,428.0 96.0,428.0" fill="#707070"/>
+<line x1="180.0" y1="329.8" x2="271.6" y2="270.0" stroke="#707070" stroke-width="1"/>
+<polygon points="271.6,270.0 267.1,277.7 262.8,271.0" fill="#707070"/>
+<line x1="330.0" y1="270.0" x2="330.0" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,320.0 326.0,312.0 334.0,312.0" fill="#707070"/>
+<line x1="250.0" y1="260.2" x2="158.4" y2="320.0" stroke="#707070" stroke-width="1"/>
+<polygon points="158.4,320.0 162.9,312.3 167.2,319.0" fill="#707070"/>
+<line x1="501.6" y1="320.0" x2="410.0" y2="260.2" stroke="#707070" stroke-width="1"/>
+<polygon points="410.0,260.2 418.9,261.3 414.5,268.0" fill="#707070"/>
+<line x1="388.4" y1="270.0" x2="480.0" y2="329.8" stroke="#707070" stroke-width="1"/>
+<polygon points="480.0,329.8 471.1,328.7 475.5,322.0" fill="#707070"/>
+<line x1="330.0" y1="120.0" x2="330.0" y2="170.0" stroke="#707070" stroke-width="1"/>
+<polygon points="330.0,170.0 326.0,162.0 334.0,162.0" fill="#707070"/>
+<line x1="406.7" y1="170.0" x2="483.3" y2="120.0" stroke="#707070" stroke-width="1"/>
+<polygon points="483.3,120.0 478.8,127.7 474.4,121.0" fill="#707070"/>
+<rect x="20.0" y="48.0" width="160.0" height="72.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="71.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Customer</text>
+<text x="100.0" y="83.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="100.0" y="94.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Orders in store, online, by</text>
+<text x="100.0" y="105.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">phone or on a marketplace</text>
+<rect x="20.0" y="498.0" width="160.0" height="72.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="100.0" y="521.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store staff</text>
+<text x="100.0" y="533.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="100.0" y="544.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Pick, pack and hand over</text>
+<text x="100.0" y="555.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">orders</text>
+<rect x="250.0" y="170.0" width="160.0" height="100.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="201.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Unified commerce</text>
+<text x="330.0" y="213.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="330.0" y="224.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Order capture APIs, order</text>
+<text x="330.0" y="235.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">orchestration, stock data</text>
+<text x="330.0" y="247.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">product</text>
+<rect x="20.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="100.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store systems</text>
+<text x="100.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="100.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Point of sale and store stock</text>
+<rect x="250.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="330.0" y="362.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Warehouse management</text>
+<text x="330.0" y="374.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="330.0" y="385.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Three distribution centres</text>
+<rect x="480.0" y="320.0" width="160.0" height="100.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="560.0" y="357.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">ERP</text>
+<text x="560.0" y="369.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="560.0" y="380.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Finance, purchasing, stock</text>
+<text x="560.0" y="391.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">ledger until replaced</text>
+<rect x="250.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="330.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Marketplaces</text>
+<text x="330.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="330.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Third-party sales channels</text>
+<rect x="480.0" y="20.0" width="160.0" height="100.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="560.0" y="62.9" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Last-mile carriers</text>
+<text x="560.0" y="74.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="560.0" y="85.9" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Deliver parcels</text>
+<circle cx="100.0" cy="34.0" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="100.0" cy="484.0" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<rect x="174.8" y="136.3" width="61.2" height="20.0" fill="#FFFFFF"/>
+<text x="205.4" y="145.3" font-size="8.0" text-anchor="middle" fill="#444444">Places orders</text>
+<text x="205.4" y="153.7" font-size="6.4" text-anchor="middle" fill="#444444">[All channels]</text>
+<rect x="54.0" y="435.0" width="92.0" height="20.0" fill="#FFFFFF"/>
+<text x="100.0" y="444.0" font-size="8.0" text-anchor="middle" fill="#444444">Picks and hands over</text>
+<text x="100.0" y="452.4" font-size="6.4" text-anchor="middle" fill="#444444">[Handheld]</text>
+<rect x="203.4" y="299.1" width="56.8" height="20.0" fill="#FFFFFF"/>
+<text x="231.8" y="308.1" font-size="8.0" text-anchor="middle" fill="#444444">Stock events</text>
+<text x="231.8" y="316.5" font-size="6.4" text-anchor="middle" fill="#444444">[Events]</text>
+<rect x="312.6" y="285.0" width="34.8" height="20.0" fill="#FFFFFF"/>
+<text x="330.0" y="294.0" font-size="8.0" text-anchor="middle" fill="#444444">Picking</text>
+<text x="330.0" y="302.4" font-size="6.4" text-anchor="middle" fill="#444444">[API]</text>
+<rect x="167.6" y="270.9" width="61.2" height="20.0" fill="#FFFFFF"/>
+<text x="198.2" y="279.9" font-size="8.0" text-anchor="middle" fill="#444444">Store picking</text>
+<text x="198.2" y="288.3" font-size="6.4" text-anchor="middle" fill="#444444">[API]</text>
+<rect x="442.2" y="270.9" width="39.2" height="20.0" fill="#FFFFFF"/>
+<text x="461.8" y="279.9" font-size="8.0" text-anchor="middle" fill="#444444">DC stock</text>
+<text x="461.8" y="288.3" font-size="6.4" text-anchor="middle" fill="#444444">[CDC]</text>
+<rect x="408.6" y="299.1" width="39.2" height="20.0" fill="#FFFFFF"/>
+<text x="428.2" y="308.1" font-size="8.0" text-anchor="middle" fill="#444444">Postings</text>
+<text x="428.2" y="316.5" font-size="6.4" text-anchor="middle" fill="#444444">[API]</text>
+<rect x="286.2" y="135.0" width="87.6" height="20.0" fill="#FFFFFF"/>
+<text x="330.0" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Orders, stock reads</text>
+<text x="330.0" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[APIs]</text>
+<rect x="416.6" y="135.0" width="56.8" height="20.0" fill="#FFFFFF"/>
+<text x="445.0" y="144.0" font-size="8.0" text-anchor="middle" fill="#444444">Shipments</text>
+<text x="445.0" y="152.4" font-size="6.4" text-anchor="middle" fill="#444444">[Shipments API]</text>
+<g class="diagram-legend">
+<rect x="20.0" y="584.0" width="26.0" height="8.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="33.0" cy="580.5" r="2.5" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="51.0" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="93.4" y="578.0" width="26.0" height="14.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="124.4" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Software System</text>
+<rect x="206.4" y="578.0" width="26.0" height="14.0" rx="6" ry="6" fill="#999999" stroke="#999999" stroke-width="1"/>
+<text x="237.4" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">External Software System</text>
+<line x1="359.0" y1="585.0" x2="385.0" y2="585.0" stroke="#707070" stroke-width="1"/>
+<polygon points="385.0,585.0 377.0,589.0 377.0,581.0" fill="#707070"/>
+<text x="390.0" y="588.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

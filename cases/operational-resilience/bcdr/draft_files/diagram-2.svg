@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 917.6 482.1" width="917.6pt" height="482.1pt" role="img">
+<title>Diagram</title>
+<desc>Store tills send sales to store servers, which authenticate against store accounts in the production identity directory and are backed up by the backup service in the data centre. Backup administrators sign in through a backup admin group in the same production directory, and the backup service writes copies to backup disks that can be deleted.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="378.0" width="287.2" height="84.1" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="330.5" y="127.1" width="462.1" height="201.2" fill="none" stroke="#444444" stroke-width="1"/>
+<rect x="338.9" y="145.4" width="120.8" height="174.5" fill="none" stroke="#444444" stroke-width="1"/>
+<line x1="118.4" y1="425.0" x2="180.8" y2="425.0" stroke="#707070" stroke-width="1"/>
+<polygon points="180.8,425.0 172.8,429.0 172.8,421.0" fill="#707070"/>
+<polyline points="266.5,396.2 266.5,336.3 365.6,336.3 365.6,311.5" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="365.6,311.5 369.6,319.5 361.6,319.5" fill="#707070"/>
+<line x1="118.4" y1="209.7" x2="347.3" y2="209.7" stroke="#707070" stroke-width="1"/>
+<polygon points="347.3,209.7 339.3,213.7 339.3,205.7" fill="#707070"/>
+<line x1="451.3" y1="199.2" x2="513.7" y2="199.2" stroke="#707070" stroke-width="1"/>
+<polygon points="513.7,199.2 505.7,203.2 505.7,195.2" fill="#707070"/>
+<polyline points="275.2,396.2 275.2,349.6 523.3,349.6 523.3,228.0" fill="none" stroke="#707070" stroke-width="1"/>
+<polygon points="523.3,228.0 527.3,236.0 519.3,236.0" fill="#707070"/>
+<line x1="617.7" y1="199.2" x2="680.2" y2="199.2" stroke="#707070" stroke-width="1"/>
+<polygon points="680.2,199.2 672.2,203.2 672.2,195.2" fill="#707070"/>
+<rect x="14.4" y="184.5" width="104.0" height="57.5" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="66.4" y="200.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Backup admins</text>
+<text x="66.4" y="212.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Person]</text>
+<text x="66.4" y="223.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Infrastructure</text>
+<text x="66.4" y="234.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">team</text>
+<rect x="14.4" y="396.2" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="66.4" y="412.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Tills</text>
+<text x="66.4" y="424.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container:</text>
+<text x="66.4" y="435.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Point-of-sale]</text>
+<text x="66.4" y="446.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Sell offline</text>
+<rect x="180.8" y="396.2" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="232.8" y="412.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store servers</text>
+<text x="232.8" y="424.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container:</text>
+<text x="232.8" y="435.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Virtual machines]</text>
+<text x="232.8" y="446.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Stock and staff</text>
+<rect x="347.3" y="254.0" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="399.3" y="270.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Store accounts</text>
+<text x="399.3" y="281.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container:</text>
+<text x="399.3" y="293.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Directory]</text>
+<text x="399.3" y="304.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Staff and services</text>
+<rect x="347.3" y="163.6" width="104.0" height="71.2" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="399.3" y="179.6" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Backup admin</text>
+<text x="399.3" y="193.4" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">group</text>
+<text x="399.3" y="205.1" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container:</text>
+<text x="399.3" y="216.4" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Directory]</text>
+<text x="399.3" y="227.6" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Same directory</text>
+<rect x="513.7" y="170.5" width="104.0" height="57.5" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="565.7" y="186.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Backup service</text>
+<text x="565.7" y="198.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Container: Backup</text>
+<text x="565.7" y="209.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">software]</text>
+<text x="565.7" y="220.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Schedules copies</text>
+<path d="M 680.2,170.5 L 680.2,228.0 A 52.0,4.0 0 0 0 784.2,228.0 L 784.2,170.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="732.2" cy="170.5" rx="52.0" ry="4.0" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="732.2" y="190.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Backup disks</text>
+<text x="732.2" y="202.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Database: Disk</text>
+<text x="732.2" y="213.5" font-size="9.0" text-anchor="middle" fill="#FFFFFF">target]</text>
+<text x="732.2" y="224.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Deletable copies</text>
+<rect x="14.4" y="6.0" width="104.0" height="57.5" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="66.4" y="22.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#FFFFFF">Primary cloud</text>
+<text x="66.4" y="33.8" font-size="9.0" text-anchor="middle" fill="#FFFFFF">[Software System]</text>
+<text x="66.4" y="45.0" font-size="9.0" text-anchor="middle" fill="#FFFFFF">Azure, no recovery</text>
+<text x="66.4" y="56.2" font-size="9.0" text-anchor="middle" fill="#FFFFFF">role yet</text>
+<circle cx="66.4" cy="170.5" r="14.0" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<rect x="121.8" y="419.0" width="47.6" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="145.6" y="428.5" font-size="8.0" text-anchor="middle" fill="#222222">Store LAN</text>
+<rect x="294.5" y="330.3" width="43.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="316.1" y="339.8" font-size="8.0" text-anchor="middle" fill="#222222">Kerberos</text>
+<rect x="193.6" y="203.7" width="78.4" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="232.8" y="213.2" font-size="8.0" text-anchor="middle" fill="#222222">Password and MFA</text>
+<rect x="463.1" y="193.2" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="482.5" y="202.8" font-size="8.0" text-anchor="middle" fill="#222222">Console</text>
+<rect x="384.3" y="343.6" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="399.3" y="353.1" font-size="8.0" text-anchor="middle" fill="#222222">Agent</text>
+<rect x="633.9" y="193.2" width="30.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="648.9" y="202.8" font-size="8.0" text-anchor="middle" fill="#222222">Block</text>
+<rect x="10.0" y="383.0" width="33.7" height="13.2" fill="#FFFFFF"/>
+<text x="12.0" y="393.0" font-size="9.0" text-anchor="start" fill="#444444">Stores</text>
+<rect x="334.5" y="132.1" width="58.4" height="13.2" fill="#FFFFFF"/>
+<text x="336.5" y="142.1" font-size="9.0" text-anchor="start" fill="#444444">Data centre</text>
+<rect x="342.9" y="150.4" width="98.1" height="13.2" fill="#FFFFFF"/>
+<text x="344.9" y="160.4" font-size="9.0" text-anchor="start" fill="#444444">Production identity</text>
+<g class="diagram-legend">
+<rect x="800.6" y="12.0" width="26.0" height="8.0" rx="6" ry="6" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<circle cx="813.6" cy="8.5" r="2.5" fill="#08427B" stroke="#08427B" stroke-width="1"/>
+<text x="831.6" y="16.0" font-size="8.0" text-anchor="start" fill="#444444">Person</text>
+<rect x="800.6" y="26.0" width="26.0" height="14.0" rx="6" ry="6" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="831.6" y="36.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 800.6,49.5 L 800.6,56.5 A 13.0,3.5 0 0 0 826.6,56.5 L 826.6,49.5 Z" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<ellipse cx="813.6" cy="49.5" rx="13.0" ry="3.5" fill="#438DD5" stroke="#438DD5" stroke-width="1"/>
+<text x="831.6" y="56.0" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="800.6" y="66.0" width="26.0" height="14.0" rx="6" ry="6" fill="#1168BD" stroke="#1168BD" stroke-width="1"/>
+<text x="831.6" y="76.0" font-size="8.0" text-anchor="start" fill="#444444">Software System</text>
+<rect x="800.6" y="87.0" width="26.0" height="12.0" fill="none" stroke="#444444" stroke-width="1"/>
+<text x="831.6" y="96.0" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="800.6" y1="113.0" x2="826.6" y2="113.0" stroke="#707070" stroke-width="1"/>
+<polygon points="826.6,113.0 818.6,117.0 818.6,109.0" fill="#707070"/>
+<text x="831.6" y="116.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625.6 332.8" width="625.6pt" height="332.8pt" role="img">
+<title>Diagram</title>
+<desc>In the primary data centre, the order management system writes orders to the legacy ERP over a database link and reads available stock from the stock data product in the primary cloud. The stock interfaces read the stock ledger with direct SQL and pass the distribution centres' movements to the stock data product, and three services read and write the ERP with direct SQL. An in-house messaging tool polls the order management system for click-and-collect order status. A duplicate store reporting tool sits beside them.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="6.0" y="6.0" width="311.3" height="306.8" fill="none" stroke="#424242" stroke-width="1.25"/>
+<rect x="372.6" y="6.0" width="128.0" height="101.5" fill="none" stroke="#424242" stroke-width="1.25"/>
+<polyline points="201.3,63.9 130.0,63.9 130.0,176.4 122.0,176.4" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="122.0,176.4 130.0,172.4 130.0,180.4" fill="#424242"/>
+<line x1="305.3" y1="59.9" x2="384.6" y2="59.9" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="384.6,59.9 376.6,63.9 376.6,55.9" fill="#424242"/>
+<line x1="201.3" y1="176.4" x2="122.0" y2="176.4" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="122.0,176.4 130.0,172.4 130.0,180.4" fill="#424242"/>
+<polyline points="305.3,176.4 436.6,176.4 436.6,95.5" fill="none" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="436.6,95.5 440.6,103.5 432.6,103.5" fill="#424242"/>
+<line x1="70.0" y1="232.0" x2="70.0" y2="204.4" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="70.0,204.4 74.0,212.4 66.0,212.4" fill="#424242"/>
+<line x1="122.0" y1="55.9" x2="201.3" y2="55.9" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="201.3,55.9 193.3,59.9 193.3,51.9" fill="#424242"/>
+<rect x="201.3" y="24.2" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="253.3" y="40.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Order</text>
+<text x="253.3" y="54.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">management</text>
+<text x="253.3" y="65.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="253.3" y="77.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Virtual machines]</text>
+<text x="253.3" y="88.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Single site</text>
+<rect x="201.3" y="140.8" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="253.3" y="156.8" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Stock</text>
+<text x="253.3" y="170.5" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">interfaces</text>
+<text x="253.3" y="182.2" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container: ERP</text>
+<text x="253.3" y="193.5" font-size="9.0" text-anchor="middle" fill="#1565C0">interfaces]</text>
+<text x="253.3" y="204.8" font-size="9.0" text-anchor="middle" fill="#1565C0">Stock ledger</text>
+<rect x="18.0" y="232.0" width="104.0" height="68.8" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="70.0" y="248.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Three services</text>
+<text x="70.0" y="259.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="70.0" y="271.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Virtual machines]</text>
+<text x="70.0" y="282.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Replenishment,</text>
+<text x="70.0" y="293.5" font-size="9.0" text-anchor="middle" fill="#1565C0">payments, refunds</text>
+<rect x="18.0" y="24.2" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="70.0" y="40.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Collection</text>
+<text x="70.0" y="54.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">messages</text>
+<text x="70.0" y="65.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="70.0" y="77.0" font-size="9.0" text-anchor="middle" fill="#1565C0">In-house]</text>
+<text x="70.0" y="88.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Click and collect</text>
+<rect x="201.3" y="232.0" width="104.0" height="68.8" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="253.3" y="248.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Store reporting</text>
+<text x="253.3" y="259.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="253.3" y="271.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Duplicate tool]</text>
+<text x="253.3" y="282.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Overlaps</text>
+<text x="253.3" y="293.5" font-size="9.0" text-anchor="middle" fill="#1565C0">dashboards</text>
+<path d="M 18.0,152.4 L 18.0,200.4 A 52.0,4.0 0 0 0 122.0,200.4 L 122.0,152.4 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<ellipse cx="70.0" cy="152.4" rx="52.0" ry="4.0" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="70.0" y="173.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Legacy ERP</text>
+<text x="70.0" y="185.0" font-size="9.0" text-anchor="middle" fill="#1565C0">[Database: Stays]</text>
+<text x="70.0" y="196.2" font-size="9.0" text-anchor="middle" fill="#1565C0">Until switch-off</text>
+<rect x="384.6" y="24.2" width="104.0" height="71.2" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="2"/>
+<text x="436.6" y="40.2" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">Stock data</text>
+<text x="436.6" y="54.0" font-size="11.0" font-weight="bold" text-anchor="middle" fill="#1565C0">product</text>
+<text x="436.6" y="65.8" font-size="9.0" text-anchor="middle" fill="#1565C0">[Container:</text>
+<text x="436.6" y="77.0" font-size="9.0" text-anchor="middle" fill="#1565C0">Kubernetes]</text>
+<text x="436.6" y="88.2" font-size="9.0" text-anchor="middle" fill="#1565C0">One view of stock</text>
+<rect x="97.4" y="114.1" width="65.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="130.0" y="123.6" font-size="8.0" text-anchor="middle" fill="#222222">Database link</text>
+<rect x="334.4" y="53.9" width="21.2" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="345.0" y="63.4" font-size="8.0" text-anchor="middle" fill="#222222">API</text>
+<rect x="135.7" y="170.4" width="52.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="161.7" y="179.9" font-size="8.0" text-anchor="middle" fill="#222222">Direct SQL</text>
+<rect x="336.2" y="170.4" width="69.6" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="371.0" y="179.9" font-size="8.0" text-anchor="middle" fill="#222222">Change capture</text>
+<rect x="44.0" y="216.2" width="52.0" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="70.0" y="225.7" font-size="8.0" text-anchor="middle" fill="#222222">Direct SQL</text>
+<rect x="142.2" y="49.9" width="38.8" height="12.0" rx="6" ry="6" fill="#FFFFFF" stroke="#8A8886" stroke-width="1"/>
+<text x="161.7" y="59.4" font-size="8.0" text-anchor="middle" fill="#222222">Polling</text>
+<rect x="10.0" y="11.0" width="98.1" height="13.2" fill="#FFFFFF"/>
+<text x="12.0" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Primary data centre</text>
+<rect x="376.6" y="11.0" width="68.4" height="13.2" fill="#FFFFFF"/>
+<text x="378.6" y="21.0" font-size="9.0" text-anchor="start" fill="#424242">Primary cloud</text>
+<g class="diagram-legend">
+<rect x="508.6" y="6.0" width="26.0" height="14.0" rx="6" ry="6" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="539.6" y="16.0" font-size="8.0" text-anchor="start" fill="#444444">Container</text>
+<path d="M 508.6,29.5 L 508.6,36.5 A 13.0,3.5 0 0 0 534.6,36.5 L 534.6,29.5 Z" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<ellipse cx="521.6" cy="29.5" rx="13.0" ry="3.5" fill="#FFFFFF" stroke="#1565C0" stroke-width="1"/>
+<text x="539.6" y="36.0" font-size="8.0" text-anchor="start" fill="#444444">Database</text>
+<rect x="508.6" y="47.0" width="26.0" height="12.0" fill="none" stroke="#424242" stroke-width="1.25"/>
+<text x="539.6" y="56.0" font-size="8.0" text-anchor="start" fill="#444444">Deployment node</text>
+<line x1="508.6" y1="73.0" x2="534.6" y2="73.0" stroke="#424242" stroke-width="1" stroke-dasharray="4 3"/>
+<polygon points="534.6,73.0 526.6,77.0 526.6,69.0" fill="#424242"/>
+<text x="539.6" y="76.0" font-size="8.0" text-anchor="start" fill="#444444">Relationship</text>
+</g>
+</g>
+</svg>
