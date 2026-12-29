@@ -38,14 +38,14 @@ document_control:
     - version: "1.3.0"
       date: "2026-01-30"
       author: "Head of infrastructure"
-      changes: "Every dependency compared with the services that use it, for recovery time and recovery point: click and collect also depends on store systems (its result changed from pass to partial); the legacy ERP added as a shared dependency; recovery point of store replenishment relaxed from 1 to 24 hours"
+      changes: "Every dependency compared with the services that use it, for recovery time and recovery point: click and collect also depends on store systems, and online ordering on the legacy ERP (both results changed from pass to partial); the legacy ERP added as a shared dependency; NIS2 incident notification added; recovery point of store replenishment relaxed from 1 to 24 hours"
 ---
 
 # Scope and Context {#sec-scope_and_context}
 
 This plan covers the six important business services of Quillmere Retail Group, including the acquired Vantmoor stores: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [@res-handbook-15-7]. It covers the shared technology they depend on (order services, payment authorization, store systems and the legacy ERP) and the recovery path that restores them after a destructive attack.
 
-The operational resilience regulation requires the retailer to identify important business services, set impact tolerances, map dependencies, test against severe but plausible scenarios and remediate vulnerabilities [@res-handbook-15-7]. The regulation applies from 1 January 2026 [@res-assumptions]. It is modelled on the rules for financial firms, such as the FCA's PS21/3, which uses the same steps [@res-fca-ps21-3].
+Quillmere is an important entity under NIS2, as the provider of an online marketplace, and Article 21 asks it for business continuity and disaster recovery [@res-nis2]. The national measures apply from 1 January 2026 [@res-assumptions]. For those duties the board set an impact tolerance per important business service; a tolerance is the board's own choice, not a legal term. The method identifies important business services, sets impact tolerances, maps dependencies, tests against severe but plausible scenarios and remediates vulnerabilities [@res-handbook-15-7]. The board borrowed it from the rules for financial firms, such as the FCA's PS21/3, which uses the same steps [@res-fca-ps21-3].
 
 The plan is written for three readers: the chief risk officer, who presents the self-assessment to the board; the head of infrastructure, who runs the tests; and the business owners, who own the workarounds when technology fails. It replaces the per-application disaster recovery plans as the reference for the six services; those plans remain for the applications themselves.
 
@@ -67,7 +67,7 @@ The tolerances other than online ordering and store sales, and all recovery obje
 | :--- | :--- | :--- |
 | Supplier payment | Approved invoices and the payment run | Within tolerance: the run is repeated on the standby copy |
 | Store replenishment | Purchase orders and distribution centre stock | Within tolerance: one nightly calculation starts late |
-| Online ordering | Stock changes of the three distribution centres, which the stock interface captures from the ERP's stock ledger | **Outside tolerance.** The figures count as stale after 5 minutes and are no longer promised, so only store stock is sold until the standby copy runs. New orders wait in a queue and are not lost |
+| Online ordering | Stock changes of the four distribution centres, which the stock interface captures from the ERP's stock ledger | **Outside tolerance.** The figures count as stale after 5 minutes and are no longer promised, so only store stock is sold until the standby copy runs. New orders wait in a queue and are not lost |
 
 : What still depends on the legacy ERP [@res-assumptions] {#tbl-erp-dependency}
 
@@ -130,7 +130,7 @@ Nine vulnerabilities were found and placed on the roadmap [@res-handbook-15-7]; 
 Resilience tiers follow each service's tolerance; a multi-region redesign of all 23 applications was rejected as disproportionate [@res-handbook-15-7].
 
 - **Online ordering and click and collect: warm standby.** After the first data centre exit wave, the order services run on the primary cloud with a scaled-down standby in a second region, promoted on failover. Click and collect also needs the store systems at hand-over, as described above.
-- **Store sales and payment: every store is its own site.** Tills sell offline for a full trading day, proven for 12 hours in 20 stores on 8 October 2025, and forward sales when the network returns; payment is authorized by either of two providers.
+- **Store sales and payment: every store is its own site.** Tills sell offline for 2 hours within offline card limits, the store offline design, proven for 2 hours in 20 stores on 8 October 2025. They forward sales when the network returns, and either of two providers authorizes payment. During a longer restore of store servers, the tills reach payment authorization through the payment terminals' own network segment, which store isolation leaves connected [@res-assumptions].
 - **Customer refunds: backup and restore, with a manual workaround.** Refunds queue in the order services and are paid when payment authorization returns; the call centre can issue a refund voucher.
 - **Store replenishment and store systems: backup and restore.** Store servers are restored from the immutable vault; until then stores order by a manual list, which is the vulnerability still open.
 - **Supplier payment: backup and restore.** A day's delay is within tolerance; payment files are re-run from the ERP or its standby copy.
@@ -170,7 +170,7 @@ view: {level: 3}
 
 **Declaration.** The crisis lead declares a disruption of an important business service when the service is outside its normal operation and its owner cannot name a recovery time inside its tolerance. The declaration starts the clock that the test records measure.
 
-**Store systems after ransomware.** @fig-restore shows the restore: the recovery domain is used because the production directory is presumed compromised. Stores sell offline throughout.
+**Store systems after ransomware.** @fig-restore shows the restore: the recovery domain is used because the production directory is presumed compromised. Tills sell offline for the first 2 hours, then through the payment segment until the store servers return.
 
 ```diagram
 type: sequence
@@ -235,9 +235,9 @@ The measured times are illustrative [@res-assumptions]. The test has two limits:
 | :--- | :--- |
 | Crisis lead (chief operating officer) | Declares the disruption; decides on customer communication |
 | Incident commander (head of infrastructure) | Runs the technical recovery and records the measured times |
-| Chief information security officer | Leads the response when the scenario is an attack; decides when production identity is trusted again |
+| Chief information security officer | Leads the response when the scenario is an attack; decides when production identity is trusted again; sends the NIS2 notifications |
 | Service owners | Run the manual workarounds: offline sales, refund vouchers, manual replenishment lists |
-| Chief risk officer | Tells the regulator and the board; keeps the evidence |
+| Chief risk officer | Tells the board; keeps the evidence for the self-assessment |
 
 : Roles during a disruption {#tbl-roles}
 
@@ -246,7 +246,7 @@ The measured times are illustrative [@res-assumptions]. The test has two limits:
 | Within 30 min | Store operations to all stores | Switch to offline sales; what to tell customers |
 | At declaration | Crisis lead to executives | Services affected, expected recovery against tolerance |
 | Within 30 min of declaration, then every hour | Customer service, website, app and store notices | What customers can and cannot do, and when the next update comes |
-| As the regulation requires | Chief risk officer to the regulator | Major incident notification |
+| Within 24 hours of awareness; 72 hours; one month after the notification | Chief information security officer to the national CSIRT or competent authority | For a significant incident: NIS2 early warning, incident notification and final report (Directive (EU) 2022/2555, Article 23) [@res-nis2] |
 | Within 10 working days | Head of infrastructure | Incident report with measured times against tolerance |
 
 : Communication timeline {#tbl-communication}
@@ -271,9 +271,9 @@ Tabletop exercises covered all twelve scenarios; technical tests covered failove
 
 <!-- bcdr-tests -->
 
-A result covers the scenario that was tested. Online ordering passed for the loss of a cloud region; losing the ERP has been tested only for the ERP itself and for supplier payment, and the switch to the warehouse feed is tested in May 2026.
+A result covers the scenario that was tested. A service is marked partial when a dependency or workaround it needs in a severe scenario was not tested, or fell short in the test.
 
-Two services are marked partial. Click and collect passed the failover of its order services, but its hand-over without store systems has not been tested; the test is planned for April 2026. For store replenishment, store servers were restored within their objective, but replenishment relied on manual lists that missed fresh products in two test stores [@res-assumptions]. Offline replenishment is one of the two vulnerabilities still open.
+Three services are marked partial. Online ordering passed the failover for the loss of a cloud region in 2 hours 50 minutes. Losing the ERP has been tested only for the ERP itself and for supplier payment, and the switch to the warehouse feed is tested in May 2026. Click and collect passed the failover of its order services, but its hand-over without store systems has not been tested; the test is planned for April 2026. For store replenishment, store servers were restored within their objective, but replenishment relied on manual lists that missed fresh products in two test stores [@res-assumptions]. Offline replenishment is one of the two vulnerabilities still open.
 
 # Maintenance and Review {#sec-maintenance_and_review}
 

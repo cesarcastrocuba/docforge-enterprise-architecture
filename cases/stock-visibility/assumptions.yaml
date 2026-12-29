@@ -3,7 +3,7 @@
 case: stock-visibility
 assumptions:
   - id: client-profile
-    value: "Quillmere Retail Group: home, garden and everyday goods; about 180 stores, web shop, app, call centre and marketplace channel; about EUR 2.6 billion revenue, about 14% online at the start of the strategy; about 11,000 employees, about 380 in technology"
+    value: "Quillmere Retail Group: food and everyday goods; about 180 stores, web shop, app, call centre and marketplace channel; about EUR 2.6 billion revenue, about 14% online at the start of the strategy; about 7,200 employees, about 380 in technology"
     used_in: [case, arch-vision, deck]
     why: "The handbook describes a mid-size omnichannel retailer without a name, revenue or headcount; the figures are typical of a retailer with 180 stores and 380 technology staff."
     status: proposed
@@ -13,7 +13,7 @@ assumptions:
     why: "The handbook gives durations (six weeks, MVP then rollout, six months to 84%) but no calendar."
     status: proposed
   - id: network
-    value: "three distribution centres; about 40,000 active products; about 3.2 million active product-location pairs"
+    value: "four distribution centres; about 40,000 active products; about 3.2 million active product-location pairs"
     used_in: [case, data-architecture]
     why: "The handbook gives 180 stores but no distribution centres or range size; a store carries a subset of the range."
     status: proposed

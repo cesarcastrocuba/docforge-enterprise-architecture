@@ -1,7 +1,7 @@
 ---
 title: "Risk Register: Important Business Services"
 doc_type: risk-register
-subtitle: "Technology risks of the six important business services, from the scenario tests to the regulation's start"
+subtitle: "Technology risks of the six important business services, from the scenario tests to the start of the national NIS2 measures"
 initiative: "Operational resilience programme"
 version: "1.3.0"
 status: active
@@ -37,14 +37,14 @@ document_control:
     - version: "1.3.0"
       date: "2026-01-30"
       author: "Chief architect"
-      changes: "Review at the regulation's start: two vulnerabilities open with dependencies; concentration risk R-12 added; R-13 and R-14 found while comparing each service with the recovery time and recovery point of its dependencies"
+      changes: "Review at the start of the national NIS2 measures: two vulnerabilities open with dependencies; concentration risk R-12 added; R-13 and R-14 found while comparing each service with the recovery time and recovery point of its dependencies"
 ---
 
 # Context and Scope {#sec-context_and_scope}
 
 The register covers the technology risks of Quillmere's six important business services: online ordering, store sales and payment, click and collect, customer refunds, store replenishment and supplier payment [@res-handbook-15-7]. It holds the nine vulnerabilities the twelve scenario tabletops found, the risks the continuity plan and the threat model accepted, and the assumptions, issues, dependencies and debt behind them.
 
-Every item is linked in the repository to the elements it concerns: applications, interfaces, infrastructure, locations and suppliers. The repository holds 61 technology risks in all; this register shows the ones that concern the important business services [@res-handbook-15-7]. The register is reviewed on 30 January 2026, a month after the operational resilience regulation started to apply [@res-assumptions].
+Every item is linked in the repository to the elements it concerns: applications, interfaces, infrastructure, locations and suppliers. The repository holds 61 technology risks in all; this register shows the ones that concern the important business services [@res-handbook-15-7]. The register is reviewed on 30 January 2026, a month after the national NIS2 measures started to apply [@res-assumptions].
 
 <!-- standards -->
 
@@ -84,8 +84,8 @@ R-12 is open for a different reason. The exit plan works, but its first exercise
 
 # Assumptions {#sec-assumptions}
 
-- **A-01** The regulator's final guidance does not shorten the tolerances the board approved. If it does, the continuity plan's strategies are reviewed service by service.
-- **A-02** Every store sells offline for a full trading day. Twenty stores proved it for 12 hours on 8 October 2025; a sample of 20 is tested each quarter, because store sales' tolerance of two hours and the 12-hour restore of store systems both depend on it.
+- **A-01** The NIS2 authority's guidance asks for nothing stricter than the tolerances the board approved. If it does, the continuity plan's strategies are reviewed service by service.
+- **A-02** Every store sells offline for 2 hours within offline card limits, the store offline design. Twenty stores proved it on 8 October 2025, and a sample of 20 is tested each quarter, because store sales' tolerance of two hours depends on it. During the 12-hour restore of store systems, tills reach payment authorization through the payment segment.
 
 # Issues {#sec-issues}
 
@@ -133,7 +133,7 @@ Triggers and residual scores, once the treatments are done:
 | R-11 | An incident with a dwell time over 35 days | 2 × 4 = 8 |
 | R-12 | An exit exercise longer than the one before | 2 × 5 = 10, retained |
 | R-13 | A hand-over test longer than 8 hours | 1 × 5 = 5 |
-| R-14 | A switch to the warehouse feed longer than 3 hours | 2 × 3 = 6 until May 2028, for supplier payment |
+| R-14 | A switch to the warehouse feed longer than 3 hours | 2 × 3 = 6 from September 2026 until the switch-off in May 2028: the ERP still feeds supplier payment and replenishment, both within tolerance |
 
 : Triggers and residual scores {#tbl-residual}
 

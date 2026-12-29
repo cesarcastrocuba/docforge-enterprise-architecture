@@ -2,8 +2,8 @@
 title: Retiring the ERP and leaving the data centre
 summary: The retailer retires its legacy ERP in three slices over 34 months and moves out of its owned data centre, starting with the seven important-service applications that ran only there.
 source:
-  title: Enterprise Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch19-enterprise-transformation-and-modernization.qmd
+  title: Enterprise Architecture Handbook (release v1.11.0)
+  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.11.0/manuscript/chapters/ch19-enterprise-transformation-and-modernization.qmd
   section: "19.6"
 ---
 # Retiring the ERP and leaving the data centre
@@ -16,7 +16,8 @@ in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group is the omnichannel retailer of the stock visibility case:
-about 180 stores, a web shop, an app, a call centre and a marketplace channel, about
+about 220 stores (180 of its own and, from November 2024, 40 of Vantmoor Stores),
+a web shop, an app, a call centre and a marketplace channel, about
 380 technology staff *(handbook A.1, 20.6)*. Its legacy ERP reaches end of support
 within four years. It has 96 interfaces, keeps the owned primary data centre open,
 and about 35% of its total cost sits outside the IT budget *(handbook 19.6)*. The
@@ -128,7 +129,8 @@ Every assumption is listed in `assumptions.yaml`. Three shape the plan most:
   ERP programme started, because the ERP decides when the final wave can finish: it
   ends by 30 June 2028.
 - The order and stock services run on Azure Kubernetes Service with managed
-  PostgreSQL, and AWS is the exit target named in their exit plan.
+  PostgreSQL. Their exit plan names a European provider as the exit target; the
+  migration plan draws it with AWS services only as an illustration.
 - The ERP's total cost is about EUR 21.4 million a year.
 
 Open questions:
@@ -209,7 +211,7 @@ and one system of record per business object *(handbook 6.2)*.
 | Sequence | An online order promised, routed and posted to finance | Software architecture document |
 | Deployment | The platform on the primary cloud | Software architecture document |
 | Deployment | Wave 1 from the data centre to the cloud, from one infrastructure model | Migration plan |
-| Deployment | The exit target for the order services, with AWS icons | Migration plan |
+| Deployment | The exit target for the order services, illustrated with AWS icons | Migration plan |
 | Units | Direct ERP interfaces over the programme | Executive deck |
 
 ## Tech stack of the design
@@ -219,14 +221,14 @@ and one system of record per business object *(handbook 6.2)*.
 | Order and stock | Built: order orchestration and the stock data product | Decision record 0003 |
 | Finance and procurement | SaaS ERP, implemented by a partner | Decision record 0003, architecture contract |
 | Merchandise planning | SaaS planning product | Decision record 0003 |
-| Runtime | Azure Kubernetes Service and managed PostgreSQL; AWS as the exit target | Software architecture document, migration plan |
+| Runtime | Azure Kubernetes Service and managed PostgreSQL; a European provider as the exit target | Software architecture document, migration plan |
 | Integration | API products and the event backbone | Software architecture document |
 | Archive | Read-only store for legal retention | Migration plan |
 
 ## Provenance
 
 Derived from Sections 12.3, 13.5, 14.3, 14.6, 17.4, 18.3, 19.2 and 19.6 of the
-*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
+*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.11.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked *(assumed)*
 are fictitious and listed in `assumptions.yaml`.
 

@@ -101,7 +101,7 @@ relations:
 | Area | Baseline | Constraint |
 | :--- | :--- | :--- |
 | Webshop | End-of-life platform hosted by a partner on Google Cloud | No new customer journeys can be built on it [@acq-handbook-a4] |
-| Customers | About 0.9 million accounts in the webshop's own store | Some email addresses also used by Quillmere accounts [@acq-assumptions] |
+| Customers | About 1.4 million accounts in the webshop's own store | Some email addresses also used by Quillmere accounts [@acq-assumptions] |
 | Products | About 38,000 items, about 11,000 duplicating Quillmere items | Must be clean before any commerce migration [@acq-handbook-16-7] |
 | ERP | Out of vendor support, in a colocation hall | Finance, merchandising and replenishment depend on it [@acq-handbook-a4] |
 | Supplier portal | Better than Quillmere's own | Kept [@acq-handbook-a4] |

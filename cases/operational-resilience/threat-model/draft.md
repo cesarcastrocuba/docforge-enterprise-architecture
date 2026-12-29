@@ -3,15 +3,15 @@ title: "Threat Model: Backup and Recovery Path"
 subtitle: "STRIDE analysis of how the important business services are restored after a destructive attack"
 doc_type: "threat-model"
 system: "Backup and recovery path for the important business services"
-version: "1.1.0"
+version: "1.2.0"
 language: "en"
-date: "2025-06-27"
+date: "2026-01-30"
 diagram_style: "classic"
 data:
   threats: "data/threats.csv"
 document_control:
-  version: "1.1.0"
-  status: "Reviewed"
+  version: "1.2.0"
+  status: "Approved"
   owner: "Chief information security officer"
   reviewers:
     - "Chief architect"
@@ -22,18 +22,22 @@ document_control:
     - version: "1.0.0"
       date: "2025-03-07"
       author: "Security architecture"
-      changes: "Model of the recovery path as the ransomware tabletop found it; T-14 and T-29 rated high"
+      changes: "Model of the recovery path as the ransomware tabletop found it; twelve threats rated high, led by T-14 and T-15 (9) and the tabletop finding T-29"
     - version: "1.1.0"
       date: "2025-06-27"
       author: "Security architecture"
       changes: "Re-rated after the separate recovery domain and the immutable vault; store systems restore test evidence"
+    - version: "1.2.0"
+      date: "2026-01-30"
+      author: "Security architecture"
+      changes: "T-24 residual low after the scan reached all 180 Quillmere stores on 24 October 2025; Vantmoor restore points checked by hand; T-22 test moved to 31 March 2026; store offline design of 2 hours in T-27"
 ---
 
 # Scope and Assets {#sec-scope_and_assets}
 
 This model covers the path by which Quillmere restores the systems behind its important business services after a destructive cyber attack: the backup administrators, the recovery domain, the backup service, the immutable vault, the catalogue and audit log, the store servers that are backed up and the production directory they use. It was first drawn after the ransomware tabletop of 20 February 2025, which found that backup administration used the same directory as store systems, so an attacker who compromised the directory could delete the backups [@res-handbook-a5].
 
-Version 1.1.0 rates the path after the change recorded in decision record 0002. Likelihood and impact are illustrative ratings [@res-assumptions].
+Version 1.1.0 rated the path after the change recorded in decision record 0002. Version 1.2.0 brings the open items up to the risk register review of January 2026. Likelihood and impact are illustrative ratings [@res-assumptions].
 
 ## Method {#sec-method}
 
@@ -93,6 +97,8 @@ relations:
 - **Recovery domain to vault**: the vault's retention lock is enforced by the storage itself, so not even a recovery administrator can shorten it.
 - **Inside production**: the production directory authenticates store servers and staff; its compromise is assumed in the ransomware scenario.
 
+The recovery domain is a logical boundary. The backup servers stay in the data centre and the vault in the primary cloud, both administered only from the recovery domain. The continuity plan's deployment views draw them in those physical zones.
+
 # Threats {#sec-threats}
 
 Each threat is rated with three levels of likelihood and impact; the risk level is their product: 1 to 2 is low, 3 to 4 is medium and 6 to 9 is high.
@@ -125,8 +131,8 @@ Mitigations are grouped by area of the common control framework, which maps ever
 | Data protection | Immutable vault with a retention lock; encryption with keys held in the recovery domain; private endpoints | T-10, T-12, T-15, T-17 | Head of infrastructure |
 | System security | Backup servers outside the production directory, rebuilt from code; push-only agents with certificates | T-09, T-13, T-14, T-23, T-28 | Head of infrastructure |
 | Logging and monitoring | Audit log written once; audit, store server and directory logs forwarded to the security monitoring | T-02, T-05, T-11, T-16, T-20, T-25, T-30 | Security operations |
-| Recovery | Malware scan of restore points; restores into a clean segment; break-glass credentials; rebuild of the catalogue from vault metadata, not yet tested | T-07, T-19, T-22, T-24, T-26 | Head of infrastructure |
-| Continuity | Offline store sales; monthly long-term copy | T-18, T-27 | Store operations, head of infrastructure |
+| Recovery | Malware scan of restore points, with Vantmoor's checked by hand; restores into a clean segment; break-glass credentials; rebuild of the catalogue from vault metadata, not yet tested | T-07, T-19, T-22, T-24, T-26 | Head of infrastructure |
+| Continuity | Offline store sales for 2 hours, then the payment segment; monthly long-term copy | T-18, T-27 | Store operations, head of infrastructure |
 
 : Mitigations by control area {#tbl-mitigations}
 
@@ -138,18 +144,17 @@ The matrix places each threat by likelihood and impact. An open mitigation keeps
 
 <!-- risk-matrix -->
 
-Four residual risks remain medium:
+Three residual risks remain medium:
 
 | Threat | Why it stays medium | Owner | Decision |
 | :--- | :--- | :--- | :--- |
 | T-18 dwell time beyond the lock | An attacker who waits longer than 35 days reaches only infected copies in the short-term vault | Chief information security officer | Accepted, with a monthly copy kept for 12 months |
-| T-22 catalogue lost | The rebuild from vault metadata is written but untested | Head of infrastructure | Open; test before 2025-12-31 |
-| T-24 infected restore point | The malware scan covers 70% of store servers | Head of infrastructure | Open; full coverage by 2025-10-31 |
-| T-27 store servers encrypted | Restore takes about ten hours, inside tolerance, with stores selling offline | Store operations | Accepted; offline replenishment is a separate vulnerability |
+| T-22 catalogue lost | The rebuild from vault metadata is written but untested; the test set for 2025-12-31 was missed | Head of infrastructure | Open; test by 2026-03-31 |
+| T-27 store servers encrypted | Restore takes about ten hours, inside its objective. Tills sell offline for 2 hours, then through the payment segment | Store operations | Accepted; offline replenishment is a separate vulnerability |
 
 : Residual risks that remain medium {#tbl-residual}
 
-The dates are illustrative [@res-assumptions].
+T-24 left this table in version 1.2.0. The scan reached the servers of all 180 Quillmere stores on 24 October 2025, and Vantmoor's restore points are checked by hand until its stores join the standard profile. The dates are illustrative [@res-assumptions].
 
 # Assumptions and Out of Scope {#sec-assumptions}
 

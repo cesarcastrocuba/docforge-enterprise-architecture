@@ -1,9 +1,9 @@
 ---
 title: Keeping important business services within tolerance
-summary: The retailer meets an operational resilience regulation by setting impact tolerances for six important business services, mapping and testing them, and remediating what the tests find, including a ransomware finding that reached the backups.
+summary: The retailer meets its NIS2 continuity duties by setting impact tolerances for six important business services, mapping and testing them, and remediating what the tests find, including a ransomware finding that reached the backups.
 source:
-  title: Enterprise Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd
+  title: Enterprise Architecture Handbook (release v1.11.0)
+  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.11.0/manuscript/appendices/appendix-a-worked-cases.qmd
   section: "A.5"
 ---
 # Keeping important business services within tolerance
@@ -16,17 +16,21 @@ in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group is the omnichannel retailer of the stock visibility case:
-about 180 stores, a web shop, an app, a call centre and a marketplace channel, about
-380 technology staff *(handbook A.1, 20.6)*. An operational resilience regulation
-applies to it within two years of the start of its strategy *(handbook 1.6)*, from
-1 January 2026 *(assumed)*. The regulation requires the retailer to identify its
-important business services, set impact tolerances, map dependencies, test against
-severe but plausible scenarios and remediate vulnerabilities *(handbook 15.7)*. The
-regulation is fictional. It is modelled on the rules that apply to financial firms, such
-as the UK Financial Conduct Authority's
+about 220 stores (180 of its own and, from November 2024, 40 of Vantmoor Stores),
+a web shop, an app, a call centre and a marketplace channel, about
+380 technology staff *(handbook A.1, 20.6)*. It is an important entity under NIS2, as
+the provider of an online marketplace (Annex II, point 6). The national NIS2 measures
+apply to it from 1 January 2026 *(assumed)*, within two years of the start of its
+strategy *(handbook 1.6)*. NIS2 Article 21 asks for business continuity and disaster
+recovery. For those duties the board sets an impact tolerance per important business
+service; a tolerance is the board's own choice, not a legal term. The method has five
+steps: identify important business services, set impact tolerances, map dependencies,
+test against severe but plausible scenarios and remediate vulnerabilities *(handbook
+15.7)*. The board borrowed it from rules for financial firms, such as the UK Financial
+Conduct Authority's
 [PS21/3](https://www.fca.org.uk/publications/policy-statements/ps21-3-building-operational-resilience);
-the EU's Digital Operational Resilience Act also covers financial entities and does not
-apply to a retailer.
+the EU's Digital Operational Resilience Act also covers only financial entities and does
+not apply to a retailer.
 
 The chief architect, the chief information security officer and the head of risk
 lead the work jointly *(handbook 15.7)*. It covers Vantmoor Stores, acquired on
@@ -34,8 +38,8 @@ lead the work jointly *(handbook 15.7)*. It covers Vantmoor Stores, acquired on
 
 ## 2. Business context and drivers
 
-- **A regulatory deadline.** The regulation applies from 1 January 2026; the board
-  must be able to show evidence, not intentions *(handbook 15.7; date assumed)*.
+- **A legal deadline.** The national NIS2 measures apply from 1 January 2026; the
+  board must be able to show evidence, not intentions *(handbook 15.7; date assumed)*.
 - **Resilience planned per system adds up to nothing.** Each application had a
   disaster recovery plan, but none covered suppliers or manual workarounds
   *(handbook 15.7)*.
@@ -90,7 +94,7 @@ their own case; resilience of services that are not important business services.
 | Role | Interest | Decision rights |
 | --- | --- | --- |
 | Board | Compliance; harm to customers | Approves services, tolerances and the cyber risk tolerance (A) |
-| Chief risk officer | Evidence for the regulator | Owns the self-assessment (A) |
+| Chief risk officer | Evidence for the board and the NIS2 authority | Owns the self-assessment (A) |
 | Chief information security officer | Cyber resilience | Co-leads; owns the threat model (R) |
 | Chief architect | Mapping and remediation in the roadmap | Co-leads; chairs the design authority (R) |
 | Business owners of the six services | Their service's tolerance | Set tolerances from customer harm (R) |
@@ -130,7 +134,7 @@ destructive cyber attacks *(handbook 15.6, 15.7)*.
 
 Every assumption is listed in `assumptions.yaml`. Three shape the plan most:
 
-- The regulation applies from 1 January 2026.
+- The national NIS2 measures apply from 1 January 2026.
 - The tolerances of click and collect, refunds, replenishment and supplier payment are
   8, 24, 24 and 72 hours.
 - The immutable backup vault keeps a retention lock of 35 days.
@@ -197,6 +201,11 @@ Open questions:
   order services. The same comparison found the legacy ERP: it stays in the data centre
   until 2028, and online ordering takes its distribution centre stock from it. The board
   was told of both in February *(assumed)*.
+- **The tolerance in a destructive scenario.** In September 2026 click and collect
+  joined the recovery vault. The chief digital officer then accepted a maximum
+  tolerable period of 24 hours for a destructive attack, because a clean-room restore
+  cannot meet 8 hours. The 8-hour tolerance still holds for every other scenario, as
+  the detection and response cases record *(assumed)*.
 - **The outcome.** The change was in place before the technical restore test, which
   succeeded within tolerance. Within eighteen months seven of the nine
   vulnerabilities were remediated, mainly through the first data centre exit wave
@@ -228,13 +237,13 @@ services, as the principles of the portfolio rationalization case record *(handb
 | Recovery identity | Separate identity domain, phishing-resistant sign-in, privileged access workstations | Decision record |
 | Payments | Second payment provider for stores and online | Risk register |
 | Order services | Warm standby on the primary cloud after the first data centre exit wave | Continuity plan |
-| Store sales | Offline point-of-sale for a full trading day | Continuity plan |
+| Store sales | Offline point-of-sale for 2 hours within offline card limits; the payment segment during a longer restore | Continuity plan |
 | Legacy ERP until 2028 | Standby copy at the colocated secondary site; a warehouse feed for stock from May 2026 | Continuity plan |
 
 ## Provenance
 
 Derived from Appendix A.5 and Sections 15.2, 15.5, 15.6, 15.7, 17.2 and 18.4 of the
-*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
+*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.11.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked *(assumed)*
 are fictitious and listed in `assumptions.yaml`.
 

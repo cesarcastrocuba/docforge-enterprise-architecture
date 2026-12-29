@@ -21,15 +21,16 @@ The [library](https://cesarcastrocuba.github.io/handbooks-hub/) lists the handbo
 
 ## The enterprise
 
-Quillmere Retail Group is a fictitious, mid-size omnichannel retailer: about 180
-stores, a web shop, a mobile app, a call centre and a marketplace channel; about
-150 applications, a legacy ERP reaching end of support, an owned data centre and
-a growing cloud estate. During its three-year strategy (2024 to 2026 in these
-examples) it acquires a regional competitor, Vantmoor Stores, becomes subject to
-operational resilience regulation, retires its ERP, exits its data centre and
-introduces generative AI in customer service. It runs the online checkout that
-the *Solutions Architecture Handbook* designs and the *Software Architecture
-Handbook* builds.
+Quillmere Retail Group is a fictitious, mid-size omnichannel grocery and
+everyday-goods retailer: about 180 stores of its own, a web shop, a mobile app, a
+call centre and a marketplace channel; about 150 applications, a legacy ERP
+reaching end of support, an owned data centre and a growing cloud estate. During
+its three-year strategy (2024 to 2026 in these examples) it acquires a regional
+competitor, Vantmoor Stores, with 40 stores, sets impact tolerances for its NIS2
+continuity duties, retires its ERP, exits its data centre and introduces
+generative AI in customer service. The online checkout of the *Solutions* and
+*Software Architecture* case sites belongs to a separate example company,
+Harbourline Outfitters.
 
 ## Cases
 
@@ -100,7 +101,7 @@ cover.
 
 The cases are derived from Appendix A and the worked examples of the chapters
 of the *Enterprise Architecture Handbook* by Franz César Castro Cuba, release
-v1.0.0, under CC BY-SA 4.0. Each `case.md` names the sections it comes from, and
+v1.11.0, under CC BY-SA 4.0. Each `case.md` names the sections it comes from, and
 every document cites them.
 
 The handbook gives the method and the reference retailer's canonical facts, not

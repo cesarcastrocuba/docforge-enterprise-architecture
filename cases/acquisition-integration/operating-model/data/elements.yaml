@@ -6,7 +6,7 @@
 - {area: organisation, name: Vantmoor IT, current: A small team running Vantmoor's systems and its hosting partner, target: Its people in the group's domain and platform teams, owner: Chief information officer}
 - {area: locations, name: Vantmoor stores, current: About 40 stores selling only, target: About 40 stores selling and fulfilling online orders from group stock, owner: Store operations director}
 - {area: locations, name: Colocation hall, current: Vantmoor's ERP and directory, target: Exited, owner: Head of infrastructure}
-- {area: information, name: Customers, current: About 0.9 million Vantmoor accounts in the webshop, target: One customer identity service for both brands; no accounts merged without the customer's agreement, owner: Commerce domain}
+- {area: information, name: Customers, current: About 1.4 million Vantmoor accounts in the webshop, target: One customer identity service for both brands; no accounts merged without the customer's agreement, owner: Commerce domain}
 - {area: information, name: Products, current: "About 38,000 items in the Vantmoor ERP and spreadsheets", target: "One catalogue in the group PIM; about 11,000 duplicates merged", owner: Merchandising data owner}
 - {area: information, name: Financial reporting, current: Vantmoor ledger and reports, target: One chart of accounts and one ledger, owner: Finance director}
 - {area: suppliers, name: Technology suppliers, current: Webshop hosting partner and Vantmoor's own software contracts, target: The group's strategic suppliers; partner contract ended, owner: Chief information officer}

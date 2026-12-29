@@ -8,13 +8,13 @@ assumptions:
     why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
     status: proposed
   - id: regulation-calendar
-    value: "the operational resilience regulation applies from 1 January 2026; services and tolerances agreed by the board in June 2024; tabletop exercises from November 2024 to March 2025, the ransomware tabletop on 20 February 2025; last vulnerabilities to be remediated by 30 September 2026 (offline replenishment) and 31 December 2026 (loss of the main distribution centre)"
+    value: "the national NIS2 measures apply from 1 January 2026; the board fixed the services and their tolerances in June 2024; tabletop exercises from November 2024 to March 2025, the ransomware tabletop on 20 February 2025; last vulnerabilities to be remediated by 30 September 2026 (offline replenishment) and 31 December 2026 (loss of the main distribution centre)"
     used_in: [case, bcdr, risk-register, deck]
-    why: "The handbook says the regulation applied within two years and gives eighteen months for seven remediations, without dates."
+    why: "The handbook says the duties applied within two years and gives eighteen months for seven remediations, without dates; the tolerances are the board's own choice under NIS2 Article 21."
     status: proposed
   - id: other-tolerances
-    value: "impact tolerances for click and collect 8 hours, customer refunds 24 hours, store replenishment 24 hours, supplier payment 72 hours; RTO and RPO per service and per shared dependency"
-    used_in: [bcdr, risk-register]
+    value: "impact tolerances for click and collect 8 hours, customer refunds 24 hours, store replenishment 24 hours, supplier payment 72 hours; RTO and RPO per service and per shared dependency; for click and collect, a maximum tolerable period of 24 hours in a destructive attack, accepted by the chief digital officer in September 2026 when the service joined the recovery vault"
+    used_in: [case, bcdr, risk-register]
     why: "The handbook gives the tolerances of online ordering (4 hours) and store sales (2 hours) only."
     status: proposed
   - id: vulnerability-list
@@ -43,8 +43,8 @@ assumptions:
     why: "The handbook leaves the loss of the main distribution centre open although ship from store is live; limited capacity explains both."
     status: proposed
   - id: test-results
-    value: "test dates and measured results: store systems restore from isolated backups on 18 June 2025 in 10 h 00 min against a 12-hour objective, with the servers of all 180 stores restored in nine batches of 20 and 40 stores reconnected; 20 stores selling offline for a full trading day of 12 hours on 8 October 2025; order services failover in 50 minutes and online ordering failover on 12 November 2025 in 2 h 50 min against the 4-hour tolerance; earlier online ordering test on 23 April 2025 failed at about 7 hours"
-    used_in: [bcdr, risk-register, deck]
+    value: "test dates and measured results: store systems restore from isolated backups on 18 June 2025 in 10 h 00 min against a 12-hour objective, with the servers of all 180 stores restored in nine batches of 20 and 40 stores reconnected; 20 stores selling offline for 2 hours, the store offline design, on 8 October 2025; during a longer restore of store servers the tills reach payment authorization through the payment terminals' own network segment, which store isolation leaves connected; order services failover in 50 minutes and online ordering failover on 12 November 2025 in 2 h 50 min against the 4-hour tolerance; earlier online ordering test on 23 April 2025 failed at about 7 hours"
+    used_in: [case, bcdr, threat-model, risk-register, deck]
     why: "The handbook reports that the restore test succeeded within tolerance and that the repeated online ordering test recovered within four hours, without times."
     status: proposed
   - id: recovery-products
@@ -58,7 +58,7 @@ assumptions:
     why: "The handbook gives the count of risks linked to the repository, not the risks."
     status: proposed
   - id: remediation-cost
-    value: "remediation of the backup administration finding: about EUR 0.6 million, funded from the resilience budget as a mandatory item"
+    value: "remediation of the backup administration finding: about EUR 0.6 million, funded from the resilience budget as a mandatory item; the resilience budget opened in 2025, the second year of the strategy"
     used_in: [adr, deck]
     why: "The handbook says the work was mandatory and funded from the resilience budget, without an amount."
     status: proposed

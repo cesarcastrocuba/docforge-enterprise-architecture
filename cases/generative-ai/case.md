@@ -2,8 +2,8 @@
 title: Governing generative AI in customer service
 summary: The retailer designs its enterprise approach to AI with customer service as the first domain, building a customer assistant and an agent copilot on a shared AI platform under risk-tiered governance.
 source:
-  title: Enterprise Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd
+  title: Enterprise Architecture Handbook (release v1.11.0)
+  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.11.0/manuscript/chapters/ch22-enterprise-ai-strategy-and-governance.qmd
   section: "22.6"
 ---
 # Governing generative AI in customer service
@@ -16,7 +16,8 @@ in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group is the omnichannel retailer of the stock visibility case:
-about 180 stores, a web shop, an app, a call centre and a marketplace channel
+about 220 stores (180 of its own and, from November 2024, 40 of Vantmoor Stores),
+a web shop, an app, a call centre and a marketplace channel
 *(handbook A.1)*. Its strategy includes generative AI in customer service: an
 assistant that answers customers' order questions and a copilot that helps
 call-centre agents *(handbook 22.6)*. The AI strategy focuses on customer order
@@ -192,7 +193,7 @@ an owner *(handbook 6.2)*.
 ## Provenance
 
 Derived from Sections 12.3, 16.7, 22.1, 22.2, 22.3, 22.4 and 22.6 of the
-*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
+*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.11.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked *(assumed)*
 are fictitious and listed in `assumptions.yaml`.
 

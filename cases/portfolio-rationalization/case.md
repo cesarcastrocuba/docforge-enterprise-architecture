@@ -2,8 +2,8 @@
 title: Rationalizing the application and technology estate
 summary: The retailer assesses its applications with the TIME model, consolidates its databases, sets the principles every design is reviewed against and offers platform paved roads, to cut technology cost per order without a uniform budget cut.
 source:
-  title: Enterprise Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/chapters/ch11-application-portfolio-management.qmd
+  title: Enterprise Architecture Handbook (release v1.11.0)
+  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.11.0/manuscript/chapters/ch11-application-portfolio-management.qmd
   section: "11.7"
 ---
 # Rationalizing the application and technology estate
@@ -16,7 +16,8 @@ in `assumptions.yaml`.
 ## 1. Enterprise and background
 
 Quillmere Retail Group is the omnichannel retailer of the stock visibility case:
-about 180 stores, a web shop, an app, a call centre and a marketplace channel, about
+about 220 stores (180 of its own and, from November 2024, 40 of Vantmoor Stores),
+a web shop, an app, a call centre and a marketplace channel, about
 380 technology staff *(handbook A.1, 20.6)*. Its third strategic goal is to cut
 technology cost per order by 20% in three years *(handbook 7.6)*. Application run
 cost is the largest part of technology cost, and the estate has grown one project at
@@ -234,7 +235,7 @@ by default *(handbook 6.2)*.
 ## Provenance
 
 Derived from Sections 6.2, 6.6, 11.7, 13.7, 14.4 and 21.6 of the *Enterprise Architecture
-Handbook* by Franz César Castro Cuba, release v1.0.0, under CC BY-SA 4.0. Quillmere
+Handbook* by Franz César Castro Cuba, release v1.11.0, under CC BY-SA 4.0. Quillmere
 Retail Group, its people and every figure marked *(assumed)* are fictitious and
 listed in `assumptions.yaml`.
 
