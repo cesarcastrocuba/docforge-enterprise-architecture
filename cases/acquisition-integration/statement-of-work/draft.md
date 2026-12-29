@@ -83,7 +83,7 @@ The architecture work is done at three levels of detail: the enterprise as a who
 
 - The integration budget is EUR 34 million over 24 months, of which about EUR 1.9 million is architecture work [@acq-assumptions].
 - No customer-facing change during the peak freeze, from mid-November to early January [@acq-handbook-16-7].
-- The operational resilience regulation covers both businesses from Day 1 [@acq-handbook-16-7].
+- NIS2 continuity duties (Article 21), for which the board set an impact tolerance per important business service, cover both businesses from Day 1 [@acq-handbook-16-7].
 - Day 1 changes are the minimum: network connectivity with security controls, identity federation, consolidated financial reporting and the acquired important services on the resilience map [@acq-handbook-a4].
 
 # Architecture Vision Reference {#sec-architecture_vision_reference}

@@ -1,5 +1,5 @@
 ---
-title: "Four services passed, three gaps with dates"
+title: "Three services passed; four open items, three outside tolerance"
 subtitle: "Operational resilience self-assessment for the board"
 author: "Enterprise architecture"
 doc_type: "presentation"
@@ -12,11 +12,11 @@ variants: [full, condensed]
 
 <!-- layout: title -->
 Kicker: Board · operational resilience
-# Four services passed, three gaps with dates
-The self-assessment at the start of the regulation
+# Three services passed; four open items, three outside tolerance
+The self-assessment at the start of the national NIS2 measures
 
 Note:
-The regulation requires important business services, impact tolerances, dependency maps, scenario tests and remediation [@res-handbook, Section 15.7]. Three parts: what we protect, what the tests found, and what we ask the board to accept.
+NIS2 asks us for business continuity and disaster recovery; the board set a tolerance for each important service. The method needs important business services, impact tolerances, dependency maps, scenario tests and remediation [@res-handbook, Section 15.7]. Three parts: what we protect, what the tests found, and what we ask the board to accept.
 
 ---
 
@@ -56,12 +56,12 @@ Twelve scenarios, nine vulnerabilities
 
 <!-- layout: comparison -->
 Kicker: Results by service
-# Four services passed their last test; two have an untested or weak part
+# Three services passed their last test; three have an untested or weak part
 
 | Service | Tolerance | Last test | Result |
 | :--- | :--- | :--- | :--- |
-| Online ordering | 4 hours [@res-assumptions] | Cloud region failover, November 2025 | Passed in 2 h 50 min |
-| Store sales and payment | 2 hours [@res-assumptions] | Offline tills, October 2025 | Passed: 12 hours offline |
+| Online ordering {.highlight} | 4 hours | Cloud region failover, November 2025 | Partial: 2 h 50 min; ERP loss not tested [@res-assumptions] |
+| Store sales and payment | 2 hours | Offline tills, October 2025 | Passed: 2 hours offline [@res-assumptions] |
 | Refunds, supplier payment | 1 and 3 days [@res-assumptions] | Payment and file tests, September 2025 | Passed |
 | Click and collect {.highlight} | 8 hours [@res-assumptions] | Failover, November 2025 | Partial: hand-over in store not tested |
 | Store replenishment {.highlight} | 1 day [@res-assumptions] | Store restore, June 2025 | Partial: fresh products missed |
@@ -69,7 +69,7 @@ Kicker: Results by service
 Source: [@res-assumptions]
 
 Note:
-Partial means that the technology recovered in time but the service as a customer or a store sees it was not fully proven. Online ordering passed for the loss of a cloud region; losing the ERP is an open item later in the deck. The hand-over test for click and collect is planned for April 2026; replenishment is tested again with the first slice of the ERP replacement [@res-assumptions].
+The tolerances of online ordering and store sales are the handbook's, as on the earlier slide; the others are illustrative. Partial means that the technology recovered in time but the service as a customer or a store sees it was not fully proven. Online ordering passed for the loss of a cloud region, but losing the ERP is untested and is an open item later in the deck. The hand-over test for click and collect is planned for April 2026; replenishment is tested again with the first slice of the ERP replacement [@res-assumptions].
 
 ---
 
@@ -93,7 +93,7 @@ Kicker: The finding that mattered most
 Source: [@res-handbook, Appendix A.5]
 
 Note:
-The servers of all 180 Quillmere stores were restored, but only 40 stores were reconnected to them, and Vantmoor's 40 stores were left out because their old tills are replaced during 2026. The regulation covers both businesses, so this evidence is incomplete. The next restore test, in June 2026, covers both. The separate recovery domain is now a standard for every important service.
+The servers of all 180 Quillmere stores were restored, but only 40 stores were reconnected to them, and Vantmoor's 40 stores were left out because their old tills are replaced during 2026. The NIS2 duties cover both businesses, so this evidence is incomplete. The next restore test, in June 2026, covers both. The separate recovery domain is now a standard for every important service.
 
 ---
 
@@ -156,7 +156,7 @@ Kicker: Risks to retain by name
 - 26 hours to start elsewhere, 4 tolerated
 
 ## What we ask
-- Retain both by name, for one year
+- Retain each to its own review: R-11 in June, R-12 in December
 - See the next exit exercise in October
 
 Source: [@res-assumptions]
@@ -167,5 +167,5 @@ The board's own criteria say that a risk that can take a service outside its tol
 ---
 
 <!-- layout: closing -->
-# Four of six services recovered within tolerance in their last test
+# Three of six services passed their last test in full
 Next: the hand-over test in April, the stock feed test in May, and the open items every quarter

@@ -4,7 +4,7 @@ type: infra-model
 id: recovery
 title: Recovery path
 zones:
-  - {id: stores, label: Stores, kind: site, description: "180 stores", contains: [tills, store-srv]}
+  - {id: stores, label: Stores, kind: site, description: "180 Quillmere stores", contains: [tills, store-srv]}
   - {id: dc, label: Data centre, kind: site, contains: [prod-id, backup, disks]}
   - {id: prod-id, label: Production identity, kind: network, contains: [store-acc, admin-grp]}
   - {id: cloud, label: Primary cloud, kind: cloud, description: "Azure, no recovery role yet", contains: [rec-domain, vault]}

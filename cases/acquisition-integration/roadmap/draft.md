@@ -42,7 +42,7 @@ Quillmere Retail Group acquired Vantmoor Stores, a regional competitor, and comp
 
 - **Synergies depend on shared commerce and supply chain**, so Vantmoor cannot stay on its own stack [@acq-handbook-16-7].
 - **Vantmoor's ERP and webshop are out of support**, so they must go, and soon [@acq-handbook-a4].
-- **The operational resilience regulation applies to both businesses from Day 1** [@acq-handbook-16-7].
+- **NIS2 continuity duties (Article 21) apply to both businesses from Day 1**, with the board's impact tolerance per important business service [@acq-handbook-16-7].
 - **Peak season is untouchable**: nothing customer-facing changes from mid-November to early January.
 
 The roadmap is written for the executive team and the programme board. It shows what the combined business can do at the end of each tranche, what must be true before the next tranche starts, and what temporary architecture the plan creates and removes. The migration plan holds the engineering detail of each cutover.

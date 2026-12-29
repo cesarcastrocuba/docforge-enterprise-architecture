@@ -2,8 +2,8 @@
 title: One view of stock, from strategy to code
 summary: An omnichannel retailer turns a strategy that competes on stock availability into a vision, a capability map, a stock data product, an API product in front of its ERP and the decision record that ties them together.
 source:
-  title: Enterprise Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd
+  title: Enterprise Architecture Handbook (release v1.11.0)
+  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.11.0/manuscript/appendices/appendix-a-worked-cases.qmd
   section: "A.2"
 ---
 # One view of stock, from strategy to code
@@ -15,18 +15,18 @@ in `assumptions.yaml`.
 
 ## 1. Enterprise and background
 
-Quillmere Retail Group is a mid-size omnichannel retailer of home, garden and
-everyday goods *(assumed)*. It sells through about 180 own stores, a web shop, a
+Quillmere Retail Group is a mid-size omnichannel retailer of food and everyday
+goods *(assumed)*. It sells through about 180 own stores, a web shop, a
 mobile app, a call centre and a marketplace channel *(handbook A.1)*. Revenue is
 about EUR 2.6 billion a year, of which about 14% was online when the strategy
-started; the group employs about 11,000 people, about 380 of them in technology
+started; the group employs about 7,200 people, about 380 of them in technology
 *(assumed; technology staff, handbook 20.6)*.
 
 At the start of its three-year strategy, which runs from 2024 to 2026 *(assumed)*,
 Quillmere ran about 150 applications, a legacy ERP reaching end of support, an owned
 primary data centre with a colocated secondary site and a growing cloud estate
-*(handbook A.1)*. It operates the online checkout that the *Solutions Architecture
-Handbook* designs and the *Software Architecture Handbook* builds. Its architecture
+*(handbook A.1)*. The online checkout of the *Solutions* and *Software Architecture*
+case sites belongs to a separate example company, not to Quillmere. Its architecture
 practice is federated: a core team of three, with domain architects for commerce,
 merchandising and supply chain *(handbook 2.6)*.
 
@@ -145,7 +145,7 @@ forecasting team; an API product with an owner, a contract and service levels.
 
 Every assumption is listed in `assumptions.yaml`. Three shape the design most:
 
-- About 3.2 million active product-location pairs across 180 stores and three
+- About 3.2 million active product-location pairs across 180 stores and four
   distribution centres.
 - Store sales and movements reach about 250 events a second at the Saturday peak.
 - The storefront and app read stock at up to 1,500 requests a second at peak; with order orchestration, the store systems and the partners, the API is tested at 2,500.
@@ -256,7 +256,7 @@ and software levels.
 ## Provenance
 
 Derived from Appendix A.2 and Sections 7.6, 8.6, 9.6, 10.8, 12.3 and 17.6 of the
-*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
+*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.11.0, under
 CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked
 *(assumed)* are fictitious and listed in `assumptions.yaml`.
 

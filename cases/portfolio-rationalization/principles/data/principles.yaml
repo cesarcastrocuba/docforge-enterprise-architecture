@@ -69,7 +69,7 @@
   name: "Important business services tolerate the loss of one site"
   domain: "technology"
   statement: "Any application an important business service depends on keeps the service within its impact tolerance when one data centre, cloud region or store site is lost."
-  rationale: "Operational resilience regulation and the strategy's promise of delivery reliability both require it; a single site is a single point of failure for the business."
+  rationale: "NIS2 continuity duties (Article 21), with the board's impact tolerance per important business service, and the strategy's promise of delivery reliability both require it; a single site is a single point of failure for the business."
   implications: "Dependency maps of important services are kept current; recovery is tested by scenario, not asserted; a design that places an important service in one site is rejected."
   status: "Approved"
 

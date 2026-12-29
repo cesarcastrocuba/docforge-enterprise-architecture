@@ -232,13 +232,13 @@ A system counts as retired only when it is switched off and its infrastructure i
 
 # Exit Plan {#sec-exit_plan}
 
-The retailer follows a primary provider posture with exit plans for critical services: 19 of its 23 important-service applications depend on the primary provider after the exit [@erp-handbook-14-3]. For the order management system and the stock services, daily data exports go to a second provider, and the exit target is documented and exercised once a year [@erp-handbook-14-6]. @fig-exit-aws shows the order management system's exit target on AWS, the illustrative second provider [@erp-assumptions].
+The retailer follows a primary provider posture with exit plans for critical services: 19 of its 23 important-service applications depend on the primary provider after the exit [@erp-handbook-14-3]. For the order management system and the stock services, daily data exports go to a second provider, and the exit target is documented and exercised once a year [@erp-handbook-14-6]. The exit plan names a European provider as the exit target. @fig-exit-aws draws that target with AWS services, only to illustrate the mapping on a second hyperscaler [@erp-assumptions].
 
 ```diagram
 type: deployment
 id: fig-exit-aws
 style: cloud
-title: "Exit target for the order management system on AWS"
+title: "Exit target for the order management system, illustrated with AWS"
 orientation: landscape
 alt: "Channels reach an Elastic Load Balancing load balancer in front of the order management system on Amazon EKS. The service keeps orders in Amazon RDS for PostgreSQL, together with stock positions, both restored from the daily export in Amazon S3, and publishes order events to Amazon MSK. Over an AWS Direct Connect link to the legacy ERP in the data centre it reads back the orders and stock changes made since the export, and writes new orders."
 relation_labels: technology
@@ -264,7 +264,7 @@ relations:
   - {from: dx, to: erp, label: "Orders, changes", technology: "Private link"}
 ```
 
-| Element | Primary provider | Exit target | Portability measure |
+| Element | Primary provider | Exit target (AWS illustration) | Portability measure |
 | :--- | :--- | :--- | :--- |
 | Compute | Managed Kubernetes | Amazon EKS | Same images and deployment manifests |
 | Database | Managed PostgreSQL | Amazon RDS for PostgreSQL | Standard PostgreSQL; daily logical export |

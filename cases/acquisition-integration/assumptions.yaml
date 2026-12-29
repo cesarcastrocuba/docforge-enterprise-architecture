@@ -8,7 +8,7 @@ assumptions:
     why: "The cases share one enterprise; the profile is listed once in cases/stock-visibility/assumptions.yaml."
     status: proposed
   - id: target-profile
-    value: "Vantmoor Stores: regional home and garden retailer; 40 stores, a webshop and a small wholesale unit; about EUR 410 million revenue; about 1,600 employees, about 60 in technology; 46 applications; about 0.9 million customer accounts"
+    value: "Vantmoor Stores: regional grocery chain; 40 stores, a webshop and a small wholesale unit; about EUR 410 million revenue; about 1,600 employees, about 60 in technology; 46 applications; about 1.4 million customer accounts"
     used_in: [case, statement-of-work, roadmap, migration-plan, deck]
     why: "The handbook calls the target a regional competitor without a size; the figures keep it clearly smaller than the acquirer, as the 24-month plan implies."
     status: proposed

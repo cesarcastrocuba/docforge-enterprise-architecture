@@ -89,7 +89,7 @@ The scores behind the 21 decisions other than Invest, with the reason the portfo
 | Web Shop | 4 | 2 | High value on an end-of-life platform; the storefront replacement waits for a later transition | Migrate, 2027 Q2 |
 | Store Stock System | 4 | 2 | Reports stock once a day; publishes events to the stock data product in the first region since September 2024 and in every store by 2025 Q1, then moves to the store edge platform | Migrate, 2026 Q4 |
 | Merchandise Planning Suite | 4 | 2 | On-premises, version near end of support; moves to a SaaS product with the ERP's planning slice | Migrate, 2027 Q2 |
-| Data Warehouse | 3 | 2 | Appliance in the data centre, near capacity; replaced by the cloud lakehouse over two years | Migrate, 2026 Q4 |
+| Data Warehouse | 3 | 2 | Appliance at the colocated secondary site, near capacity; replaced by the cloud lakehouse | Migrate, 2028 Q4 |
 | Forecasting Tool | 4 | 2 | Reads a nightly ERP extract; moves to daily snapshots of the stock data product on the data platform | Migrate, 2025 Q4 |
 | CRM | 3 | 2 | Two major versions behind, with customizations that block the upgrade; moves to the vendor's SaaS edition | Migrate, 2026 Q2 |
 | Loyalty Platform | 3 | 2 | Holds a second customer record; its accounts move to the customer identity service first | Migrate, 2026 Q3 |
@@ -179,11 +179,11 @@ Changes are grouped into three waves aligned with the transition architectures o
 | Pilot | September 2024, done | Legacy promotions tool | Promotion engine | Commercial domain owner |
 | 1 | 2024 Q4 to 2025 Q2 | Order status notifier, legacy store dashboard, Reporting Tool B | Message service and Reporting Tool A take over their users | Each application's owner |
 | 2 | 2025 Q2 to 2025 Q4 | Marketplace connector, call-centre order tool, file transfer hub | Orders API and order orchestration live for every channel | Head of e-commerce |
-| 3 | 2026 to 2027 Q2 | Data warehouse, store stock system in its current form, merchandise planning suite on-premises, web shop | Lakehouse; store edge platform; the planning slice of the ERP replacement; the storefront decision of the vision's later transition | Chief information officer |
+| 3 | 2026 to 2027 Q2 | Store stock system in its current form, merchandise planning suite on-premises, web shop | Store edge platform; the planning slice of the ERP replacement; the storefront decision of the vision's later transition | Chief information officer |
 
 : Waves of the order-to-delivery estate {#tbl-waves}
 
-The other five migrate applications (CRM, loyalty, forecasting, delivery slots, supplier portal) move in their own quarter with their domain, outside the waves, because each depends on one product team only.
+The other five migrate applications (CRM, loyalty, forecasting, delivery slots, supplier portal) move in their own quarter with their domain, outside the waves, because each depends on one product team only. The data warehouse also leaves outside the waves, in 2027 Q3 to 2028 Q4: the lakehouse goes live in January 2028 and the warehouse is switched off at the end of October 2028.
 
 A wave closes when the application is switched off **with its infrastructure removed**, and finance confirms the run saving; a switched-off application whose servers still run does not count.
 

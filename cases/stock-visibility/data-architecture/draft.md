@@ -34,7 +34,7 @@ This document describes the stock data product: Quillmere's single view of avail
 
 Before the data product, stock was mastered in the ERP and updated from stores once a day, three channels calculated available stock three ways, and the sourcing stage of order fulfilment received correct stock data only 72% of the time [@stock-handbook-10-8]. The ERP is to be replaced within four years, so the design must not depend on ERP-specific structures.
 
-The network is about 180 stores and three distribution centres, about 40,000 active products and about 3.2 million active product-location pairs [@stock-assumptions].
+The network is about 180 stores and four distribution centres, about 40,000 active products and about 3.2 million active product-location pairs [@stock-assumptions].
 
 <!-- standards -->
 

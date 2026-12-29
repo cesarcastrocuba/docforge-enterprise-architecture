@@ -112,7 +112,7 @@ elements:
   - {id: staff, kind: person, label: "Store staff", description: "Pick, pack and hand over orders", at: [3, 0]}
   - {id: commerce, kind: system, label: "Unified commerce", description: "Order capture APIs, order orchestration, stock data product", at: [1, 1]}
   - {id: stores, kind: system, label: "Store systems", description: "Point of sale and store stock", at: [2, 0]}
-  - {id: wms, kind: system, label: "Warehouse management", description: "Three distribution centres", at: [2, 1]}
+  - {id: wms, kind: system, label: "Warehouse management", description: "Four distribution centres", at: [2, 1]}
   - {id: erp, kind: system, label: "ERP", description: "Finance, purchasing, stock ledger until replaced", at: [2, 2]}
   - {id: marketplace, kind: system, external: true, label: "Marketplaces", description: "Third-party sales channels", at: [0, 1]}
   - {id: carriers, kind: system, external: true, label: "Last-mile carriers", description: "Deliver parcels", at: [0, 2]}

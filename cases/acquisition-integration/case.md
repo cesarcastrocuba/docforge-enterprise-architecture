@@ -2,8 +2,8 @@
 title: Integrating an acquired retailer
 summary: The retailer integrates a regional competitor in 24 months and three tranches, from a stable Day 1 to shared commerce and consolidated operations, keeping both businesses trading through two peak seasons.
 source:
-  title: Enterprise Architecture Handbook (release v1.0.0)
-  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.0.0/manuscript/appendices/appendix-a-worked-cases.qmd
+  title: Enterprise Architecture Handbook (release v1.11.0)
+  url: https://github.com/cesarcastrocuba/handbook-enterprise-architecture/blob/v1.11.0/manuscript/appendices/appendix-a-worked-cases.qmd
   section: "A.4"
 ---
 # Integrating an acquired retailer
@@ -35,8 +35,9 @@ was fixed at the time of the deal, with synergy targets agreed with the board
   support and a webshop on an end-of-life platform *(handbook A.4)*.
 - **Not everything of Vantmoor's is worse.** Its supplier collaboration portal is
   better than Quillmere's own *(handbook A.4)*.
-- **Regulation applies from Day 1.** The operational resilience regulation covers
-  both businesses from the date of the acquisition *(handbook 16.7)*.
+- **Resilience duties apply from Day 1.** NIS2 continuity duties (Article 21), for
+  which the board set an impact tolerance per important business service, cover both
+  businesses from the date of the acquisition *(handbook 16.7)*.
 - **Peak is untouchable.** Nothing customer-facing changes between mid-November and
   early January *(handbook 16.7; dates assumed)*.
 
@@ -238,7 +239,7 @@ exceptions were opened for Vantmoor systems *(handbook 6.6)*.
 ## Provenance
 
 Derived from Appendix A.4 and Sections 6.6, 10.8, 15.7, 16.6, 16.7 and 19.3 of the
-*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.0.0, under
+*Enterprise Architecture Handbook* by Franz César Castro Cuba, release v1.11.0, under
 CC BY-SA 4.0. Quillmere Retail Group, Vantmoor Stores, their people and every figure
 marked *(assumed)* are fictitious and listed in `assumptions.yaml`.
 

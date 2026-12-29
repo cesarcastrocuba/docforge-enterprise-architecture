@@ -1,5 +1,5 @@
 service,tier,mtpd,rto,rpo,strategy,depends_on,last_test,test_result
-Online ordering,1,4h,3h,5m,warm-standby,Order services;Payment authorization;Legacy ERP,2025-11-12,pass
+Online ordering,1,4h,3h,5m,warm-standby,Order services;Payment authorization;Legacy ERP,2025-11-12,partial
 Store sales and payment,1,2h,15m,0m,multi-site,Payment authorization,2025-10-08,pass
 Click and collect,2,8h,4h,15m,warm-standby,Order services;Store systems,2025-11-12,partial
 Customer refunds,2,24h,8h,15m,backup-restore,Order services;Payment authorization,2025-09-24,pass
