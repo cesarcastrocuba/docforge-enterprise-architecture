@@ -265,3 +265,5 @@ CC BY-SA 4.0. Quillmere Retail Group, its people and every figure marked
 These cases of other handbooks take up a related subject.
 
 - *AI systems architecture cases*: [Our best figures were our worst weeks](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/site/fresh-food-forecast/index.html)
+- *Data architecture cases*: [Twelve data products and a feed that went quiet](https://cesarcastrocuba.github.io/docforge-data-architecture/site/data-products/index.html)
+- *Data architecture cases*: [Four stores and two regions for the order platform](https://cesarcastrocuba.github.io/docforge-data-architecture/site/order-platform-stores/index.html)

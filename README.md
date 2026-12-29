@@ -12,10 +12,11 @@ work one system at a time. This repository works at the level of the whole
 enterprise: every case happens in the same company, the handbook's reference
 retailer, so the documents of one case are the context of the next.
 
-The library has a case site for each of its nine handbooks.
+The library has a case site for each of its handbooks.
 Architecture: enterprise architecture (this site), [solutions architecture](https://cesarcastrocuba.github.io/docforge-solutions-architecture/) and [software architecture](https://cesarcastrocuba.github.io/docforge-software-architecture/).
 Security: [security architecture](https://cesarcastrocuba.github.io/docforge-security-architecture/), [secure software delivery](https://cesarcastrocuba.github.io/docforge-secure-software-delivery/) and [detection and response](https://cesarcastrocuba.github.io/docforge-detection-response/).
 AI: [AI governance](https://cesarcastrocuba.github.io/docforge-enterprise-ai-governance/), [AI systems architecture](https://cesarcastrocuba.github.io/docforge-ai-systems-architecture/) and [AI software engineering](https://cesarcastrocuba.github.io/docforge-ai-software-engineering/).
+Data: [data governance](https://cesarcastrocuba.github.io/docforge-data-governance/), [data architecture](https://cesarcastrocuba.github.io/docforge-data-architecture/) and [data engineering](https://cesarcastrocuba.github.io/docforge-data-engineering/).
 The [library](https://cesarcastrocuba.github.io/handbooks-hub/) lists the handbooks and their cases.
 
 ## The enterprise
