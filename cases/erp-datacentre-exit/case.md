@@ -187,7 +187,10 @@ Open questions:
 - **Slice 1 on its date.** The acquired retailer's ledger and last stores moved in time,
   so order and stock cut over on 26 and 27 September 2026 and went through that year's
   peak before the finance build was released. The January fallback was not used
-  *(assumed)*.
+  *(assumed)*. The cutover fell in the heightened monitoring after the ransomware
+  incident of 18 September (INC-2026-039). It went ahead once the crisis team confirmed
+  that it did not depend on the encrypted northern cluster *(detection and response
+  cases)*.
 - **A tax location.** Finance was planned to cut over on 1 April 2028 *(assumed)*. The first parallel close found that click-and-collect tax
   postings differed: the old ERP derived the tax location from the store, the new
   mapping from the customer's address. The cutover moved one month, to 1 May, so April was
