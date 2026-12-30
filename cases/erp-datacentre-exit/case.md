@@ -197,7 +197,8 @@ Open questions:
   still closed in the old ERP *(handbook 19.6; dates assumed)*. The month came out of
   the two planned between the cutover and the switch-off.
 - **The outcome.** Wave 1 moved its six important-service applications and retired one
-  before peak, alongside 25 other applications, and cloud workloads rose from 35% to 48%. The ERP was switched off in month 34, within
+  before peak, and cloud workloads rose from 35% to 48%. A second wave moved 31 more applications from
+  April to October 2026 *(assumed)*. The ERP was switched off in month 34, within
   end of support; the data centre exit completed on schedule and month-end close fell
   from eight to five working days *(handbook 14.6, 19.6)*.
 
@@ -241,7 +242,7 @@ These cases of other handbooks take up a related subject.
 
 - *Solutions architecture cases*: [Cloud-to-cloud migration of a claims service](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/cloud-migration/index.html)
 - *Solutions architecture cases*: [Legacy ERP integration through an integration platform](https://cesarcastrocuba.github.io/docforge-solutions-architecture/site/erp-integration/index.html)
-- *Security architecture cases*: [Security guardrails for the first cloud migration wave](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cloud-wave-guardrails/index.html)
+- *Security architecture cases*: [Security guardrails for the second cloud migration wave](https://cesarcastrocuba.github.io/docforge-security-architecture/site/cloud-wave-guardrails/index.html)
 - *Data governance cases*: [Twelve million files and one retention schedule](https://cesarcastrocuba.github.io/docforge-data-governance/site/files-and-retention/index.html)
 - *Data architecture cases*: [Four stores and two regions for the order platform](https://cesarcastrocuba.github.io/docforge-data-architecture/site/order-platform-stores/index.html)
 - *Data engineering cases*: [Nothing failed, everything was late](https://cesarcastrocuba.github.io/docforge-data-engineering/site/night-batch/index.html)

@@ -106,7 +106,7 @@ Each application's disposition in the portfolio set its approach: two replatform
 
 # Waves and Schedule {#sec-waves_and_schedule}
 
-Wave 1 runs from April to October 2025 in three cutover groups, ordered by dependency; the legacy ERP leaves in the final wave, when the ERP programme switches it off [@erp-assumptions]. This plan covers the seven important-service applications; 25 other applications move in the same period under the security guardrails of the migration unit, which the security architecture cases describe. Waves 2 and 3 move the remaining workloads and have their own plans. @fig-transition marks what is retired in the data centre and what is new in the cloud.
+Wave 1 runs from April to October 2025 in three cutover groups, ordered by dependency; the legacy ERP leaves in the final wave, when the ERP programme switches it off [@erp-assumptions]. This plan covers the seven important-service applications. Waves 2 to 4 move the remaining workloads and have their own plans; wave 2 moves 31 applications from April to October 2026, under the security guardrails of the migration unit that the security architecture cases describe [@erp-assumptions]. @fig-transition marks what is retired in the data centre and what is new in the cloud.
 
 ```diagram
 type: deployment
