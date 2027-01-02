@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550.5 230.2" width="550.5pt" height="230.2pt" role="img">
+<title>Diagram</title>
+<desc>None removed at the start; 14 planned after year 1, drawn as five units of three; about 32 planned after year 3, eleven units.</desc>
+<g font-family="Liberation Sans, Arial, Helvetica, sans-serif">
+<rect x="20.0" y="185.6" width="228.0" height="0.8" fill="#DDD3C0" stroke="#DDD3C0" stroke-width="1"/>
+<rect x="108.2" y="174.0" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="108.2" y="160.4" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="108.2" y="146.7" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="108.2" y="133.1" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="108.2" y="119.4" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="174.0" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="160.4" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="146.7" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="133.1" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="119.4" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="105.8" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="92.2" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="78.5" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="64.9" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="51.3" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="184.2" y="37.6" width="39.5" height="10.6" fill="#1A365D" stroke="#1A365D" stroke-width="1"/>
+<rect x="20.0" y="189.6" width="76.0" height="20.6" fill="none" stroke="none" stroke-width="1"/>
+<text x="58.0" y="203.1" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1D2A2C">Start</text>
+<rect x="20.0" y="170.0" width="64.0" height="14.6" fill="none" stroke="none" stroke-width="1"/>
+<text x="52.0" y="180.5" font-size="8.5" text-anchor="middle" fill="#1D2A2C">0</text>
+<rect x="96.0" y="189.6" width="76.0" height="20.6" fill="none" stroke="none" stroke-width="1"/>
+<text x="134.0" y="203.1" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1D2A2C">After year 1</text>
+<rect x="150.8" y="146.1" width="22.0" height="11.9" fill="none" stroke="none" stroke-width="1"/>
+<text x="154.8" y="155.6" font-size="9.5" font-weight="bold" text-anchor="start" fill="#1A365D">5</text>
+<rect x="96.0" y="101.8" width="64.0" height="14.6" fill="none" stroke="none" stroke-width="1"/>
+<text x="128.0" y="112.3" font-size="8.5" text-anchor="middle" fill="#1D2A2C">5</text>
+<rect x="172.0" y="189.6" width="76.0" height="20.6" fill="none" stroke="none" stroke-width="1"/>
+<text x="210.0" y="203.1" font-size="8.5" font-weight="bold" text-anchor="middle" fill="#1D2A2C">After year 3</text>
+<rect x="226.8" y="105.2" width="22.0" height="11.9" fill="none" stroke="none" stroke-width="1"/>
+<text x="230.8" y="114.7" font-size="9.5" font-weight="bold" text-anchor="start" fill="#1A365D">11</text>
+<rect x="172.0" y="20.0" width="64.0" height="14.6" fill="none" stroke="none" stroke-width="1"/>
+<text x="204.0" y="30.5" font-size="8.5" text-anchor="middle" fill="#1D2A2C">11</text>
+<g class="diagram-legend">
+<rect x="266.0" y="34.6" width="12.0" height="12.0" fill="#1A365D" stroke="#1A365D" stroke-width="1.25"/>
+<text x="283.0" y="44.0" font-size="9.0" text-anchor="start" fill="#444444">Removed</text>
+<rect x="266.0" y="53.6" width="12.0" height="12.0" fill="#FFFDF8" stroke="#4A5568" stroke-width="1.25"/>
+<text x="283.0" y="63.0" font-size="9.0" text-anchor="start" fill="#444444">= three applications (rounded to the nearest unit)</text>
+</g>
+</g>
+</svg>
